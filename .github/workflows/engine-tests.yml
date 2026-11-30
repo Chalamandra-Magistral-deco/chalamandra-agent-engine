@@ -22,10 +22,18 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Chalamandra-Magistral-deco/CatedralX
-          ref: 73869c1a6b16dd42bed09ccc07a496538698dd27
+          ref: 591ff455d5f6269d1b80942962baf2eedc8090ef
           path: CatedralX
           token: ${{ secrets.CATEDRALX_READ_TOKEN }}
           persist-credentials: false
+
+      - name: Verify pinned CatedralX source
+        run: |
+          actual="$(git -C CatedralX rev-parse HEAD)"
+          test "$actual" = "591ff455d5f6269d1b80942962baf2eedc8090ef" || {
+            echo "Expected CatedralX 591ff455d5f6269d1b80942962baf2eedc8090ef, got ${actual}" >&2
+            exit 1
+          }
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -44,7 +52,33 @@ jobs:
           CATEDRALX_PATH: ${{ github.workspace }}/CatedralX
           # Ephemeral test-only key; never used by production deployments.
           CATEDRALX_HORMONAS_HMAC_KEY: "ci-only-catedralx-hormones-hmac-key-2026"
-        run: python -m pytest -q --ignore=CatedralX
+        run: python -m pytest -q --ignore=CatedralX --junitxml=agents-catedralx-tests.xml
+
+      - name: Install CatedralX test dependencies
+        run: python -m pip install -e "CatedralX[test]"
+
+      - name: Run CatedralX ResultStore contract tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/CatedralX/elite
+        run: python -m pytest -q CatedralX/tests/test_decision_result.py --junitxml=catedralx-result-store-tests.xml
+
+      - name: Upload CatedralX ResultStore test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: catedralx-result-store-test-evidence
+          path: catedralx-result-store-tests.xml
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: agents-catedralx-test-evidence
+          path: agents-catedralx-tests.xml
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Lint
         run: python -m ruff check api adapters core dynamics pipeline registry telemetry tests
