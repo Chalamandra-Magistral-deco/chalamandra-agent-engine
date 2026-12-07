@@ -28,3 +28,11 @@ tests/test_invariantes_cognitivas.py::test_piso_escala_con_energia PASSED [100%]
 Puerta 1 del protocolo CM-PROD-001: **CERRADA**.
 El módulo cumple sus 6 invariantes matemáticas declaradas.
 Puerta 2: **NO APLICA** (regla determinista, no modelo predictivo).
+
+## Alcance del veredicto
+
+El cierre de Puerta 1 documentado en esta auditoría corresponde
+exclusivamente a las seis invariantes originales de `cognitive_state.py`.
+
+No constituye una aprobación global de `chalamandra-agent-engine`,
+ni certifica la integración Worker → CatedralX → aceptación independiente.
