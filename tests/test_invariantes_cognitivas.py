@@ -46,25 +46,73 @@ def test_determinismo():
         assert state1.to_dict() == state2.to_dict()
 
 
-def test_monotonia_estres():
-    """INV-3: Más estrés → menor o igual risk_multiplier"""
+def test_monotonia_estres_dominio_completo():
+    """INV-3: El riesgo no aumenta cuando aumenta el estrés."""
     controller = CognitiveController()
-    for _ in range(100):
-        base = random.uniform(0, 0.5)
-        delta = random.uniform(0.1, 0.4)
-        stress_high = min(1.0, base + delta)
-        state_low = controller.update(CognitiveInputs(stress=base))
-        state_high = controller.update(CognitiveInputs(stress=stress_high))
-        assert state_high.risk_multiplier <= state_low.risk_multiplier, (
-            f"Violación: stress={base:.3f}->{state_low.risk_multiplier:.4f}, "
-            f"stress={stress_high:.3f}->{state_high.risk_multiplier:.4f}"
-        )
+    valores = [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0]
+
+    for uncertainty in valores:
+        for energy in valores:
+            riesgos = [
+                controller.update(
+                    CognitiveInputs(
+                        stress=stress,
+                        uncertainty=uncertainty,
+                        energy=energy,
+                    )
+                ).risk_multiplier
+                for stress in valores
+            ]
+            assert all(
+                riesgos[i + 1] <= riesgos[i]
+                for i in range(len(riesgos) - 1)
+            )
 
 
+def test_monotonia_incertidumbre():
+    """INV-5: El riesgo no aumenta cuando aumenta la incertidumbre."""
+    controller = CognitiveController()
+    valores = [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0]
 
-# NOTA: el test original asumía < 0.1 pero la fórmula da mínimo 0.14
-# con stress=1, uncertainty=1. Corregido a <= 0.15 (piso real).
+    for stress in valores:
+        for energy in valores:
+            riesgos = [
+                controller.update(
+                    CognitiveInputs(
+                        stress=stress,
+                        uncertainty=uncertainty,
+                        energy=energy,
+                    )
+                ).risk_multiplier
+                for uncertainty in valores
+            ]
+            assert all(
+                riesgos[i + 1] <= riesgos[i]
+                for i in range(len(riesgos) - 1)
+            )
 
+
+def test_monotonia_energia():
+    """INV-6: El riesgo no disminuye cuando aumenta la energía."""
+    controller = CognitiveController()
+    valores = [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0]
+
+    for stress in valores:
+        for uncertainty in valores:
+            riesgos = [
+                controller.update(
+                    CognitiveInputs(
+                        stress=stress,
+                        uncertainty=uncertainty,
+                        energy=energy,
+                    )
+                ).risk_multiplier
+                for energy in valores
+            ]
+            assert all(
+                riesgos[i + 1] >= riesgos[i]
+                for i in range(len(riesgos) - 1)
+            )
 
 
 def test_conservadurismo_rango_alto_estres():
