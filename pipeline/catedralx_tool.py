@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from pipeline.fx_market_data import fetch_daily_fx_history
+from api.validation import is_valid_trace_id
 
 
 _ENGINE_LOCK = threading.RLock()
@@ -403,11 +404,7 @@ def catedralx_reasoning_tool(
             consistency_warnings.append("La Regla Central no proporcionó un evaluation_hash SHA-256 válido.")
         if trace_id is None:
             trace_candidate = uuid.uuid4().hex
-        elif (
-            isinstance(trace_id, str)
-            and re.fullmatch(r"[0-9a-f]{32}", trace_id)
-            and trace_id != "0" * 32
-        ):
+        elif is_valid_trace_id(trace_id):
             trace_candidate = trace_id
         else:
             raise ValueError(

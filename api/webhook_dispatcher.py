@@ -16,6 +16,7 @@ from api import distribution_store, subscription_store
 from api.safe_http import PinnedWebhookError, post_json
 from api.trace_parser import parse_traceparent
 from api.state_dir import agents_state_dir
+from api.validation import is_valid_trace_id
 
 
 def _state_dir() -> Path:
@@ -56,9 +57,7 @@ def _child_traceparent(
     trace_id: str, parent_traceparent: str | None = None
 ) -> str | None:
     """Build a W3C child span without changing the accepted result's trace ID."""
-    import re
-
-    if not re.fullmatch(r"[0-9a-f]{32}", trace_id) or trace_id == "0" * 32:
+    if not is_valid_trace_id(trace_id):
         return None
     parent = parse_traceparent(parent_traceparent)
     flags = (

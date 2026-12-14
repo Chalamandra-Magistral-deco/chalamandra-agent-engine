@@ -16,6 +16,7 @@ from adapters.claude import ClaudeAdapter
 from dotenv import load_dotenv
 from telemetry.trace import Tracer
 from registry.models import MODELS
+from api.validation import is_valid_trace_id
 
 
 load_dotenv("config/.env")
@@ -321,10 +322,8 @@ class Orchestrator:
         trace_id = request.trace_id
         if trace_id is None:
             candidate = request.metadata.get("trace_id")
-            if isinstance(candidate, str):
-                import re
-                if re.fullmatch(r"[0-9a-f]{32}", candidate) and candidate != "0" * 32:
-                    trace_id = candidate
+            if is_valid_trace_id(candidate):
+                trace_id = candidate
         if response.trace_id is None and trace_id is not None:
             response.trace_id = trace_id
         self.tracer.record(response)

@@ -34,6 +34,7 @@ from api.task_contracts import (
 from core.master import Master
 from telemetry.resources import record_task_resources
 from api.heartbeat import write_worker_heartbeat
+from api.validation import is_valid_trace_id
 logger = logging.getLogger("chalamandra.worker")
 
 
@@ -245,7 +246,7 @@ def _run_catedralx(payload: dict) -> dict:
     if source_error:
         return {"status": "BLOCKED", "reason": source_error}
     trace_id = payload.get("trace_id")
-    if not isinstance(trace_id, str) or not re.fullmatch(r"[0-9a-f]{32}", trace_id) or trace_id == "0" * 32:
+    if not is_valid_trace_id(trace_id):
         return {"status": "BLOCKED", "reason": "missing_or_invalid_trace_id"}
 
     # H-02: on this path the worker is the snapshot writer, so it signs what
@@ -396,7 +397,7 @@ def _run_catedralx_opportunity(payload: dict) -> dict:
     import tempfile
 
     trace_id = payload.get("trace_id")
-    if not isinstance(trace_id, str) or not re.fullmatch(r"[0-9a-f]{32}", trace_id) or trace_id == "0" * 32:
+    if not is_valid_trace_id(trace_id):
         return {"status": "BLOCKED", "reason": "missing_or_invalid_trace_id"}
     fd, temp_path = tempfile.mkstemp(suffix=".json")
     try:

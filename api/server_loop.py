@@ -734,7 +734,7 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                 })
                 return
             trace_id = acceptance.get("trace_id") or candidate.get("trace_id")
-            if not is_valid_trace_id(trace_id) or trace_id == "0" * 32:
+            if not is_valid_trace_id(trace_id):
                 self._send_json(HTTPStatus.CONFLICT, {"error": "accepted_result_trace_id_invalid"})
                 return
             requested_trace_id = body.get("trace_id")
