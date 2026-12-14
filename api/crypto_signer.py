@@ -112,7 +112,7 @@ def verify_decision(
     except BadSignatureError:
         logger.info("verify_decision: firma Ed25519 inválida")
         return False
-    except (ValueError, TypeError) as exc:
+    except TypeError as exc:
         # No se imprime el record completo: puede contener datos de negocio.
         logger.info("verify_decision: verificación fallida: %s", type(exc).__name__)
         return False
