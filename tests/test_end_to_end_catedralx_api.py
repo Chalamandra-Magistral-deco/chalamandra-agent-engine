@@ -1,4 +1,5 @@
 """Local end-to-end test: CatedralX dispatch -> Agents API -> worker -> acceptance gate."""
+import uuid
 import base64
 import json
 import os
@@ -116,7 +117,7 @@ def test_catedralx_to_agents_api_worker_preserves_blocked_missing_input(tmp_path
     # H-02: the worker signs the snapshot it writes; the cycle verifies with
     # the same test key. Source must be an allowlisted provenance value.
     monkeypatch.setenv("CATEDRALX_SNAPSHOT_SIGNING_SECRET", TEST_SNAPSHOT_SIGNING_SECRET)
-        monkeypatch.setenv("CATEDRALX_HORMONAS_HMAC_KEY", "integration-test-hormonas-hmac-key-32-bytes-minimum")
+    monkeypatch.setenv("CATEDRALX_HORMONAS_HMAC_KEY", "integration-test-hormonas-hmac-key-32-bytes-minimum")
 
     agents_state = tmp_path / "agents-state"
     monkeypatch.setattr(task_bus, "_state_dir", lambda: agents_state)
@@ -283,7 +284,7 @@ def test_catedralx_agents_verification_and_distribution_full_lifecycle(
     # H-02: the worker signs the snapshot it writes; the cycle verifies with
     # the same test key (inherited by the API/worker subprocesses via env).
     monkeypatch.setenv("CATEDRALX_SNAPSHOT_SIGNING_SECRET", TEST_SNAPSHOT_SIGNING_SECRET)
-        monkeypatch.setenv("CATEDRALX_HORMONAS_HMAC_KEY", "integration-test-hormonas-hmac-key-32-bytes-minimum")
+    monkeypatch.setenv("CATEDRALX_HORMONAS_HMAC_KEY", "integration-test-hormonas-hmac-key-32-bytes-minimum")
     monkeypatch.setenv("CHALAMANDRA_TRACE_LOG_PATH", str(tmp_path / "agents-state" / "traces.jsonl"))
     for secret_name in (
         "CHALAMANDRA_ED25519_SEED",
@@ -485,7 +486,7 @@ def test_catedralx_agents_verification_and_distribution_full_lifecycle(
         assert received == []
 
         decision = {
-            "decision_id": f"full-lifecycle-{outcome}-{candidate_id}",
+            "decision_id": str(uuid.uuid4()),
             "candidate_id": candidate_id,
             "outcome": outcome,
             "criteria_checked": [
