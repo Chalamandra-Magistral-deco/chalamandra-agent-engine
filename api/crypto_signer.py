@@ -19,6 +19,8 @@ import os
 import re
 from typing import Any
 
+from api.validation import is_valid_ed25519_public_key_hex, is_valid_ed25519_signature_hex
+
 try:
     from nacl.exceptions import BadSignatureError
     from nacl.signing import VerifyKey
@@ -47,8 +49,6 @@ CANONICAL_DECISION_FIELDS = (
 # Compatibilidad interna
 _CANONICAL_FIELDS = CANONICAL_DECISION_FIELDS
 
-_HEX_32_RE = re.compile(r"^[0-9a-fA-F]{64}$")
-_HEX_64_RE = re.compile(r"^[0-9a-fA-F]{128}$")
 
 
 def create_canonical_payload(decision_record: dict[str, Any]) -> bytes:
@@ -75,7 +75,7 @@ def _require_nacl() -> None:
 
 def _load_public_key() -> VerifyKey:
     public_hex = os.getenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", "").strip()
-    if not _HEX_32_RE.fullmatch(public_hex):
+    if not is_valid_ed25519_public_key_hex(public_hex):
         raise ValueError(
             "CHALAMANDRA_VERIFIER_PUBLIC_KEY debe contener exactamente "
             "64 caracteres hexadecimales"
@@ -99,7 +99,7 @@ def verify_decision(
         logger.warning("verify_decision: el registro no es un objeto")
         return False
 
-    if not isinstance(signature_hex, str) or not _HEX_64_RE.fullmatch(signature_hex):
+    if not isinstance(signature_hex, str) or not is_valid_ed25519_signature_hex(signature_hex):
         logger.warning("verify_decision: formato de firma inválido")
         return False
 

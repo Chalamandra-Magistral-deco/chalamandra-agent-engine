@@ -12,7 +12,7 @@ estructura canónica y los campos obligatorios. Si el contrato no es válido,
 el estímulo es rechazado antes de llegar a los músculos (worker_loop).
 """
 from __future__ import annotations
-from api.validation import is_valid_trace_id
+from api.validation import is_valid_ed25519_public_key_hex, is_valid_ed25519_signature_hex, is_valid_trace_id
 
 import json
 import math
@@ -178,7 +178,7 @@ def _verify_market_source_attestation(payload: dict[str, Any]) -> str | None:
     expected_key_id = os.getenv("CHALAMANDRA_MARKET_SOURCE_KEY_ID", "").strip()
     if not public_hex or not expected_key_id:
         return "market_source_verification_not_configured"
-    if not re.fullmatch(r"[0-9a-fA-F]{64}", public_hex):
+    if not is_valid_ed25519_public_key_hex(public_hex):
         return "market_source_public_key_invalid"
     attestation = payload.get("source_attestation")
     if not isinstance(attestation, dict):
@@ -186,7 +186,7 @@ def _verify_market_source_attestation(payload: dict[str, Any]) -> str | None:
     if attestation.get("key_id") != expected_key_id:
         return "market_source_attestation_key_id_mismatch"
     signature_hex = attestation.get("signature")
-    if not isinstance(signature_hex, str) or not re.fullmatch(r"[0-9a-fA-F]{128}", signature_hex):
+    if not is_valid_ed25519_signature_hex(signature_hex):
         return "market_source_attestation_signature_invalid"
     try:
         VerifyKey(bytes.fromhex(public_hex)).verify(

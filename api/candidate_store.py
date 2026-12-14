@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from api.jsonl_index import JsonlIndex
+from api.validation import is_valid_hmac_key_hex
 from api.state_dir import agents_state_dir
 
 logger = logging.getLogger(__name__)
@@ -29,7 +30,7 @@ def _state_dir() -> Path:
 
 def _digest_key() -> bytes:
     raw = os.getenv("CHALAMANDRA_CANDIDATE_HMAC_KEY", "").strip()
-    if len(raw) != 64 or not re.fullmatch(r"[0-9a-fA-F]{64}", raw):
+    if not is_valid_hmac_key_hex(raw):
         raise RuntimeError(
             "CHALAMANDRA_CANDIDATE_HMAC_KEY es obligatorio y debe contener "
             "exactamente 64 caracteres hexadecimales (32 bytes)"

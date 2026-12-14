@@ -23,7 +23,7 @@ from typing import Any, Iterator
 from api.crypto_signer import verify_decision
 from api.jsonl_index import JsonlIndex
 from api.state_dir import agents_state_dir
-from api.validation import is_valid_decision_id, is_valid_evidence_digest, is_valid_trace_id
+from api.validation import is_valid_decision_id, is_valid_ed25519_signature_hex, is_valid_evidence_digest, is_valid_trace_id
 
 logger = logging.getLogger(__name__)
 
@@ -127,7 +127,7 @@ def _validate_decision_shape(decision: dict[str, Any]) -> None:
 
     if "signature" in decision and (
         not isinstance(decision["signature"], str)
-        or not re.fullmatch(r"[0-9a-fA-F]{128}", decision["signature"])
+        or not is_valid_ed25519_signature_hex(decision["signature"])
     ):
         raise ValueError("signature debe ser una firma Ed25519 hexadecimal de 128 caracteres")
 
