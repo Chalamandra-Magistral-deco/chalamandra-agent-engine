@@ -1,4 +1,12 @@
-"""Worker Loop real: procesa tareas del TaskBus (Fase 2)."""
+"""Worker Loop real: procesa tareas del TaskBus (Fase 2).
+
+Analogía biológica (descriptiva, no normativa):
+Músculo y Despacho: Worker Loop de Ejecución.
+
+Procesa las tareas encoladas en el TaskBus. Implementa timeouts, leases
+y llamadas al motor CatedralX. Es el encargado de materializar la acción
+física o la respuesta de negocio, respetando los límites de tiempo.
+"""
 import asyncio
 import inspect
 import os

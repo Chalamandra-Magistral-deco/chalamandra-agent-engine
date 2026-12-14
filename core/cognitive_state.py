@@ -2,6 +2,13 @@
 
 Todas las variables se normalizan a [0, 1]. El controlador es determinista:
 las mismas entradas producen el mismo estado, sin llamadas a proveedores externos.
+
+Analogía biológica (descriptiva, no normativa):
+Estado Cognitivo del Hemisferio Derecho (Dopamina / Noradrenalina).
+
+Representa la alerta y la motivación de Agents. Calcula el multiplicador
+de riesgo y la tasa de aprendizaje basándose en el estrés (Noradrenalina)
+y la energía (Dopamina). Es determinista y no ejecuta órdenes financieras.
 """
 from __future__ import annotations
 from dataclasses import dataclass

@@ -3,6 +3,14 @@
 This process consumes only acceptance records already verified and written by the
 Agents API. It never changes model parameters, enables trading, or claims business
 impact from acceptance; commercial outcomes require separately observed evidence.
+
+Analogía biológica (descriptiva, no normativa):
+Retorno Venoso (Feedback al Cerebro).
+
+Toma la sangre procesada (las decisiones aceptadas y verificadas) y la
+devuelve al Hemisferio Izquierdo (CatedralX) para que actualice su libro
+contable (economic_cycle). Es la vía aferente que cierra el bucle cognitivo,
+pero garantiza que el feedback nunca active el trading automático.
 """
 from __future__ import annotations
 
@@ -143,54 +151,55 @@ def reconcile_feedback_once(
                     continue
 
                 now = datetime.now(timezone.utc).isoformat()
+                # ─── RETORNO VENOSO FIRMADO (Separación de Poderes) ───
+                # Agents NO escribe en el ledger de CatedralX. Emite un evento
+                # firmado con Ed25519 que CatedralX consumirá con su propio script.
                 if stage == "authorize":
-                    evidence = (
-                        "Ed25519 independent acceptance verified; "
-                        f"decision_id={record.get('decision_id')}; candidate_id={candidate_id}; "
-                        f"evidence_digest={expected_digest}; trace_id={record.get('trace_id')}"
-                    )
-                    verification_result = (
-                        "accepted_for_structural_review; commercial_impact_unmeasured"
-                        if outcome == "accepted"
-                        else "rejected_by_independent_acceptance; commercial_impact_unmeasured"
-                    )
-                    cycle_module.registrar_evento(
-                        "verify",
-                        {
-                            "evidence": evidence,
-                            "result": verification_result,
-                            "verified_at": now,
-                            "candidate_id": candidate_id,
-                            "decision_id": record.get("decision_id"),
-                            "trace_id": record.get("trace_id"),
-                            "independent_check": "ed25519_signature_verifier_identity_and_candidate_digest",
-                            "evidence_recounted": True,
-                            "evidence_recount_method": "recompute_candidate_evidence_digest",
-                            "evidence_recount_scope": "candidate_integrity_only_commercial_impact_unmeasured",
-                        },
-                        path=ledger,
-                        cycle_id=cycle_id,
-                    )
-                    stage = "verify"
-
-                if stage == "verify":
-                    if outcome == "accepted":
-                        lesson = (
-                            "El candidato superó la validación independiente; esto no demuestra por sí solo "
-                            "demanda, ingresos ni impacto comercial."
-                        )
-                        next_action = "medir_resultado_comercial_observado_antes_de_afirmar_impacto"
-                    else:
-                        lesson = "El candidato fue rechazado por la validación independiente; revisar evidencia y criterios."
-                        next_action = "corregir_evidencia_y_solicitar_nueva_revision"
-                    cycle_module.registrar_evento(
-                        "feedback",
-                        {"lesson": lesson, "next_action": next_action,
-                         "candidate_id": candidate_id, "decision_id": record.get("decision_id"),
-                         "outcome": outcome, "trace_id": record.get("trace_id")},
-                        path=ledger,
-                        cycle_id=cycle_id,
-                    )
+                    event_type = "verify"
+                    payload = {
+                        "evidence": f"Ed25519 independent acceptance verified; decision_id={record.get('decision_id')}; candidate_id={candidate_id}; evidence_digest={expected_digest}; trace_id={record.get('trace_id')}",
+                        "result": "accepted_for_structural_review; commercial_impact_unmeasured" if outcome == "accepted" else "rejected_by_independent_acceptance; commercial_impact_unmeasured",
+                        "verified_at": now,
+                        "candidate_id": candidate_id,
+                        "decision_id": record.get("decision_id"),
+                        "trace_id": record.get("trace_id"),
+                        "independent_check": "ed25519_signature_verifier_identity_and_candidate_digest",
+                        "evidence_recounted": True,
+                        "evidence_recount_method": "recompute_candidate_evidence_digest",
+                        "evidence_recount_scope": "candidate_integrity_only_commercial_impact_unmeasured",
+                    }
+                else:
+                    event_type = "feedback"
+                    payload = {
+                        "lesson": "El candidato superó la validación independiente; esto no demuestra por sí solo demanda, ingresos ni impacto comercial." if outcome == "accepted" else "El candidato fue rechazado por la validación independiente; revisar evidencia y criterios.",
+                        "next_action": "medir_resultado_comercial_observado_antes_de_afirmar_impacto" if outcome == "accepted" else "corregir_evidencia_y_solicitar_nueva_revision",
+                        "candidate_id": candidate_id,
+                        "decision_id": record.get("decision_id"),
+                        "outcome": outcome,
+                        "trace_id": record.get("trace_id"),
+                    }
+                venous_event = {
+                    "schema_version": 1,
+                    "event_type": event_type,
+                    "cycle_id": cycle_id,
+                    "payload": payload,
+                    "issued_at": now,
+                }
+                # Firmamos con la llave del verificador independiente (Ed25519).
+                import os as _os
+                from nacl.signing import SigningKey
+                seed_hex = _os.getenv("CHALAMANDRA_ED25519_SEED", "")
+                if len(seed_hex) != 64:
+                    raise ValueError("CHALAMANDRA_ED25519_SEED no configurada para firmar el retorno venoso.")
+                signing_key = SigningKey(bytes.fromhex(seed_hex))
+                canonical = json.dumps(venous_event, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+                venous_event["signature"] = signing_key.sign(canonical).signature.hex()
+                # Escribimos en un archivo de retorno (no en el ledger de CatedralX).
+                venous_path = ledger.with_name(ledger.name + ".venous.jsonl")
+                with venous_path.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(venous_event, ensure_ascii=False, sort_keys=True) + "\n")
+                    f.flush()
+                    _os.fsync(f.fileno())
                 processed.append(cycle_id)
         finally:
             fcntl.flock(lock_stream.fileno(), fcntl.LOCK_UN)

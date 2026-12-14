@@ -2,6 +2,14 @@
 
 Market observations never imply permission to run CatedralX's economic
 /governance evaluation. Only the explicit economic-evaluation type may do so.
+
+Analogía biológica (descriptiva, no normativa):
+Cuerpo Calloso y Contratos de Tareas (Recepción de Estímulos).
+
+Valida que los paquetes de datos (oportunidades, evaluaciones) que llegan
+desde el Hemisferio Izquierdo (CatedralX) o desde el exterior tengan la
+estructura canónica y los campos obligatorios. Si el contrato no es válido,
+el estímulo es rechazado antes de llegar a los músculos (worker_loop).
 """
 from __future__ import annotations
 

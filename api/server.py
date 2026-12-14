@@ -3,6 +3,14 @@
 Por defecto solo escucha en 127.0.0.1. La ejecución de tareas que llaman modelos
 está deshabilitada hasta configurarla expresamente y definir un token de API.
 No se habilita CORS ni se expone una consola de shell.
+
+Analogía biológica (descriptiva, no normativa):
+Membrana Contractual: Puerta de Entrada HTTP (Flujo Vital).
+
+Implementada con la biblioteca estándar. Por defecto solo escucha en 127.0.0.1.
+Esta membrana recibe las solicitudes del Hemisferio Izquierdo (CatedralX) o de
+usuarios externos, valida el contrato y las encola en el TaskBus. No expone
+ejecución arbitraria ni consolas de shell.
 """
 from __future__ import annotations
 

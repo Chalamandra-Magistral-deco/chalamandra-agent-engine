@@ -3,6 +3,13 @@
 This module deliberately contains no signing function. The private seed and
 signing operation live only in verifier/independent_acceptance_verifier.py,
 which is not copied into the production API image.
+
+Analogía biológica (descriptiva, no normativa):
+Anticuerpos y Verificación Criptográfica (Ed25519).
+
+Este módulo es el sistema inmune del cuerpo. No firma nada (la firma ocurre solo en el verificador independiente). Su única
+función es validar que la firma Ed25519 de un candidato sea auténtica
+y que los datos no hayan sido manipulados en el camino.
 """
 import json
 import os

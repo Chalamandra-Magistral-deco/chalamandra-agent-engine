@@ -16,7 +16,7 @@ from abc import ABC, abstractmethod
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, Field, field_validator
+from adapters._pydantic_compat import BaseModel, Field, field_validator
 
 
 def _positive_int_env(name: str, default: int) -> int:

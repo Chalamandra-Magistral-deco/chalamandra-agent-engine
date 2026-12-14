@@ -1,4 +1,13 @@
-"""Append-only Ed25519 acceptance store. Private signing keys never enter the API."""
+"""Append-only Ed25519 acceptance store. Private signing keys never enter the API.
+
+Analogía biológica (descriptiva, no normativa):
+Memoria Inmunológica (Timo / Registro de Aceptación).
+
+Almacén de solo anexado (append-only) para las decisiones de aceptación
+firmadas con Ed25519. Actúa como el timo: solo permite que las células
+(candidatos) que han sido verificadas criptográficamente y no están
+duplicadas pasen a formar parte de la memoria a largo plazo del organismo.
+"""
 from __future__ import annotations
 
 import fcntl

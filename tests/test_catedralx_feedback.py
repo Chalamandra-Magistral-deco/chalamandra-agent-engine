@@ -88,6 +88,7 @@ def test_verified_business_acceptance_closes_economic_cycle_once(monkeypatch, tm
     monkeypatch.setenv("CATEDRALX_PATH", str(CATEDRALX_ROOT))
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", signing_key.verify_key.encode().hex())
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", verifier_id)
+    monkeypatch.setenv("CHALAMANDRA_ED25519_SEED", signing_key.encode().hex())
 
     candidate = {
         "candidate_id": "candidate-feedback-test",

@@ -1,4 +1,12 @@
-"""Append-only CandidateResult projection with an indexed JSONL ledger."""
+"""Append-only CandidateResult projection with an indexed JSONL ledger.
+
+Analogía biológica (descriptiva, no normativa):
+Médula Ósea y Memoria de Candidatos (Ledger Inmutable).
+
+Almacena los candidatos (resultados de las tareas) en un archivo JSONL
+de solo anexado (append-only). Usa HMAC-SHA256 para autenticar cada registro.
+Si el sistema se reinicia, esta es la memoria que recuerda qué se ha ejecutado.
+"""
 import hashlib
 import hmac
 import json
