@@ -1244,7 +1244,8 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                     HTTPStatus.BAD_REQUEST,
                     {"error": "invalid_tool_call", "detail": str(exc)[:500]},
                 )
-            except Exception:
+            except Exception as exc:
+                logger.exception("tool execution failed", extra={"path": path, "error_type": type(exc).__name__, "error": str(exc)})
                 self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "tool_execution_failed"})
             return
 
@@ -1264,7 +1265,8 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                 with self.server.execution_lock:
                     result = asyncio.run(method(task))
                 self._send_json(HTTPStatus.OK, {"status": "ok", "result": result})
-            except Exception:
+            except Exception as exc:
+                logger.exception("task execution failed", extra={"path": path, "error_type": type(exc).__name__, "error": str(exc)})
                 self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "task_execution_failed"})
             return
 
