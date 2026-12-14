@@ -7,6 +7,8 @@ BIOMIMETICA TELEOLOGICA
 """
 from __future__ import annotations
 
+from api.jsonl_store import append_jsonl, read_jsonl
+
 import fcntl
 import json
 import os
@@ -47,35 +49,10 @@ def _locked(path: Path) -> Iterator[None]:
 
 
 def _read_all(path: Path) -> list[dict[str, Any]]:
-    if not path.exists():
-        return []
-    records: list[dict[str, Any]] = []
-    with path.open("r", encoding="utf-8") as stream:
-        for line_number, line in enumerate(stream, 1):
-            if not line.strip():
-                continue
-            try:
-                record = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise ValueError(f"Archivo de distribucion invalido en linea {line_number}") from exc
-            if not isinstance(record, dict):
-                raise ValueError(f"Registro no-objeto en linea {line_number}")
-            records.append(record)
-    return records
-
+    return read_jsonl(path, invalid_prefix="Archivo de distribucion invalido en linea", non_object_prefix="Registro no-objeto en linea")
 
 def _append(path: Path, record: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    encoded = json.dumps(record, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n"
-    with path.open("a", encoding="utf-8") as stream:
-        stream.write(encoded)
-        stream.flush()
-        os.fsync(stream.fileno())
-    try:
-        path.chmod(0o600)
-    except OSError:
-        logger.debug("distribution state path unavailable", exc_info=True)
-
+    append_jsonl(path, record)
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)

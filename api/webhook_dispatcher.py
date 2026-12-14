@@ -1,6 +1,8 @@
 """Despacho durable de webhooks con firma, idempotencia y SSRF revalidado."""
 from __future__ import annotations
 
+from api.jsonl_store import append_jsonl
+
 import hashlib
 import hmac
 import json
@@ -42,22 +44,13 @@ def _sign_payload(payload: dict) -> str:
 
 def _log_dead_letter(url: str, payload: dict, error: str) -> None:
     path = _dead_letter_file()
-    path.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "url": url,
         "payload": payload,
         "error": error[:500],
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
-    with path.open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    try:
-        path.chmod(0o600)
-    except OSError:
-        logger.debug("webhook state path unavailable", exc_info=True)
-
+    append_jsonl(path, record)
 
 def _child_traceparent(
     trace_id: str, parent_traceparent: str | None = None
