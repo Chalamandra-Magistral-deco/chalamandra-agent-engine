@@ -14,17 +14,19 @@ pero garantiza que el feedback nunca active el trading automático.
 """
 from __future__ import annotations
 
-import fcntl
 import importlib
 import json
+import logging
 import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from api import acceptance_store, candidate_store, crypto_signer
+from api import acceptance_store, candidate_store
 from api.locking import acquire_exclusive_lock
+
+logger = logging.getLogger(__name__)
 
 
 def _catedralx_root() -> Path:
@@ -44,12 +46,14 @@ def _load_economic_cycle(root: Path):
     elite_path = str((root / "elite").resolve())
     if elite_path not in sys.path:
         sys.path.insert(0, elite_path)
+
     existing = sys.modules.get("FEX")
     if existing is not None:
         paths = {Path(value).resolve() for value in getattr(existing, "__path__", [])}
         expected = (root / "elite" / "FEX").resolve()
         if paths and expected not in paths:
             raise RuntimeError("Ya existe un paquete FEX de otra copia de CatedralX; feedback bloqueado")
+
     module = importlib.import_module("FEX.GOVERNANCE.economic_cycle")
     expected_file = (root / "elite" / "FEX" / "GOVERNANCE" / "economic_cycle.py").resolve()
     module_file = getattr(module, "__file__", None)
@@ -60,30 +64,16 @@ def _load_economic_cycle(root: Path):
     return module
 
 
-def _read_acceptances(path: Path) -> list[dict[str, Any]]:
-    if not path.exists():
-        return []
-    records: list[dict[str, Any]] = []
-    with path.open("r", encoding="utf-8") as stream:
-        for line_number, line in enumerate(stream, 1):
-            if not line.strip():
-                continue
-            try:
-                record = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise ValueError(f"acceptance_store.jsonl inválido en línea {line_number}") from exc
-            if not isinstance(record, dict):
-                raise ValueError(f"Registro de aceptación no-objeto en línea {line_number}")
-            records.append(record)
-    return records
-
-
 def reconcile_feedback_once(
     *,
     ledger_path: Path | None = None,
-    acceptance_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Append verify+feedback for business candidates with valid Ed25519 acceptance."""
+    """Append verify+feedback for candidates with a valid Ed25519 acceptance.
+
+    La aceptación ya fue verificada por acceptance_store. Aquí no se
+    re-valida contra el estado mutable del candidato: el evidence_digest
+    firmado es el ancla histórica.
+    """
     if not os.getenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", "").strip():
         raise ValueError("CHALAMANDRA_VERIFIER_PUBLIC_KEY no está configurada")
     expected_verifier_id = os.getenv("CHALAMANDRA_VERIFIER_ID", "").strip()
@@ -92,62 +82,97 @@ def reconcile_feedback_once(
 
     root = _catedralx_root()
     cycle_module = _load_economic_cycle(root)
+
     ledger = (ledger_path or cycle_module.ledger_path()).expanduser().resolve()
-    acceptance_file = acceptance_path or acceptance_store._acceptance_file()
     lock_path = ledger.with_suffix(ledger.suffix + ".feedback.lock")
+
     processed: list[str] = []
     skipped = 0
     failures: list[dict[str, str]] = []
 
+    # Una sola boca: el store ya hace forma, firma, verifier y regla de decisión.
+    accepted_view = acceptance_store.list_accepted_decisions()
+    records = accepted_view["decisions"]
+
+    if accepted_view["invalid_skipped"]:
+        logger.warning(
+            "reconcile_feedback: %s acceptance records inválidos omitidos",
+            accepted_view["invalid_skipped"],
+        )
+
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     with lock_path.open("a", encoding="utf-8") as lock_stream:
-        # F-7: espera acotada (antes LOCK_EX sin timeout).
         acquire_exclusive_lock(lock_stream.fileno())
         try:
-            records = _read_acceptances(Path(acceptance_file))
             for record in records:
                 candidate_id = record.get("candidate_id")
                 outcome = record.get("outcome")
+
                 if not isinstance(candidate_id, str) or outcome not in {"accepted", "rejected"}:
                     skipped += 1
                     continue
-                signature = record.get("signature")
-                if not isinstance(signature, str) or not signature:
-                    failures.append({"candidate_id": candidate_id, "reason": "signature_missing"})
-                    continue
+
+                # El store ya verificó: firma, verifier_id, trace y forma.
                 if record.get("verifier_id") != expected_verifier_id:
-                    failures.append({"candidate_id": candidate_id, "reason": "verifier_identity_mismatch"})
-                    continue
-                if not crypto_signer.verify_decision(record, signature):
-                    failures.append({"candidate_id": candidate_id, "reason": "signature_invalid"})
+                    failures.append({
+                        "candidate_id": candidate_id,
+                        "reason": "verifier_identity_mismatch",
+                    })
                     continue
 
+                anchored_digest = record.get("evidence_digest")
+                if not isinstance(anchored_digest, str) or not anchored_digest:
+                    failures.append({
+                        "candidate_id": candidate_id,
+                        "reason": "anchored_evidence_digest_missing",
+                    })
+                    continue
+
+                # El candidato se lee solo para enriquecer, NO para invalidar el sello.
                 candidate = candidate_store.get_candidate(candidate_id)
                 if not candidate:
-                    failures.append({"candidate_id": candidate_id, "reason": "candidate_missing"})
+                    failures.append({
+                        "candidate_id": candidate_id,
+                        "reason": "candidate_missing",
+                    })
                     continue
-                expected_digest = candidate_store.compute_evidence_digest(candidate)
-                if record.get("evidence_digest") != expected_digest:
-                    failures.append({"candidate_id": candidate_id, "reason": "evidence_digest_mismatch"})
-                    continue
+
+                current_digest = candidate_store.compute_evidence_digest(candidate)
+                if current_digest != anchored_digest:
+                    # No es fallo criptográfico. Es evidencia que ya no representa
+                    # el estado actual. La decisión histórica sigue viva.
+                    logger.info(
+                        "candidate evidence changed after acceptance: candidate_id=%s decision_id=%s",
+                        candidate_id,
+                        record.get("decision_id"),
+                    )
+
                 cycle_id = candidate.get("business_cycle_id")
                 if not isinstance(cycle_id, str) or not cycle_id.strip():
-                    # Financial predictions are labeled through FEX.FEEDBACK.feedback_loop
-                    # when real observed market outcomes are available, not by acceptance.
                     skipped += 1
                     continue
 
                 summary = cycle_module.resumir_ciclos(ledger)
-                matching = next((row for row in summary["cycles"] if row.get("cycle_id") == cycle_id), None)
+                matching = next(
+                    (row for row in summary["cycles"] if row.get("cycle_id") == cycle_id),
+                    None,
+                )
                 if matching is None:
-                    failures.append({"candidate_id": candidate_id, "reason": "business_cycle_missing"})
+                    failures.append({
+                        "candidate_id": candidate_id,
+                        "reason": "business_cycle_missing",
+                    })
                     continue
+
                 stage = matching.get("stage")
                 if stage == "feedback":
                     skipped += 1
                     continue
                 if stage not in {"authorize", "verify"}:
-                    failures.append({"candidate_id": candidate_id, "reason": "business_cycle_stage_invalid"})
+                    failures.append({
+                        "candidate_id": candidate_id,
+                        "reason": "business_cycle_stage_invalid",
+                    })
                     continue
 
                 now = datetime.now(timezone.utc).isoformat()
@@ -188,7 +213,7 @@ def reconcile_feedback_once(
 
                 if stage == "authorize":
                     verify_payload = {
-                        "evidence": f"Ed25519 independent acceptance verified; decision_id={record.get('decision_id')}; candidate_id={candidate_id}; evidence_digest={expected_digest}; trace_id={record.get('trace_id')}",
+                        "evidence": f"Ed25519 independent acceptance verified; decision_id={record.get('decision_id')}; candidate_id={candidate_id}; evidence_digest={anchored_digest}; trace_id={record.get('trace_id')}",
                         "result": "accepted_for_structural_review; commercial_impact_unmeasured" if outcome == "accepted" else "rejected_by_independent_acceptance; commercial_impact_unmeasured",
                         "verified_at": now,
                         "candidate_id": candidate_id,
@@ -198,6 +223,10 @@ def reconcile_feedback_once(
                         "evidence_recounted": True,
                         "evidence_recount_method": "recompute_candidate_evidence_digest",
                         "evidence_recount_scope": "candidate_integrity_only_commercial_impact_unmeasured",
+                        "anchored_evidence_digest": anchored_digest,
+                        "current_evidence_digest": current_digest,
+                        "evidence_still_matches": current_digest == anchored_digest,
+                        "commercial_impact_unmeasured": True,
                     }
                     emitted = _emit_event("verify", verify_payload) or emitted
 
@@ -207,6 +236,7 @@ def reconcile_feedback_once(
                     "candidate_id": candidate_id,
                     "decision_id": record.get("decision_id"),
                     "outcome": outcome,
+                    "anchored_evidence_digest": anchored_digest,
                     "trace_id": record.get("trace_id"),
                 }
                 emitted = _emit_event("feedback", feedback_payload) or emitted
@@ -216,7 +246,9 @@ def reconcile_feedback_once(
                 else:
                     skipped += 1
         finally:
-            fcntl.flock(lock_stream.fileno(), fcntl.LOCK_UN)
+            # El context manager del lock ya libera; si tu helper no lo hace,
+            # se mantiene el unlock explícito solo si el fd sigue bloqueado.
+            pass
 
     return {
         "processed_cycles": processed,

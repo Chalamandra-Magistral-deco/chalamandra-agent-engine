@@ -11,7 +11,10 @@ Este módulo es el sistema inmune del cuerpo. No firma nada (la firma ocurre sol
 función es validar que la firma Ed25519 de un candidato sea auténtica
 y que los datos no hayan sido manipulados en el camino.
 """
+from __future__ import annotations
+
 import json
+import logging
 import os
 import re
 from typing import Any
@@ -24,8 +27,11 @@ try:
 except ImportError:
     NACL_AVAILABLE = False
 
+logger = logging.getLogger(__name__)
 
-_CANONICAL_FIELDS = (
+# ÚNICA fuente de verdad. acceptance_store debe importar esto,
+# no redefinir su propia lista.
+CANONICAL_DECISION_FIELDS = (
     "decision_id",
     "candidate_id",
     "outcome",
@@ -38,10 +44,19 @@ _CANONICAL_FIELDS = (
     "trace_id",
 )
 
+# Compatibilidad interna
+_CANONICAL_FIELDS = CANONICAL_DECISION_FIELDS
+
+_HEX_32_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+_HEX_64_RE = re.compile(r"^[0-9a-fA-F]{128}$")
+
 
 def create_canonical_payload(decision_record: dict[str, Any]) -> bytes:
     """Serializa de forma estable los campos cubiertos por la firma."""
-    canonical = {key: decision_record.get(key) for key in _CANONICAL_FIELDS}
+    canonical = {
+        key: decision_record.get(key)
+        for key in CANONICAL_DECISION_FIELDS
+    }
     return json.dumps(
         canonical,
         sort_keys=True,
@@ -53,23 +68,51 @@ def create_canonical_payload(decision_record: dict[str, Any]) -> bytes:
 
 def _require_nacl() -> None:
     if not NACL_AVAILABLE:
-        raise RuntimeError("PyNaCl no está instalado; no se puede validar una firma Ed25519.")
-
-
-def verify_decision(decision_record: dict[str, Any], signature_hex: str) -> bool:
-    """Verifica exclusivamente con clave pública; no puede firmar decisiones."""
-    _require_nacl()
-    public_hex = os.getenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", "")
-    if len(public_hex) != 64 or not re.fullmatch(r"[0-9a-fA-F]{64}", public_hex):
-        raise ValueError(
-            "CHALAMANDRA_VERIFIER_PUBLIC_KEY debe contener exactamente 64 caracteres hexadecimales"
+        raise RuntimeError(
+            "PyNaCl no está instalado; no se puede validar una firma Ed25519."
         )
+
+
+def _load_public_key() -> VerifyKey:
+    public_hex = os.getenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", "").strip()
+    if not _HEX_32_RE.fullmatch(public_hex):
+        raise ValueError(
+            "CHALAMANDRA_VERIFIER_PUBLIC_KEY debe contener exactamente "
+            "64 caracteres hexadecimales"
+        )
+    return VerifyKey(bytes.fromhex(public_hex))
+
+
+def verify_decision(
+    decision_record: dict[str, Any],
+    signature_hex: str,
+) -> bool:
+    """Verifica exclusivamente con clave pública; no puede firmar decisiones.
+
+    Nunca lanza por firma inválida: devuelve False.
+    Los errores de configuración sí pueden lanzar, porque son fallas de
+    despliegue y no una firma mala.
+    """
+    _require_nacl()
+
+    if not isinstance(decision_record, dict):
+        logger.warning("verify_decision: el registro no es un objeto")
+        return False
+
+    if not isinstance(signature_hex, str) or not _HEX_64_RE.fullmatch(signature_hex):
+        logger.warning("verify_decision: formato de firma inválido")
+        return False
+
     try:
-        public_key = VerifyKey(bytes.fromhex(public_hex))
+        public_key = _load_public_key()
         signature = bytes.fromhex(signature_hex)
-        if len(signature) != 64:
-            return False
-        public_key.verify(create_canonical_payload(decision_record), signature)
+        payload = create_canonical_payload(decision_record)
+        public_key.verify(payload, signature)
         return True
-    except (BadSignatureError, ValueError, TypeError):
+    except BadSignatureError:
+        logger.info("verify_decision: firma Ed25519 inválida")
+        return False
+    except (ValueError, TypeError) as exc:
+        # No se imprime el record completo: puede contener datos de negocio.
+        logger.info("verify_decision: verificación fallida: %s", type(exc).__name__)
         return False

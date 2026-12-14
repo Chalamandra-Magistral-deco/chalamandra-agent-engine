@@ -31,6 +31,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_RETRY_INTERVAL_SECONDS = 300
 DEFAULT_DISPATCH_LEASE_SECONDS = 300
 
+# Estados que nunca deben ser pisados por la reparación operativa.
 _TERMINAL_NEGATIVE_STATUSES = {"failed", "blocked", "rejected", "cancelled"}
 
 
@@ -64,21 +65,28 @@ def _parse_time(value: Any) -> datetime | None:
 
 
 def _synchronize_accepted_tasks(result_id: str) -> bool:
-    """Repara la transicion acceptance -> taskbus. Fail closed."""
+    """Repair the acceptance-to-TaskBus transition; fail closed.
+
+    Solo repara el estado operativo perdido por un crash.
+    Nunca sobrescribe tareas en estado terminal negativo.
+    """
     task_states = task_bus.get_result_task_statuses(result_id)
     if not task_states:
         return False
 
     statuses = [item.get("status") for item in task_states]
 
+    # Si hay cualquier tarea terminal negativa, no se distribuye.
     if any(status in _TERMINAL_NEGATIVE_STATUSES for status in statuses):
         logger.info(
-            "distribution skip: result_id=%s tiene tareas negativas",
+            "distribution skipped: result_id=%s tiene tareas en estado negativo",
             result_id,
         )
         return False
 
     if any(status != "accepted" for status in statuses):
+        # Reparación: solo marca el resultado aceptado.
+        # task_bus debe respetar los estados terminales.
         task_bus.mark_result_accepted(result_id)
         task_states = task_bus.get_result_task_statuses(result_id)
 
@@ -104,7 +112,7 @@ def reconcile_failed_distributions(
         else _retry_interval_seconds()
     )
     if isinstance(interval, bool) or not isinstance(interval, int) or interval < 0:
-        raise ValueError("min_interval_seconds debe ser entero no negativo")
+        raise ValueError("min_interval_seconds debe ser un entero no negativo")
 
     now_dt = now or datetime.now(timezone.utc)
     listing = acceptance_store.list_accepted_decisions()
@@ -133,8 +141,9 @@ def reconcile_failed_distributions(
             operationally_accepted = _synchronize_accepted_tasks(result_id)
         except Exception as exc:
             logger.warning(
-                "sync error: result_id=%s err=%s",
+                "distribution sync error: result_id=%s decision_id=%s error=%s",
                 result_id,
+                decision_id,
                 type(exc).__name__,
             )
             operationally_accepted = False
@@ -175,10 +184,11 @@ def reconcile_failed_distributions(
                 trace_id=trace_id,
                 event_id=event_id,
             )
-        except Exception as exc:
-            logger.warning(
-                "dispatch fallo: result_id=%s err=%s",
+        except (OSError, RuntimeError, ValueError) as exc:
+            logger.info(
+                "distribution dispatch failed: result_id=%s event_id=%s error=%s",
                 result_id,
+                event_id,
                 type(exc).__name__,
             )
             report["still_failed"] += 1
@@ -186,9 +196,12 @@ def reconcile_failed_distributions(
 
         report["retried"] += 1
 
+        # Contrato esperado:
+        #   >0  = entregado
+        #   ==0 = ya entregado / idempotente
         if delivered_count > 0:
             report["delivered"] += 1
         else:
-            report["still_failed"] += 1
+            report["already_delivered"] += 1
 
     return report
