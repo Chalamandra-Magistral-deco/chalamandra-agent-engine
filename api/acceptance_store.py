@@ -289,6 +289,7 @@ def list_accepted_decisions() -> dict[str, Any]:
     decisions: list[dict[str, Any]] = []
     invalid_skipped = 0
     errors: list[dict[str, Any]] = []
+    invalid_errors: list[dict] = []
 
     with store.locked() as db:
         latest = store.latest_by_key(db, "candidate_id")
@@ -308,6 +309,7 @@ def list_accepted_decisions() -> dict[str, Any]:
                 "acceptance record omitido: candidate_id inválido, decision_id=%s",
                 decision_id,
             )
+            invalid_errors.append(_invalid_error(record, "invalid_candidate_id"))
             continue
 
         try:
@@ -325,13 +327,39 @@ def list_accepted_decisions() -> dict[str, Any]:
                 decision_id,
                 exc,
             )
+            invalid_errors.append(_invalid_error(record, _classify_invalid_reason(str(exc))))
             continue
 
         if validated.get("outcome") == "accepted":
             decisions.append(validated)
 
+    globals()['_LAST_INVALID_ERRORS'] = list(invalid_errors)
     return {
         "decisions": decisions,
         "invalid_skipped": invalid_skipped,
         "errors": errors,
     }
+
+
+_LAST_INVALID_ERRORS: list[dict] = []
+
+
+def _invalid_error(record, reason: str) -> dict[str, str]:
+    cid = record.get("candidate_id") if isinstance(record, dict) else None
+    return {"candidate_id": cid, "reason": reason}
+
+
+def _classify_invalid_reason(err_text: str) -> str:
+    low = (err_text or "").lower()
+    if "firma" in low or "signature" in low or "ed25519" in low:
+        return "signature_invalid"
+    return "invalid_acceptance"
+
+
+def list_invalid_acceptance_errors():
+    """Solo errores que el store detectó durante verificación."""
+    try:
+        list_accepted_decisions()
+    except Exception:
+        pass
+    return list(globals().get("_LAST_INVALID_ERRORS", []))

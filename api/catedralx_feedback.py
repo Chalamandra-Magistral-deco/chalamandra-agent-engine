@@ -92,6 +92,7 @@ def reconcile_feedback_once(
 
     # Una sola boca: el store ya hace forma, firma, verifier y regla de decisión.
     accepted_view = acceptance_store.list_accepted_decisions()
+    failures.extend(acceptance_store.list_invalid_acceptance_errors())
     records = accepted_view["decisions"]
 
     if accepted_view["invalid_skipped"]:
