@@ -53,7 +53,7 @@ MAX_TASK_CHARS = 8_000
 
 def _is_loopback_host(host: str) -> bool:
     """Allow loopback, plus explicit wildcard binding inside a controlled container."""
-    if host == "0.0.0.0" and os.getenv("ALLOW_CONTAINER_BIND", "").strip().lower() == "true":
+    if host == "0.0.0.0" and os.getenv("ALLOW_CONTAINER_BIND", "").strip().lower() == "true":  # nosec B104  # opt-in explícito documentado y testeado
         return True
     if host.casefold() == "localhost":
         return True
