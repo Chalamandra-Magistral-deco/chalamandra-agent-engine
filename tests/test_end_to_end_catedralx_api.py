@@ -93,7 +93,7 @@ def _sign_decision(decision):
 def test_catedralx_to_agents_api_worker_preserves_blocked_missing_input(tmp_path, monkeypatch):
     pytest.importorskip("numpy")
     from api import acceptance_store, candidate_store, subscription_store, task_bus, worker_loop
-    from api.server import create_server
+    from api.server_loop import create_server
 
     jwt_secret = "integration-test-jwt-secret-32-bytes-minimum"
     service_secret = "integration-test-catedralx-service-jwt-secret-2026"

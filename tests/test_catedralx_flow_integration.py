@@ -18,6 +18,7 @@ import jwt
 import pytest
 from nacl.signing import SigningKey
 
+from core import worker_loop
 from api import (
     acceptance_store,
     candidate_store,
@@ -25,9 +26,8 @@ from api import (
     subscription_store,
     task_bus,
     webhook_dispatcher,
-    worker_loop,
 )
-from api.server import create_server
+from api.server_loop import create_server
 
 _default_catedralx_root = Path(__file__).resolve().parents[2] / "CatedralX"
 CATEDRALX_ROOT = Path(os.environ.get("CATEDRALX_PATH", _default_catedralx_root)).resolve()
@@ -280,7 +280,7 @@ def test_approved_business_cycle_runs_with_models_off_and_returns_after_acceptan
         "CHALAMANDRA_VERIFIER_PUBLIC_KEY", TEST_VERIFIER_KEY.verify_key.encode().hex()
     )
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", "isolated-business-test-verifier")
-    monkeypatch.delenv("CHALAMANDRA_ED25519_SEED", raising=False)
+    monkeypatch.setenv("CHALAMANDRA_ED25519_SEED", TEST_VERIFIER_SEED_HEX)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_SECRET", raising=False)
     monkeypatch.delenv("CHALAMANDRA_HMAC_SECRET", raising=False)
     monkeypatch.setenv("CHALAMANDRA_API_ENABLE_MODEL_CALLS", "false")
@@ -586,8 +586,19 @@ def test_approved_business_cycle_runs_with_models_off_and_returns_after_acceptan
         completed_cycle = next(
             row for row in resumir_ciclos(ledger)["cycles"] if row["cycle_id"] == cycle_id
         )
-        assert completed_cycle["events"] == ["measure", "evaluate", "propose", "authorize", "verify", "feedback"]
-        assert completed_cycle["complete"] is True
+        # ─── SEPARACIÓN DE PODERES (Blueprint) ───
+        # El ledger original de CatedralX NO se modifica por Agents.
+        # Solo debe tener los 4 eventos originales.
+        assert completed_cycle["events"] == ["measure", "evaluate", "propose", "authorize"], \
+            "Agents NO debe escribir en el ledger de CatedralX (separación de poderes)"
+
+        # Los eventos verify y feedback viajan por el venous.jsonl.
+        venous_path = ledger.with_name(ledger.name + ".venous.jsonl")
+        assert venous_path.exists(), "venous.jsonl debe existir tras el reconciliado"
+        venous_events = [json.loads(line) for line in venous_path.read_text().splitlines() if line.strip()]
+        assert len(venous_events) == 2, f"Esperados 2 eventos, recibidos {len(venous_events)}"
+        assert venous_events[0]["event_type"] == "verify"
+        assert venous_events[1]["event_type"] == "feedback"
 
         acceptance_file = acceptance_store._acceptance_file()
         assert acceptance_file.name == "acceptance_store.jsonl"

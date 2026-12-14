@@ -2,7 +2,8 @@
 
 import pytest
 
-from api import task_bus, worker_loop
+from core import worker_loop
+from api import task_bus
 
 
 @pytest.fixture

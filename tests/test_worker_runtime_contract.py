@@ -1,5 +1,5 @@
 """Worker runtime invariants: lease fencing and bounded execution lifetime."""
-from api import worker_loop
+from core import worker_loop
 
 
 def test_worker_claim_lease_exceeds_hard_task_timeout():

@@ -1058,7 +1058,7 @@ def _run_worker_loop(stop_event=None):
             "CHALAMANDRA_FEEDBACK_RECONCILE_INTERVAL_SECONDS debe estar entre 5 y 3600"
         )
     task_bus.init_db()
-    print(f"Worker persistente iniciado pid={os.getpid()} poll={poll_interval}s")
+    logger.info("worker started", extra={"pid": os.getpid(), "poll_interval": poll_interval})
     write_worker_heartbeat("idle")
     last_distribution_reconcile = 0.0
     last_feedback_reconcile = 0.0
@@ -1069,7 +1069,7 @@ def _run_worker_loop(stop_event=None):
         try:
             publication_report = candidate_store.reconcile_pending_publications()
         except Exception as exc:
-            print(f"[worker] candidate publication reconciliation failed: {exc}")
+            logger.exception("candidate publication reconciliation failed", extra={"trace_id": trace_id})
         else:
             if publication_report["published"]:
                 print(
@@ -1090,7 +1090,7 @@ def _run_worker_loop(stop_event=None):
             try:
                 distribution_report = distribution_reconciler.reconcile_failed_distributions()
             except Exception as exc:
-                print(f"[worker] distribution reconciliation failed: {exc}")
+                logger.exception("distribution reconciliation failed", extra={"trace_id": trace_id})
             else:
                 if distribution_report["retried"]:
                     print(
@@ -1112,7 +1112,7 @@ def _run_worker_loop(stop_event=None):
             try:
                 feedback_report = catedralx_feedback.reconcile_feedback_once()
             except Exception as exc:
-                print(f"[worker] CatedralX feedback reconciliation failed: {exc}")
+                logger.exception("catedralx feedback reconciliation failed", extra={"trace_id": trace_id})
             else:
                 if feedback_report["processed_count"] or feedback_report["errors"]:
                     print(
@@ -1135,7 +1135,7 @@ def _run_worker_loop(stop_event=None):
                     None,
                     lease_token=task.get("lease_token"),
                 )
-                print(f"[worker] task {task['task_id']} timeout 60s -> failed")
+                logger.warning("task timeout", extra={"task_id": task["task_id"], "timeout_s": 60})
             except Exception as exc:
                 task_bus.mark_task_completed(
                     task["task_id"],
@@ -1143,7 +1143,7 @@ def _run_worker_loop(stop_event=None):
                     None,
                     lease_token=task.get("lease_token"),
                 )
-                print(f"[worker] task {task['task_id']} exception -> failed: {exc}")
+                logger.exception("task failed", extra={"task_id": task["task_id"]})
             finally:
                 signal.alarm(0)
             # Do not sleep after useful work; immediately claim the next task.
@@ -1213,7 +1213,7 @@ def main():
                     process.join()
                     del children[slot]
                     if not stop_event.is_set():
-                        print(f"[worker-supervisor] restarting slot={slot} exit={process.exitcode}")
+                        logger.warning("supervisor restarting slot", extra={"slot": slot, "exitcode": process.exitcode})
                         spawn_worker(slot)
     finally:
         stop_event.set()

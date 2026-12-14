@@ -13,7 +13,7 @@ import pytest
 from nacl.signing import SigningKey
 
 from api.crypto_signer import create_canonical_payload
-from api.server import create_server
+from api.server_loop import create_server
 
 TEST_JWT_SECRET = "test-jwt-secret-32-bytes-minimum"
 TEST_VERIFIER_SEED_HEX = "11" * 32

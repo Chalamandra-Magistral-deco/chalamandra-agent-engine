@@ -178,8 +178,9 @@ def test_fex_full_lifecycle_through_api_worker_and_feedback(
     from types import SimpleNamespace
 
     import jwt
-    from api import task_bus, worker_loop
-    from api.server import create_server
+    from api import task_bus
+    from core import worker_loop
+    from api.server_loop import create_server
 
     state_root = tmp_path / "state"
     monkeypatch.setenv("CHALAMANDRA_STATE_DIR", str(state_root))

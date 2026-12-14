@@ -5,6 +5,7 @@ from unittest.mock import Mock
 import pytest
 from nacl.signing import SigningKey
 
+from core import worker_loop
 from api import (
     acceptance_store,
     candidate_store,
@@ -12,7 +13,6 @@ from api import (
     distribution_store,
     subscription_store,
     task_bus,
-    worker_loop,
 )
 from api.crypto_signer import create_canonical_payload
 from api.safe_http import ResolvedWebhookTarget

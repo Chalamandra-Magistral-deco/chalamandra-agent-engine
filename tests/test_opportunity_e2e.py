@@ -30,7 +30,7 @@ from api import (
     task_bus,
     webhook_dispatcher,
 )
-from api.server import create_server
+from api.server_loop import create_server
 
 
 TEST_VERIFIER_SEED_HEX = "44" * 32

@@ -168,8 +168,8 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             )
         except OSError as exc:
             # Trace storage failure is observable; never print request bodies or secrets.
-            print(f"trace_store_error trace_id={trace_id} error={type(exc).__name__}")
-        print(f"api {client} trace_id={trace_id} {self.command} {safe_path} status={status or '-'}")
+            logger.error("trace store error", extra={"trace_id": trace_id, "error_type": type(exc).__name__})
+        logger.info("http request", extra={"client": client, "trace_id": trace_id, "method": self.command, "path": safe_path, "status": status})
 
     def _send_json(self, status: HTTPStatus, payload: Any) -> None:
         encoded = json.dumps(
