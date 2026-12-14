@@ -32,3 +32,9 @@ def is_valid_evidence_digest(value) -> bool:
 
 def is_valid_opportunity_digest(value) -> bool:
     return is_valid_sha256_hex(value)
+
+_RESULT_ID_RE = re.compile(r"^[0-9a-f]{32}$")
+
+def is_valid_result_id(value) -> bool:
+    # Identidad del resultado, no correlacion. Permite 0*32 como hoy; distinto de trace_id que lo rechaza.
+    return isinstance(value, str) and _RESULT_ID_RE.fullmatch(value) is not None

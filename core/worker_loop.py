@@ -34,7 +34,7 @@ from api.task_contracts import (
 from core.master import Master
 from telemetry.resources import record_task_resources
 from api.heartbeat import write_worker_heartbeat
-from api.validation import is_valid_cycle_digest, is_valid_evaluation_hash, is_valid_trace_id
+from api.validation import is_valid_cycle_digest, is_valid_evaluation_hash, is_valid_result_id, is_valid_trace_id
 logger = logging.getLogger("chalamandra.worker")
 
 
@@ -439,7 +439,7 @@ def _run_catedralx_opportunity(payload: dict) -> dict:
             or parsed.get("evaluation_domain") != "business_opportunity"
             or parsed.get("status") != "ANALYSIS_COMPLETE"
             or not isinstance(parsed.get("result_id"), str)
-            or not re.fullmatch(r"[0-9a-f]{32}", parsed["result_id"])
+            or not is_valid_result_id(parsed["result_id"])
             or parsed.get("trace_id") != trace_id
             or not isinstance(parsed.get("evaluation_hash"), str)
             or not is_valid_evaluation_hash(parsed.get("evaluation_hash"))
