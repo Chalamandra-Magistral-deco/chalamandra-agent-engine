@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+import pytest
+pytest.importorskip("hypothesis")
 from hypothesis import given, strategies as st, settings, assume
 
 from core.cognitive_state import CognitiveController, CognitiveInputs, _unit
