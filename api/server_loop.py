@@ -33,6 +33,7 @@ from api.task_contracts import (
 from api import candidate_store
 from api import trace_store
 from api.trace_parser import parse_traceparent
+from api.validation import is_valid_trace_id
 import threading
 from collections.abc import Mapping
 from dataclasses import asdict, is_dataclass
@@ -170,7 +171,7 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             )
         except OSError as exc:
             # Trace storage failure is observable; never print request bodies or secrets.
-            logger.error("trace store error", extra={"trace_id": trace_id, "error_type": type(exc).__name__})
+            logger.exception("trace store error", extra={"trace_id": trace_id, "error_type": type(exc).__name__, "error": str(exc)})
         logger.info("http request", extra={"client": client, "trace_id": trace_id, "method": self.command, "path": safe_path, "status": status})
 
     def _send_json(self, status: HTTPStatus, payload: Any) -> None:
@@ -733,7 +734,7 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                 })
                 return
             trace_id = acceptance.get("trace_id") or candidate.get("trace_id")
-            if not isinstance(trace_id, str) or len(trace_id) != 32:
+            if not is_valid_trace_id(trace_id) or trace_id == "0" * 32:
                 self._send_json(HTTPStatus.CONFLICT, {"error": "accepted_result_trace_id_invalid"})
                 return
             requested_trace_id = body.get("trace_id")
