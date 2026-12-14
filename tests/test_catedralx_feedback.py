@@ -106,19 +106,39 @@ def test_verified_business_acceptance_closes_economic_cycle_once(monkeypatch, tm
     assert result["processed_cycles"] == [cycle_id]
     assert result["processed_count"] == 1
     assert result["errors"] == []
+
+    # ─── SEPARACIÓN DE PODERES (Blueprint) ───
+    # Agents ya NO escribe en el ledger de CatedralX. Emite un venous.jsonl
+    # firmado con Ed25519 que CatedralX consumirá con su propio reconciliador.
+
+    # 1. El ledger de CatedralX NO se modificó (solo tiene los 4 eventos originales).
     summary = resumir_ciclos(ledger)
     cycle = next(row for row in summary["cycles"] if row["cycle_id"] == cycle_id)
-    assert cycle["events"] == ["measure", "evaluate", "propose", "authorize", "verify", "feedback"]
-    assert cycle["complete"] is True
+    assert cycle["events"] == ["measure", "evaluate", "propose", "authorize"], \
+        "Agents NO debe escribir en el ledger de CatedralX (separación de poderes)"
 
+    # 2. Se creó el venous.jsonl con 2 eventos firmados con Ed25519.
+    venous_path = ledger.with_name(ledger.name + ".venous.jsonl")
+    assert venous_path.exists(), "venous.jsonl debe existir tras el reconciliado"
+    venous_events = [json.loads(line) for line in venous_path.read_text().splitlines() if line.strip()]
+    assert len(venous_events) == 2, f"Esperados 2 eventos, recibidos {len(venous_events)}"
+    assert venous_events[0]["event_type"] == "verify"
+    assert venous_events[1]["event_type"] == "feedback"
+    for event in venous_events:
+        assert event["cycle_id"] == cycle_id
+        assert isinstance(event.get("signature"), str), "Cada evento debe tener firma Ed25519"
+        assert len(event["signature"]) == 128, "Firma Ed25519 hex = 128 caracteres"
+
+    # 3. El payload del feedback incluye la lección de honestidad comercial.
+    feedback_payload = venous_events[1]["payload"]
+    assert "no demuestra por sí solo" in feedback_payload["lesson"]
+
+    # 4. Una segunda llamada es idempotente (no duplica eventos en venous.jsonl).
     repeated = reconcile_feedback_once(ledger_path=ledger)
     assert repeated["processed_count"] == 0
-    assert repeated["skipped"] == 1
-    records = [json.loads(line) for line in ledger.read_text().splitlines()]
-    assert sum(row.get("event_type") == "verify" for row in records) == 1
-    assert sum(row.get("event_type") == "feedback" for row in records) == 1
-    feedback = next(row for row in records if row.get("event_type") == "feedback")
-    assert "no demuestra por sí solo" in feedback["payload"]["lesson"]
+    assert repeated["skipped"] >= 1
+    venous_events_after = [json.loads(line) for line in venous_path.read_text().splitlines() if line.strip()]
+    assert len(venous_events_after) == 2, "No debe duplicar eventos en venous.jsonl"
 
 
 def test_invalid_signature_does_not_advance_business_cycle(monkeypatch, tmp_path):
@@ -313,6 +333,7 @@ def test_fex_full_lifecycle_through_api_worker_and_feedback(
             verifier_key.verify_key.encode().hex(),
         )
         monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", verifier_id)
+        monkeypatch.setenv("CHALAMANDRA_ED25519_SEED", verifier_key.encode().hex())
         decision = _signed_acceptance(candidate, verifier_key, verifier_id)
         decision["decision_id"] = str(uuid.uuid4())
         decision["criteria_checked"] = [
@@ -363,10 +384,19 @@ def test_fex_full_lifecycle_through_api_worker_and_feedback(
             row for row in resumir_ciclos(cycle_ledger)["cycles"]
             if row["cycle_id"] == cycle_id
         )
-        assert cycle["events"] == [
-            "measure", "evaluate", "propose", "authorize", "verify", "feedback"
-        ]
-        assert cycle["complete"] is True
+        # ─── SEPARACIÓN DE PODERES (Blueprint) ───
+        # El ledger original de CatedralX NO se modifica por Agents.
+        # Solo debe tener los 4 eventos originales.
+        assert cycle["events"] == ["measure", "evaluate", "propose", "authorize"], \
+            "Agents NO debe escribir en el ledger de CatedralX (separación de poderes)"
+
+        # Los eventos verify y feedback viajan por el venous.jsonl.
+        venous_path = cycle_ledger.with_name(cycle_ledger.name + ".venous.jsonl")
+        assert venous_path.exists(), "venous.jsonl debe existir tras el reconciliado"
+        venous_events = [json.loads(line) for line in venous_path.read_text().splitlines() if line.strip()]
+        assert len(venous_events) == 2, f"Esperados 2 eventos, recibidos {len(venous_events)}"
+        assert venous_events[0]["event_type"] == "verify"
+        assert venous_events[1]["event_type"] == "feedback"
 
         repeated = reconcile_feedback_once(ledger_path=cycle_ledger)
         assert repeated["processed_count"] == 0

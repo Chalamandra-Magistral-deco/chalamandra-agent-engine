@@ -154,9 +154,40 @@ def reconcile_feedback_once(
                 # ─── RETORNO VENOSO FIRMADO (Separación de Poderes) ───
                 # Agents NO escribe en el ledger de CatedralX. Emite un evento
                 # firmado con Ed25519 que CatedralX consumirá con su propio script.
+                import os as _os
+                from nacl.signing import SigningKey
+                seed_hex = _os.getenv("CHALAMANDRA_ED25519_SEED", "")
+                if len(seed_hex) != 64:
+                    raise ValueError("CHALAMANDRA_ED25519_SEED no configurada para firmar el retorno venoso.")
+                signing_key = SigningKey(bytes.fromhex(seed_hex))
+                venous_path = ledger.with_name(ledger.name + ".venous.jsonl")
+
+                def _emit_event(evt_type: str, evt_payload: dict) -> bool:
+                    """Emite un evento firmado si no fue emitido antes (idempotente)."""
+                    if venous_path.exists():
+                        with venous_path.open("r", encoding="utf-8") as vf:
+                            existing = [json.loads(line) for line in vf if line.strip()]
+                        if any(e.get("cycle_id") == cycle_id and e.get("event_type") == evt_type for e in existing):
+                            return False
+                    event = {
+                        "schema_version": 1,
+                        "event_type": evt_type,
+                        "cycle_id": cycle_id,
+                        "payload": evt_payload,
+                        "issued_at": now,
+                    }
+                    canonical = json.dumps(event, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+                    event["signature"] = signing_key.sign(canonical).signature.hex()
+                    with venous_path.open("a", encoding="utf-8") as f:
+                        f.write(json.dumps(event, ensure_ascii=False, sort_keys=True) + "\n")
+                        f.flush()
+                        _os.fsync(f.fileno())
+                    return True
+
+                emitted = False
+
                 if stage == "authorize":
-                    event_type = "verify"
-                    payload = {
+                    verify_payload = {
                         "evidence": f"Ed25519 independent acceptance verified; decision_id={record.get('decision_id')}; candidate_id={candidate_id}; evidence_digest={expected_digest}; trace_id={record.get('trace_id')}",
                         "result": "accepted_for_structural_review; commercial_impact_unmeasured" if outcome == "accepted" else "rejected_by_independent_acceptance; commercial_impact_unmeasured",
                         "verified_at": now,
@@ -168,39 +199,22 @@ def reconcile_feedback_once(
                         "evidence_recount_method": "recompute_candidate_evidence_digest",
                         "evidence_recount_scope": "candidate_integrity_only_commercial_impact_unmeasured",
                     }
-                else:
-                    event_type = "feedback"
-                    payload = {
-                        "lesson": "El candidato superó la validación independiente; esto no demuestra por sí solo demanda, ingresos ni impacto comercial." if outcome == "accepted" else "El candidato fue rechazado por la validación independiente; revisar evidencia y criterios.",
-                        "next_action": "medir_resultado_comercial_observado_antes_de_afirmar_impacto" if outcome == "accepted" else "corregir_evidencia_y_solicitar_nueva_revision",
-                        "candidate_id": candidate_id,
-                        "decision_id": record.get("decision_id"),
-                        "outcome": outcome,
-                        "trace_id": record.get("trace_id"),
-                    }
-                venous_event = {
-                    "schema_version": 1,
-                    "event_type": event_type,
-                    "cycle_id": cycle_id,
-                    "payload": payload,
-                    "issued_at": now,
+                    emitted = _emit_event("verify", verify_payload) or emitted
+
+                feedback_payload = {
+                    "lesson": "El candidato superó la validación independiente; esto no demuestra por sí solo demanda, ingresos ni impacto comercial." if outcome == "accepted" else "El candidato fue rechazado por la validación independiente; revisar evidencia y criterios.",
+                    "next_action": "medir_resultado_comercial_observado_antes_de_afirmar_impacto" if outcome == "accepted" else "corregir_evidencia_y_solicitar_nueva_revision",
+                    "candidate_id": candidate_id,
+                    "decision_id": record.get("decision_id"),
+                    "outcome": outcome,
+                    "trace_id": record.get("trace_id"),
                 }
-                # Firmamos con la llave del verificador independiente (Ed25519).
-                import os as _os
-                from nacl.signing import SigningKey
-                seed_hex = _os.getenv("CHALAMANDRA_ED25519_SEED", "")
-                if len(seed_hex) != 64:
-                    raise ValueError("CHALAMANDRA_ED25519_SEED no configurada para firmar el retorno venoso.")
-                signing_key = SigningKey(bytes.fromhex(seed_hex))
-                canonical = json.dumps(venous_event, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-                venous_event["signature"] = signing_key.sign(canonical).signature.hex()
-                # Escribimos en un archivo de retorno (no en el ledger de CatedralX).
-                venous_path = ledger.with_name(ledger.name + ".venous.jsonl")
-                with venous_path.open("a", encoding="utf-8") as f:
-                    f.write(json.dumps(venous_event, ensure_ascii=False, sort_keys=True) + "\n")
-                    f.flush()
-                    _os.fsync(f.fileno())
-                processed.append(cycle_id)
+                emitted = _emit_event("feedback", feedback_payload) or emitted
+
+                if emitted:
+                    processed.append(cycle_id)
+                else:
+                    skipped += 1
         finally:
             fcntl.flock(lock_stream.fileno(), fcntl.LOCK_UN)
 
