@@ -199,7 +199,10 @@ def reconcile_failed_distributions(
         # Contrato esperado:
         #   >0  = entregado
         #   ==0 = ya entregado / idempotente
-        if delivered_count > 0:
+        latest_after = distribution_store.latest_dispatch(result_id)
+        if latest_after is not None and latest_after.get("status") == "failed":
+            report["still_failed"] += 1
+        elif delivered_count > 0:
             report["delivered"] += 1
         else:
             report["already_delivered"] += 1
