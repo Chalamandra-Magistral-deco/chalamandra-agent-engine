@@ -92,7 +92,8 @@ def _sign_decision(decision):
 
 def test_catedralx_to_agents_api_worker_preserves_blocked_missing_input(tmp_path, monkeypatch):
     pytest.importorskip("numpy")
-    from api import acceptance_store, candidate_store, subscription_store, task_bus, worker_loop
+    from api import acceptance_store, candidate_store, subscription_store, task_bus
+    from core import worker_loop
     from api.server_loop import create_server
 
     jwt_secret = "integration-test-jwt-secret-32-bytes-minimum"
@@ -186,7 +187,7 @@ def test_catedralx_to_agents_api_worker_preserves_blocked_missing_input(tmp_path
         # Execute the canonical CLI with a complete, synthetic governance contract.
         from unittest.mock import patch
 
-        with patch("api.server.webhook_dispatcher.dispatch_event") as dispatch_webhook:
+        with patch("api.server_loop.webhook_dispatcher.dispatch_event") as dispatch_webhook:
             candidate_result = worker_loop.process_task(task)
 
         assert candidate_result["status"] in {"candidate", "blocked"}
@@ -345,7 +346,7 @@ def test_catedralx_agents_verification_and_distribution_full_lifecycle(
             api_port = listener.getsockname()[1]
         api_env["CHALAMANDRA_API_PORT"] = str(api_port)
         api_process = subprocess.Popen(
-            [sys.executable, "-m", "api.server"],
+            [sys.executable, "-m", "api.server_loop"],
             cwd=repo_root,
             env=api_env,
             stdout=subprocess.PIPE,
@@ -427,7 +428,7 @@ def test_catedralx_agents_verification_and_distribution_full_lifecycle(
         # must claim the API's SQLite task through the shared state directory.
         worker_env = api_env.copy()
         worker_process = subprocess.Popen(
-            [sys.executable, "-m", "api.worker_loop"],
+            [sys.executable, "-m", "core.worker_loop"],
             cwd=repo_root,
             env=worker_env,
             stdout=subprocess.PIPE,

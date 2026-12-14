@@ -166,12 +166,12 @@ def test_opportunity_subprocess_api_worker_webhook_full_flow(tmp_path, monkeypat
     env["CHALAMANDRA_API_HOST"] = "127.0.0.1"
     env["CHALAMANDRA_API_PORT"] = str(api_port)
     api_process = subprocess.Popen(
-        [sys.executable, "-m", "api.server"],
+        [sys.executable, "-m", "api.server_loop"],
         cwd=REPO_ROOT, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
     )
     worker_process = subprocess.Popen(
-        [sys.executable, "-m", "api.worker_loop"],
+        [sys.executable, "-m", "core.worker_loop"],
         cwd=REPO_ROOT, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
     )

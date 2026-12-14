@@ -1071,7 +1071,7 @@ def _run_worker_loop(stop_event=None):
         try:
             publication_report = candidate_store.reconcile_pending_publications()
         except Exception as exc:
-            logger.exception("candidate publication reconciliation failed", extra={"trace_id": trace_id})
+            logger.exception("candidate publication reconciliation failed", extra={"trace_id": "worker-loop"})
         else:
             if publication_report["published"]:
                 print(

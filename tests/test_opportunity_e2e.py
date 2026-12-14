@@ -215,7 +215,7 @@ def test_opportunity_http_worker_catedralx_and_independent_acceptance(monkeypatc
     worker_env = os.environ.copy()
     worker_env["PYTHONPATH"] = str(repository_root)
     worker = subprocess.Popen(
-        [sys.executable, "-m", "api.worker_loop"],
+        [sys.executable, "-m", "core.worker_loop"],
         cwd=repository_root,
         env=worker_env,
         stdout=subprocess.DEVNULL,
