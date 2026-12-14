@@ -18,7 +18,7 @@ from typing import Any, Iterator
 
 from api.jsonl_index import JsonlIndex
 from api.state_dir import agents_state_dir
-from api.validation import _TRACE_ID_RE, is_valid_trace_id
+from api.validation import is_valid_trace_id
 
 
 

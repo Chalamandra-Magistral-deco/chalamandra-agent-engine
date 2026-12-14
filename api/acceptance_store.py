@@ -23,7 +23,7 @@ from typing import Any, Iterator
 from api.crypto_signer import verify_decision
 from api.jsonl_index import JsonlIndex
 from api.state_dir import agents_state_dir
-from api.validation import _DECISION_ID_RE, _TRACE_ID_RE, is_valid_decision_id, is_valid_trace_id
+from api.validation import is_valid_decision_id, is_valid_trace_id
 
 logger = logging.getLogger(__name__)
 

@@ -12,7 +12,7 @@ estructura canónica y los campos obligatorios. Si el contrato no es válido,
 el estímulo es rechazado antes de llegar a los músculos (worker_loop).
 """
 from __future__ import annotations
-from api.validation import _TRACE_ID_RE as _OPPORTUNITY_TRACE_RE, is_valid_trace_id
+from api.validation import is_valid_trace_id
 
 import json
 import math
