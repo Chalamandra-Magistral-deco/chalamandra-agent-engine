@@ -1091,12 +1091,12 @@ def _run_worker_loop(stop_event=None):
             try:
                 distribution_report = distribution_reconciler.reconcile_failed_distributions()
             except Exception as exc:
-                logger.exception("distribution reconciliation failed", extra={"trace_id": trace_id})
+                logger.exception("distribution reconciliation failed", extra={"trace_id": "worker-loop"})
             else:
                 if distribution_report["retried"]:
                     logger.info(
                         "distribution reconciled",
-                        extra={"trace_id": trace_id, "retried": distribution_report['retried'], "delivered": distribution_report['delivered'], "still_failed": distribution_report['still_failed']},
+                        extra={"trace_id": "worker-loop", "retried": distribution_report['retried'], "delivered": distribution_report['delivered'], "still_failed": distribution_report['still_failed']},
                     )
         # C-5: el retorno al ledger es automático, idempotente y fail-closed.
         # Solo se activa cuando la identidad y la clave pública del verificador
@@ -1111,12 +1111,12 @@ def _run_worker_loop(stop_event=None):
             try:
                 feedback_report = catedralx_feedback.reconcile_feedback_once()
             except Exception as exc:
-                logger.exception("catedralx feedback reconciliation failed", extra={"trace_id": trace_id})
+                logger.exception("catedralx feedback reconciliation failed", extra={"trace_id": "worker-loop"})
             else:
                 if feedback_report["processed_count"] or feedback_report["errors"]:
                     logger.info(
                         "CatedralX feedback reconciled",
-                        extra={"trace_id": trace_id, "processed": feedback_report['processed_count'], "errors": len(feedback_report['errors'])},
+                        extra={"trace_id": "worker-loop", "processed": feedback_report['processed_count'], "errors": len(feedback_report['errors'])},
                     )
         write_worker_heartbeat("idle")
         task = task_bus.get_next_task(lease_seconds=WORKER_TASK_LEASE_SECONDS)
