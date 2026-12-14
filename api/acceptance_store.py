@@ -360,6 +360,9 @@ def list_invalid_acceptance_errors():
     """Solo errores que el store detectó durante verificación."""
     try:
         list_accepted_decisions()
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning(
+            "invalid acceptance record skipped",
+            extra={"error": str(exc), "error_type": type(exc).__name__},
+        )
     return list(globals().get("_LAST_INVALID_ERRORS", []))
