@@ -37,7 +37,7 @@ def make_jwt(scopes="jobs:write jobs:read results:read acceptance:write", subjec
 
 def make_decision(**overrides):
     decision = {
-        "decision_id": "dec-1",
+        "decision_id": "dec-00000001",
         "candidate_id": "test-123",
         "outcome": "accepted",
         "criteria_checked": ["schema", "evidence_digest", "traceability"],

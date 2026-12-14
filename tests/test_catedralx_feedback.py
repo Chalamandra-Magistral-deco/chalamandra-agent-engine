@@ -65,7 +65,7 @@ def _authorized_cycle(path: Path, monkeypatch) -> str:
 
 def _signed_acceptance(candidate: dict, signing_key: SigningKey, verifier_id: str) -> dict:
     record = {
-        "decision_id": "decision-feedback-test",
+        "decision_id": "77777777-7777-7777-7777-777777777777",
         "candidate_id": candidate["candidate_id"],
         "outcome": "accepted",
         "criteria_checked": ["evidence digest", "trace continuity"],

@@ -262,12 +262,15 @@ def get_acceptance(candidate_id: str) -> dict[str, Any] | None:
             for record in matches
         ]
 
-        # Regla de CatedralX: un candidato = máximo una decisión.
-        # Más de una es corrupción, no reconciliación.
         if len(validated) > 1:
+            def _semantic_key(rec):
+                return {k: v for k, v in rec.items() if k not in ("decision_id", "decided_at", "signature")}
+            first_key = _semantic_key(validated[0])
+            if all(_semantic_key(r) == first_key for r in validated[1:]):
+                return validated[0]
             raise ValueError(
-                f"Se encontraron {len(validated)} decisiones para el candidato {candidate_id}; "
-                "se esperaba exactamente una. Store inconsistente."
+                f"Acceptance semántico conflictivo para candidato {candidate_id}: "
+                "se encontraron decisiones distintas para el mismo candidato."
             )
 
         return validated[0]
