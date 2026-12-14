@@ -1,13 +1,19 @@
 """Append-only CandidateResult projection with an indexed JSONL ledger."""
+from __future__ import annotations
+
 import hashlib
 import hmac
 import json
+import logging
 import os
 import re
 from pathlib import Path
+from typing import Any
 
 from api.jsonl_index import JsonlIndex
 from api.state_dir import agents_state_dir
+
+logger = logging.getLogger(__name__)
 
 
 def _state_dir() -> Path:
@@ -84,22 +90,30 @@ def _save_candidate(candidate: dict) -> tuple[str, bool]:
     alg, digest = _record_digest_fields(stored)
     stored["record_digest"] = digest
     stored["record_digest_alg"] = alg
-    serialized = _serialize_candidate(stored)
+
     candidate_id = stored.get("candidate_id")
     if not isinstance(candidate_id, str) or not candidate_id.strip():
         raise ValueError("candidate_id requerido")
+
+    serialized = _serialize_candidate(stored)
 
     store = JsonlIndex(_candidates_file(), ("candidate_id",))
     with store.locked() as db:
         existing = store.find(db, "candidate_id", candidate_id)
         if existing:
+            # Verificar también los registros existentes antes de aceptar idempotencia
+            for record in existing:
+                _verify_record_digest(record)
+
             existing_payloads = {_serialize_candidate(record) for record in existing}
             if len(existing_payloads) != 1 or serialized not in existing_payloads:
                 raise ValueError(
                     "candidate_id conflict: existing candidate has different content"
                 )
             return candidate_id, False
+
         store.append(db, stored)
+
     return candidate_id, True
 
 
@@ -126,12 +140,20 @@ def reconcile_pending_publications(limit: int = 100) -> dict[str, int]:
                 raise ValueError(
                     "candidate publication outbox conflict: candidate_id mismatch"
                 )
+
             saved_id, inserted = _save_candidate(candidate)
             if saved_id != candidate_id:
                 raise ValueError(
                     "candidate publication outbox conflict: invalid candidate id"
                 )
+
         except ValueError as exc:
+            logger.warning(
+                "candidate publication blocked: task_id=%s candidate_id=%s error=%s",
+                publication.get("task_id"),
+                candidate_id,
+                exc,
+            )
             if not task_bus.mark_candidate_publication_blocked(
                 publication["task_id"], candidate_id, str(exc)
             ):
@@ -163,24 +185,35 @@ def reconcile_pending_publications(limit: int = 100) -> dict[str, int]:
 def get_candidate(candidate_id: str) -> dict | None:
     if not isinstance(candidate_id, str) or not candidate_id.strip():
         raise ValueError("candidate_id requerido")
+
     store = JsonlIndex(_candidates_file(), ("candidate_id",))
     with store.locked() as db:
         matches = store.find(db, "candidate_id", candidate_id)
         if not matches:
             return None
-        record = matches[-1]
-        # Fail-closed: a tampered record never reaches acceptance or delivery.
-        # record_acceptance() and get_acceptance() read through here, so the
-        # integrity check also covers the acceptance re-verification path.
-        _verify_record_digest(record)
-        return record
+
+        # Verificar TODOS los registros de la historia, no solo el último
+        for record in matches:
+            _verify_record_digest(record)
+
+        return matches[-1]
 
 
-def compute_evidence_digest(candidate: dict) -> str:
-    """Calcula un digest estable de la evidencia del candidato."""
-    evidence_str = json.dumps(
-        candidate.get("evidence", []),
+def compute_evidence_digest(candidate: dict[str, Any]) -> str:
+    """Calcula un digest estable y único para este candidato.
+
+    Incluye identidad y traza, no solo la evidencia,
+    para que el ancla en acceptance sea inequívoca.
+    """
+    payload = {
+        "candidate_id": candidate.get("candidate_id"),
+        "trace_id": candidate.get("trace_id"),
+        "evidence": candidate.get("evidence", []),
+    }
+    canonical = json.dumps(
+        payload,
         sort_keys=True,
         separators=(",", ":"),
+        allow_nan=False,
     )
-    return hashlib.sha256(evidence_str.encode("utf-8")).hexdigest()
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
