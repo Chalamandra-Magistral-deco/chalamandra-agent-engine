@@ -186,6 +186,31 @@ def test_explicit_prices_return_signal_without_order_execution(
     assert not state_path.exists()
 
 
+def test_signal_strength_is_never_probability(monkeypatch, tmp_path) -> None:
+    monkeypatch.setattr(bridge, "_ENGINE_MODULE", None)
+    monkeypatch.setattr(bridge, "_ENGINE_ROOT", None)
+    monkeypatch.setattr(bridge, "_ENGINE_STATE_PATH", None)
+    monkeypatch.setattr(bridge, "_resolve_root", lambda: tmp_path / "CatedralX")
+    state_path = tmp_path / "state" / "hormonas.json"
+    monkeypatch.setattr(bridge, "_resolve_state_path", lambda: state_path)
+    captured: dict = {}
+    fake = _fake_module(captured)
+    monkeypatch.setattr(bridge, "_load_catedralx_module", lambda _: fake)
+    result = bridge.catedralx_reasoning_tool(
+        historical_prices=[100.0 + i for i in range(30)],
+        current_price=131.0,
+        gap=0.01,
+        inertia=0.2,
+        asset="EUR/USD",
+        cycle_id=77,
+        trace_id="1234567890abcdef1234567890abcdef",
+    )
+    assert result["status"] == "ok"
+    assert result["signal_strength"] == 0.6
+    assert result["signal_strength"] == result["confidence"]
+    assert result["signal_strength_is_probability"] is False
+    assert result["confidence_type"] == "heuristic_signal_strength_not_probability"
+
 def test_master_dispatches_catedralx_tool_without_running_cycle(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
