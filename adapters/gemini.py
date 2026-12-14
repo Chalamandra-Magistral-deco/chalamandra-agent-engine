@@ -17,6 +17,7 @@ from adapters.base import (
     ModelResponse,
     ModelStatus,
 )
+from adapters._retry import compute_retry_delay
 
 
 class GeminiAdapter(ModelAdapter):
@@ -119,7 +120,7 @@ class GeminiAdapter(ModelAdapter):
                     r = await client.post(url, json=payload)
 
                     if r.status_code == 503 and attempt < max_retries:
-                        await asyncio.sleep(2 ** attempt)
+                        await asyncio.sleep(compute_retry_delay(r, attempt))
                         continue
 
                     r.raise_for_status()
