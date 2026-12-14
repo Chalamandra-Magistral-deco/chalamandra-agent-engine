@@ -1074,15 +1074,14 @@ def _run_worker_loop(stop_event=None):
             logger.exception("candidate publication reconciliation failed", extra={"trace_id": "worker-loop"})
         else:
             if publication_report["published"]:
-                print(
-                    "[worker] candidate publications reconciled "
-                    f"recovered={publication_report['recovered']} "
-                    f"already_present={publication_report['already_present']}"
+                logger.info(
+                    "candidate publications reconciled",
+                    extra={"trace_id": "worker-loop", "recovered": publication_report['recovered'], "already_present": publication_report['already_present']},
                 )
             if publication_report["conflicted"]:
-                print(
-                    "[worker] candidate publications quarantined "
-                    f"conflicted={publication_report['conflicted']}"
+                logger.info(
+                    "candidate publications quarantined",
+                    extra={"trace_id": "worker-loop", "conflicted": publication_report['conflicted']},
                 )
         # C-4: reintento automático y acotado de distribuciones fallidas tras
         # aceptación. Un fallo del reconciliador nunca tumba el loop.
@@ -1095,11 +1094,9 @@ def _run_worker_loop(stop_event=None):
                 logger.exception("distribution reconciliation failed", extra={"trace_id": trace_id})
             else:
                 if distribution_report["retried"]:
-                    print(
-                        "[worker] distribution reconciled "
-                        f"retried={distribution_report['retried']} "
-                        f"delivered={distribution_report['delivered']} "
-                        f"still_failed={distribution_report['still_failed']}"
+                    logger.info(
+                        "distribution reconciled",
+                        extra={"trace_id": trace_id, "retried": distribution_report['retried'], "delivered": distribution_report['delivered'], "still_failed": distribution_report['still_failed']},
                     )
         # C-5: el retorno al ledger es automático, idempotente y fail-closed.
         # Solo se activa cuando la identidad y la clave pública del verificador
@@ -1117,10 +1114,9 @@ def _run_worker_loop(stop_event=None):
                 logger.exception("catedralx feedback reconciliation failed", extra={"trace_id": trace_id})
             else:
                 if feedback_report["processed_count"] or feedback_report["errors"]:
-                    print(
-                        "[worker] CatedralX feedback reconciled "
-                        f"processed={feedback_report['processed_count']} "
-                        f"errors={len(feedback_report['errors'])}"
+                    logger.info(
+                        "CatedralX feedback reconciled",
+                        extra={"trace_id": trace_id, "processed": feedback_report['processed_count'], "errors": len(feedback_report['errors'])},
                     )
         write_worker_heartbeat("idle")
         task = task_bus.get_next_task(lease_seconds=WORKER_TASK_LEASE_SECONDS)
