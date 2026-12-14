@@ -236,7 +236,7 @@ def _validate_url(url: str) -> None:
 class _NoRedirect(HTTPRedirectHandler):
     """Never forward a Bearer token to a redirected URL."""
 
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
+    def redirect_request(self, _req, _fp, _code, _msg, _headers, _newurl):
         """
         Rechaza redirecciones para proteger la cabecera Bearer de la API.
 
