@@ -17,6 +17,7 @@ from adapters.base import (
     ModelResponse,
     ModelStatus,
 )
+from adapters._retry import compute_retry_delay
 
 
 class ClaudeAdapter(ModelAdapter):
@@ -130,17 +131,7 @@ class ClaudeAdapter(ModelAdapter):
                         529,
                     ):
                         if attempt < max_retries:
-                            retry_after = response.headers.get("Retry-After")
-
-                            if retry_after:
-                                try:
-                                    delay = float(retry_after)
-                                except ValueError:
-                                    delay = 2 ** attempt
-                            else:
-                                delay = 2 ** attempt
-
-                            await asyncio.sleep(delay)
+                            await asyncio.sleep(compute_retry_delay(response, attempt))
                             continue
 
                     response.raise_for_status()
