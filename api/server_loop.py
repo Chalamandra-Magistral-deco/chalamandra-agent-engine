@@ -17,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import ipaddress
 import json
+import logging
 import os
 import uuid
 from datetime import datetime, timezone
@@ -44,6 +45,7 @@ from urllib.parse import urlsplit
 from core.master import Master
 
 SERVICE_NAME = "chalamandra-agent-engine"
+logger = logging.getLogger("chalamandra.api")
 MAX_BODY_BYTES = 64 * 1024
 MAX_TASK_CHARS = 8_000
 
@@ -138,7 +140,7 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
     server_version = "ChalamandraAgentEngine"
     sys_version = ""
 
-    def log_message(self, format_string: str, *args: Any) -> None:
+    def log_message(self, _format_string: str, *args: Any) -> None:
         # No se registran cuerpos, tokens, cabeceras de autorización ni query strings.
         raw_client = self.client_address[0]
         client = raw_client.decode("utf-8", "replace") if isinstance(raw_client, bytes) else raw_client

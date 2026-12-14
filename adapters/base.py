@@ -133,7 +133,7 @@ class ModelRequest(BaseModel):
 
     @field_validator("trace_id")
     @classmethod
-    def _reject_zero_trace_id(cls, value: str | None) -> str | None:
+    def _reject_zero_trace_id(_cls, value: str | None) -> str | None:
         if value == "0" * 32:
             raise ValueError("trace_id W3C no puede ser todo ceros")
         return value
@@ -163,7 +163,7 @@ class ModelResponse(BaseModel):
 
     @field_validator("trace_id")
     @classmethod
-    def _reject_zero_trace_id(cls, value: str | None) -> str | None:
+    def _reject_zero_trace_id(_cls, value: str | None) -> str | None:
         if value == "0" * 32:
             raise ValueError("trace_id W3C no puede ser todo ceros")
         return value

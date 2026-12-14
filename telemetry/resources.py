@@ -57,7 +57,7 @@ def _append_record(path: Path, record: dict[str, Any]) -> None:
         try:
             os.close(fd)
         except OSError:
-            pass
+            logger.debug("resource telemetry unavailable", exc_info=True)
         raise
 
 

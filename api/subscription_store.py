@@ -32,7 +32,7 @@ def _append(path: Path, record: dict) -> None:
     try:
         path.chmod(0o600)
     except OSError:
-        pass
+        logger.debug("subscription state path unavailable", exc_info=True)
 
 
 def _read_all(path: Path) -> list[dict]:

@@ -74,7 +74,7 @@ def _append(path: Path, record: dict[str, Any]) -> None:
     try:
         path.chmod(0o600)
     except OSError:
-        pass
+        logger.debug("distribution state path unavailable", exc_info=True)
 
 
 def _now() -> datetime:

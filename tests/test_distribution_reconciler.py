@@ -120,6 +120,8 @@ def test_failed_distribution_is_retried_and_delivered(monkeypatch, verifier_env)
         "skipped_throttled": 0,
         "skipped_invalid": 0,
         "skipped_operational_sync": 0,
+        "already_delivered": 0,
+        "skipped_in_progress": 0,
     }
     assert webhook_dispatcher.post_json.call_count == 1
     assert distribution_store.latest_dispatch(candidate_id)["status"] == "dispatched"
@@ -249,6 +251,8 @@ def test_worker_loop_runs_reconciliation(monkeypatch):
             "examined": 0, "retried": 0, "delivered": 0,
             "still_failed": 0, "skipped_throttled": 0, "skipped_invalid": 0,
             "skipped_operational_sync": 0,
+            "already_delivered": 0,
+            "skipped_in_progress": 0,
         },
     )
     monkeypatch.setenv("CHALAMANDRA_WORKER_POLL_INTERVAL", "0.05")

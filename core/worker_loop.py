@@ -7,6 +7,7 @@ Procesa las tareas encoladas en el TaskBus. Implementa timeouts, leases
 y llamadas al motor CatedralX. Es el encargado de materializar la acción
 física o la respuesta de negocio, respetando los límites de tiempo.
 """
+import logging
 import asyncio
 import inspect
 import os
@@ -33,6 +34,7 @@ from api.task_contracts import (
 from core.master import Master
 from telemetry.resources import record_task_resources
 from api.heartbeat import write_worker_heartbeat
+logger = logging.getLogger("chalamandra.worker")
 
 
 WORKER_TASK_TIMEOUT_SECONDS = 60
@@ -43,7 +45,7 @@ class TaskTimeout(Exception):
     pass
 
 
-def _task_timeout_handler(signum, frame):
+def _task_timeout_handler(signum, _frame):
     raise TaskTimeout(f"task exceeded {WORKER_TASK_TIMEOUT_SECONDS}s timeout")
 
 def _catedral_repo() -> Path:
@@ -731,7 +733,7 @@ def process_task(task: dict) -> dict:
         try:
             payload = json.loads(task["payload"])
         except json.JSONDecodeError:
-            pass
+            logger.debug("ignoring non-json line", exc_info=True)
 
     objective = task.get("objective", "")
     if isinstance(objective, str) and objective.strip() == CATEDRALX_OPPORTUNITY_EVALUATION:
@@ -1169,7 +1171,7 @@ def main():
     if process_count == 1:
         stop_event = threading.Event()
 
-        def request_stop(signum, frame):
+        def request_stop(signum, _frame):
             stop_event.set()
 
         previous_handlers = {
@@ -1197,7 +1199,7 @@ def main():
         process.start()
         children[slot] = process
 
-    def request_stop(signum, frame):
+    def request_stop(signum, _frame):
         stop_event.set()
 
     previous_handlers = {

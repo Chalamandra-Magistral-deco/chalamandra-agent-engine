@@ -56,7 +56,7 @@ def _log_dead_letter(url: str, payload: dict, error: str) -> None:
     try:
         path.chmod(0o600)
     except OSError:
-        pass
+        logger.debug("webhook state path unavailable", exc_info=True)
 
 
 def _child_traceparent(
