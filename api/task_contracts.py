@@ -23,13 +23,13 @@ from typing import Any
 
 from nacl.exceptions import BadSignatureError
 from nacl.signing import VerifyKey
+from api.validation import is_valid_opportunity_digest
 
 FINANCIAL_MARKET_ANALYSIS = "financial_market_analysis"
 CATEDRALX_ECONOMIC_EVALUATION = "catedralx_economic_evaluation"
 CATEDRALX_ECONOMIC_PROPOSAL_REVIEW = "catedralx_economic_proposal_review"
 
 CATEDRALX_OPPORTUNITY_EVALUATION = "catedralx_opportunity_evaluation"
-_OPPORTUNITY_DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def _opportunity_payload_error(payload: dict[str, Any]) -> str | None:
@@ -77,7 +77,7 @@ def _opportunity_payload_error(payload: dict[str, Any]) -> str | None:
             return "opportunity_evidence_id_invalid"
         if not isinstance(source, str) or not source.strip():
             return "opportunity_evidence_source_required"
-        if not isinstance(digest, str) or not _OPPORTUNITY_DIGEST_RE.fullmatch(digest):
+        if not is_valid_opportunity_digest(digest):
             return "opportunity_evidence_digest_invalid"
         if not isinstance(observed_at, str) or not observed_at.strip():
             return "opportunity_evidence_observed_at_required"

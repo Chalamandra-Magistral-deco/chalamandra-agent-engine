@@ -23,7 +23,7 @@ from typing import Any, Iterator
 from api.crypto_signer import verify_decision
 from api.jsonl_index import JsonlIndex
 from api.state_dir import agents_state_dir
-from api.validation import is_valid_decision_id, is_valid_trace_id
+from api.validation import is_valid_decision_id, is_valid_evidence_digest, is_valid_trace_id
 
 logger = logging.getLogger(__name__)
 
@@ -106,7 +106,7 @@ def _validate_decision_shape(decision: dict[str, Any]) -> None:
     if not is_valid_trace_id(decision["trace_id"]):
         raise ValueError("trace_id debe ser un W3C trace ID de 32 caracteres hexadecimales no-cero")
 
-    if not re.fullmatch(r"[0-9a-f]{64}", decision["evidence_digest"]):
+    if not is_valid_evidence_digest(decision["evidence_digest"]):
         raise ValueError("evidence_digest debe ser SHA-256 hexadecimal de 64 caracteres")
 
     if decision["outcome"] not in {"accepted", "rejected"}:

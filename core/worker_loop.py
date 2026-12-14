@@ -34,7 +34,7 @@ from api.task_contracts import (
 from core.master import Master
 from telemetry.resources import record_task_resources
 from api.heartbeat import write_worker_heartbeat
-from api.validation import is_valid_trace_id
+from api.validation import is_valid_cycle_digest, is_valid_evaluation_hash, is_valid_trace_id
 logger = logging.getLogger("chalamandra.worker")
 
 
@@ -331,7 +331,7 @@ def _run_catedralx(payload: dict) -> dict:
                 "reason": "decision_result_contract_missing_fields",
                 "missing_fields": sorted(required - set(decision)),
             }
-        if not isinstance(decision.get("evaluation_hash"), str) or not __import__("re").fullmatch(r"[0-9a-f]{64}", decision["evaluation_hash"]):
+        if not is_valid_evaluation_hash(decision.get("evaluation_hash")):
             return {"status": "BLOCKED", "reason": "decision_result_evaluation_hash_missing_or_invalid"}
         if (
             decision.get("engine") != "CatedralX"
@@ -442,7 +442,7 @@ def _run_catedralx_opportunity(payload: dict) -> dict:
             or not re.fullmatch(r"[0-9a-f]{32}", parsed["result_id"])
             or parsed.get("trace_id") != trace_id
             or not isinstance(parsed.get("evaluation_hash"), str)
-            or not re.fullmatch(r"[0-9a-f]{64}", parsed["evaluation_hash"])
+            or not is_valid_evaluation_hash(parsed.get("evaluation_hash"))
             or parsed.get("decision_candidate") not in {"PURSUE", "DEFER", "REJECT"}
             or parsed.get("analysis_only") is not True
             or parsed.get("orders_created") is not False
@@ -563,7 +563,7 @@ def _verify_business_approver_identity(payload: dict, authorization: dict, measu
         raise ValueError("catedralx_identity_cycle_module_path_mismatch")
     _verify_cycle_identity = economic_cycle._verify_cycle_identity
 
-    if not re.fullmatch(r"[0-9a-f]{64}", identity_context["cycle_digest"]):
+    if not is_valid_cycle_digest(identity_context["cycle_digest"]):
         raise ValueError("human_identity_cycle_digest_invalid")
     if identity_context.get("verify_at") is None:
         raise ValueError("human_identity_verification_time_missing")
