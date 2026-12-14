@@ -23,6 +23,7 @@ from typing import Any, Iterator
 from api.crypto_signer import verify_decision
 from api.jsonl_index import JsonlIndex
 from api.state_dir import agents_state_dir
+from api.validation import _DECISION_ID_RE, _TRACE_ID_RE, is_valid_decision_id, is_valid_trace_id
 
 logger = logging.getLogger(__name__)
 
@@ -30,8 +31,6 @@ _CANONICAL_FIELDS = (
     "decision_id", "candidate_id", "outcome", "criteria_checked", "reasons",
     "missing_evidence", "verifier_id", "evidence_digest", "decided_at", "trace_id",
 )
-_TRACE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
-_DECISION_ID_RE = re.compile(r"^[0-9a-fA-F-]{8,64}$")
 
 
 def _state_dir() -> Path:
@@ -101,10 +100,10 @@ def _validate_decision_shape(decision: dict[str, Any]) -> None:
         if not isinstance(decision[field], str) or not decision[field].strip():
             raise ValueError(f"{field} debe ser texto no vacío")
 
-    if not _DECISION_ID_RE.fullmatch(decision["decision_id"]):
+    if not is_valid_decision_id(decision["decision_id"]):
         raise ValueError("decision_id tiene formato inválido")
 
-    if not _TRACE_ID_RE.fullmatch(decision["trace_id"]) or decision["trace_id"] == "0" * 32:
+    if not is_valid_trace_id(decision["trace_id"]):
         raise ValueError("trace_id debe ser un W3C trace ID de 32 caracteres hexadecimales no-cero")
 
     if not re.fullmatch(r"[0-9a-f]{64}", decision["evidence_digest"]):
@@ -146,7 +145,7 @@ def _validate_candidate_trace(candidate: dict[str, Any], decision_trace_id: str)
     candidate_trace_id = candidate.get("trace_id")
     if (
         not isinstance(candidate_trace_id, str)
-        or not _TRACE_ID_RE.fullmatch(candidate_trace_id)
+        or not is_valid_trace_id(candidate_trace_id)
         or candidate_trace_id == "0" * 32
     ):
         raise ValueError("El candidato no contiene un trace_id W3C válido")

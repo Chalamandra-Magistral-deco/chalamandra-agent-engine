@@ -33,7 +33,7 @@ def make_jwt(scopes="jobs:write jobs:read results:read acceptance:write", subjec
 
 def make_decision(*, candidate_id="test-123", digest="a" * 64, outcome="accepted"):
     return {
-        "decision_id": "dec-1",
+        "decision_id": "a1b2c3d4-e5f6-4a7b-8c9d-e0f1a2b3c4d5",
         "candidate_id": candidate_id,
         "outcome": outcome,
         "criteria_checked": ["schema", "evidence_digest", "traceability"],
@@ -278,7 +278,7 @@ def test_acceptance_blocks_distribution_until_task_state_is_accepted(
             event_type="result.accepted",
             result_id="test-123",
             trace_id=payload["trace_id"],
-            event_id="acceptance:dec-1",
+            event_id=f"acceptance:{payload["decision_id"]}",
         )
         assert len((tmp_path / "acceptance_store.jsonl").read_text().splitlines()) == 1
 
@@ -339,7 +339,7 @@ def test_acceptance_conflicting_replay_is_rejected(
 
         conflicting = dict(payload)
         conflicting.pop("signature")
-        conflicting["decision_id"] = "dec-2"
+        conflicting["decision_id"] = "b1b2c3d4-e5f6-4a7b-8c9d-e0f1a2b3c4d5"
         conflicting["signature"] = sign_test_decision(conflicting)
         repeated_status, repeated_body = _post(
             f"{api_server}/v1/acceptance", conflicting,

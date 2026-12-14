@@ -18,8 +18,8 @@ from typing import Any, Iterator
 
 from api.jsonl_index import JsonlIndex
 from api.state_dir import agents_state_dir
+from api.validation import _TRACE_ID_RE, is_valid_trace_id
 
-_TRACE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 
 
 def _state_dir() -> Path:
@@ -118,7 +118,7 @@ def reserve_dispatch(
         raise ValueError("result_id invalido")
     if not isinstance(event_id, str) or not event_id.strip() or len(event_id) > 128:
         raise ValueError("event_id invalido")
-    if not isinstance(trace_id, str) or not _TRACE_ID_RE.fullmatch(trace_id) or trace_id == "0" * 32:
+    if not is_valid_trace_id(trace_id):
         raise ValueError("trace_id invalido")
     if not isinstance(lease_seconds, int) or lease_seconds < 1:
         raise ValueError("lease_seconds debe ser positivo")
@@ -258,7 +258,7 @@ def reserve_subscription_delivery(
         raise ValueError("subscription_id invalido")
     if not isinstance(event_id, str) or not event_id.strip() or len(event_id) > 128:
         raise ValueError("event_id invalido")
-    if not isinstance(trace_id, str) or not _TRACE_ID_RE.fullmatch(trace_id) or trace_id == "0" * 32:
+    if not is_valid_trace_id(trace_id):
         raise ValueError("trace_id invalido")
     if not isinstance(lease_seconds, int) or lease_seconds < 1:
         raise ValueError("lease_seconds debe ser positivo")

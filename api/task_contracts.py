@@ -12,6 +12,7 @@ estructura canónica y los campos obligatorios. Si el contrato no es válido,
 el estímulo es rechazado antes de llegar a los músculos (worker_loop).
 """
 from __future__ import annotations
+from api.validation import _TRACE_ID_RE as _OPPORTUNITY_TRACE_RE, is_valid_trace_id
 
 import json
 import math
@@ -28,7 +29,6 @@ CATEDRALX_ECONOMIC_EVALUATION = "catedralx_economic_evaluation"
 CATEDRALX_ECONOMIC_PROPOSAL_REVIEW = "catedralx_economic_proposal_review"
 
 CATEDRALX_OPPORTUNITY_EVALUATION = "catedralx_opportunity_evaluation"
-_OPPORTUNITY_TRACE_RE = re.compile(r"^[0-9a-f]{32}$")
 _OPPORTUNITY_DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -51,7 +51,7 @@ def _opportunity_payload_error(payload: dict[str, Any]) -> str | None:
     if type(payload.get("horizon_months")) is not int or not 1 <= payload["horizon_months"] <= 120:
         return "opportunity_horizon_months_invalid"
     trace = payload.get("trace_id")
-    if not isinstance(trace, str) or not _OPPORTUNITY_TRACE_RE.fullmatch(trace) or trace == "0" * 32:
+    if not is_valid_trace_id(trace):
         return "opportunity_trace_id_invalid"
     for field in ("capital_required", "available_capital"):
         value = payload.get(field)
