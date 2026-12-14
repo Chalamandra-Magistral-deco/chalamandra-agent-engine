@@ -9,6 +9,7 @@ marcadas accepted.
 """
 from __future__ import annotations
 
+import logging
 import os
 from datetime import datetime, timezone
 from typing import Any
@@ -20,8 +21,13 @@ from api import (
     webhook_dispatcher,
 )
 
+logger = logging.getLogger(__name__)
+
 DEFAULT_RETRY_INTERVAL_SECONDS = 300
 DEFAULT_DISPATCH_LEASE_SECONDS = 300
+
+# Estados que nunca deben ser pisados por la reparación operativa.
+_TERMINAL_NEGATIVE_STATUSES = {"failed", "blocked", "rejected", "cancelled"}
 
 
 def _retry_interval_seconds() -> int:
@@ -54,16 +60,40 @@ def _parse_time(value: Any) -> datetime | None:
 
 
 def _synchronize_accepted_tasks(result_id: str) -> bool:
-    """Repair the acceptance-to-TaskBus transition; fail closed without task rows."""
+    """Repair the acceptance-to-TaskBus transition; fail closed.
+
+    Solo repara el estado operativo perdido por un crash.
+    Nunca sobrescribe tareas en estado terminal negativo.
+    """
     task_states = task_bus.get_result_task_statuses(result_id)
     if not task_states:
         return False
-    if any(item.get("status") != "accepted" for item in task_states):
+
+    statuses = [item.get("status") for item in task_states]
+
+    # Si hay cualquier tarea terminal negativa, no se distribuye.
+    if any(status in _TERMINAL_NEGATIVE_STATUSES for status in statuses):
+        logger.info(
+            "distribution skipped: result_id=%s tiene tareas en estado negativo",
+            result_id,
+        )
+        return False
+
+    if any(status != "accepted" for status in statuses):
+        # Reparación: solo marca el resultado aceptado.
+        # task_bus debe respetar los estados terminales.
         task_bus.mark_result_accepted(result_id)
         task_states = task_bus.get_result_task_statuses(result_id)
-    return bool(task_states) and all(
-        item.get("status") == "accepted" for item in task_states
-    )
+
+    if not task_states:
+        return False
+
+    final_statuses = [item.get("status") for item in task_states]
+
+    if any(status in _TERMINAL_NEGATIVE_STATUSES for status in final_statuses):
+        return False
+
+    return all(status == "accepted" for status in final_statuses)
 
 
 def reconcile_failed_distributions(
@@ -79,29 +109,38 @@ def reconcile_failed_distributions(
     )
     if isinstance(interval, bool) or not isinstance(interval, int) or interval < 0:
         raise ValueError("min_interval_seconds debe ser un entero no negativo")
+
     now_dt = now or datetime.now(timezone.utc)
     listing = acceptance_store.list_accepted_decisions()
+
     report = {
         "examined": 0,
         "retried": 0,
         "delivered": 0,
+        "already_delivered": 0,
         "still_failed": 0,
         "skipped_throttled": 0,
         "skipped_invalid": int(listing["invalid_skipped"]),
         "skipped_operational_sync": 0,
     }
+
     for decision in listing["decisions"]:
         result_id = str(decision["candidate_id"])
         trace_id = str(decision["trace_id"])
         decision_id = str(decision["decision_id"])
         report["examined"] += 1
 
-        # Recover a crash between durable acceptance and TaskBus status update.
-        # Never distribute an orphaned result or one with blocked/failed tasks.
         try:
             operationally_accepted = _synchronize_accepted_tasks(result_id)
-        except Exception:
+        except Exception as exc:
+            logger.warning(
+                "distribution sync error: result_id=%s decision_id=%s error=%s",
+                result_id,
+                decision_id,
+                type(exc).__name__,
+            )
             operationally_accepted = False
+
         if not operationally_accepted:
             report["skipped_operational_sync"] += 1
             continue
@@ -109,12 +148,14 @@ def reconcile_failed_distributions(
         latest = distribution_store.latest_dispatch(result_id)
         if latest is not None and latest.get("status") == "dispatched":
             continue
+
         last_time = _parse_time(latest.get("recorded_at")) if latest else None
         age = (
             (now_dt - last_time).total_seconds()
             if last_time is not None
             else None
         )
+
         if (
             latest is not None
             and latest.get("status") == "dispatching"
@@ -122,22 +163,38 @@ def reconcile_failed_distributions(
             and age < DEFAULT_DISPATCH_LEASE_SECONDS
         ):
             continue
+
         if age is not None and age < interval:
             report["skipped_throttled"] += 1
             continue
+
+        event_id = f"acceptance:{decision_id}"
+
         try:
             delivered = webhook_dispatcher.dispatch_event(
                 event_type="result.accepted",
                 result_id=result_id,
                 trace_id=trace_id,
-                event_id=f"acceptance:{decision_id}",
+                event_id=event_id,
             )
-        except (OSError, RuntimeError, ValueError):
+        except (OSError, RuntimeError, ValueError) as exc:
+            logger.info(
+                "distribution dispatch failed: result_id=%s event_id=%s error=%s",
+                result_id,
+                event_id,
+                type(exc).__name__,
+            )
             report["still_failed"] += 1
             continue
+
         report["retried"] += 1
-        if delivered >= 1:
+
+        # Contrato esperado:
+        #   >0  = entregado
+        #   ==0 = ya entregado / idempotente
+        if delivered > 0:
             report["delivered"] += 1
         else:
-            report["still_failed"] += 1
+            report["already_delivered"] += 1
+
     return report
