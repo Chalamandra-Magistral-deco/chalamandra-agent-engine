@@ -34,7 +34,7 @@ from api.task_contracts import (
 from core.master import Master
 from telemetry.resources import record_task_resources
 from api.heartbeat import write_worker_heartbeat
-from api.validation import is_valid_cycle_digest, is_valid_evaluation_hash, is_valid_result_id, is_valid_trace_id
+from api.validation import is_valid_cycle_digest, is_valid_evaluation_hash, is_valid_contract_hash, is_valid_result_id, is_valid_trace_id
 logger = logging.getLogger("chalamandra.worker")
 
 
@@ -166,6 +166,24 @@ def _verify_evaluation_hash_via_cli(evaluation: dict, kind: str) -> str | None:
         if os.path.exists(temp_path):
             os.remove(temp_path)
 
+
+def _verify_contract_hash_via_module(decision: dict) -> str | None:
+    """Verifica contract_hash con el verificador canónico de CatedralX."""
+    if not isinstance(decision, dict):
+        return "decision_result_contract_hash_missing_or_invalid"
+    try:
+        import importlib
+        import sys
+        repo = _catedral_repo()
+        repo_str = str(repo)
+        if repo_str not in sys.path:
+            sys.path.insert(0, repo_str)
+        module = importlib.import_module("elite.contracts.builder")
+        if module.verify_decision_result_hash(decision) is not True:
+            return "decision_result_contract_hash_mismatch"
+        return None
+    except Exception:
+        return "decision_result_contract_hash_verification_error"
 
 def _run_catedralx(payload: dict) -> dict:
     """Ejecuta CatedralX con datos observados y su procedencia original."""
@@ -322,7 +340,7 @@ def _run_catedralx(payload: dict) -> dict:
             }
         required = {
             "result_id", "status", "engine", "decision", "evidence", "assumptions",
-            "risks", "provenance", "trace_id", "evaluation_hash", "evaluation_gate", "analysis_only",
+            "risks", "provenance", "trace_id", "evaluation_hash", "evaluation_gate", "contract_hash", "analysis_only",
             "orders_created", "orders_executed",
         }
         if not required.issubset(decision):
@@ -333,6 +351,11 @@ def _run_catedralx(payload: dict) -> dict:
             }
         if not is_valid_evaluation_hash(decision.get("evaluation_hash")):
             return {"status": "BLOCKED", "reason": "decision_result_evaluation_hash_missing_or_invalid"}
+        if not is_valid_contract_hash(decision.get("contract_hash")):
+            return {"status": "BLOCKED", "reason": "decision_result_contract_hash_missing_or_invalid"}
+        failure_contract = _verify_contract_hash_via_module(decision)
+        if failure_contract is not None:
+            return {"status": "BLOCKED", "reason": failure_contract}
         if (
             decision.get("engine") != "CatedralX"
             or decision.get("status") not in {

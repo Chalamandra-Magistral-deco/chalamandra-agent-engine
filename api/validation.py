@@ -24,6 +24,9 @@ def is_valid_sha256_hex(value) -> bool:
 def is_valid_evaluation_hash(value) -> bool:
     return is_valid_sha256_hex(value)
 
+def is_valid_contract_hash(value) -> bool:
+    return is_valid_sha256_hex(value)
+
 def is_valid_cycle_digest(value) -> bool:
     return is_valid_sha256_hex(value)
 

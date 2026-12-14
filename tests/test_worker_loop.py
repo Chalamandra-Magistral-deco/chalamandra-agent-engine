@@ -149,6 +149,7 @@ def test_catedralx_subprocess_uses_worker_python(monkeypatch, tmp_path):
                 "decision": "hold",
                 "evaluation_hash": "b" * 64,
                 "evaluation_gate": "ACCEPTED",
+                "contract_hash": "c" * 64,
                 "evaluation": {"evaluation_hash": "b" * 64},
                 "evidence": [],
                 "assumptions": [],
@@ -168,6 +169,7 @@ def test_catedralx_subprocess_uses_worker_python(monkeypatch, tmp_path):
         "_verify_evaluation_hash_via_cli",
         lambda evaluation, kind: None,
     )
+    monkeypatch.setattr(worker_loop, "_verify_contract_hash_via_module", lambda decision: None)
     monkeypatch.setattr(subprocess, "run", fake_run)
 
     monkeypatch.setenv("CATEDRALX_STATE_PATH", "/tmp/state-test.json")
@@ -317,6 +319,7 @@ def test_catedralx_blocks_decision_result_with_mismatched_trace(monkeypatch, tmp
                 "decision": "hold",
                 "evaluation_hash": "a" * 64,
                 "evaluation_gate": "ACCEPTED",
+                "contract_hash": "c" * 64,
                 "evidence": [], "assumptions": [], "risks": [], "provenance": [],
                 "trace_id": "fedcfedcfedcfedcfedcfedcfedcfedc",
                 "analysis_only": True, "orders_created": False, "orders_executed": False,
@@ -325,6 +328,7 @@ def test_catedralx_blocks_decision_result_with_mismatched_trace(monkeypatch, tmp
         return subprocess.CompletedProcess(args, 0, json.dumps(output), "")
 
     monkeypatch.setattr(worker_loop, "_catedral_repo", lambda: tmp_path)
+    monkeypatch.setattr(worker_loop, "_verify_contract_hash_via_module", lambda decision: None)
     monkeypatch.setattr(subprocess, "run", fake_run)
     payload = sign_market_payload({
         "historical_prices": [100.0 + index for index in range(30)],
@@ -839,6 +843,7 @@ def test_catedralx_snapshot_is_signed_when_key_configured(monkeypatch, tmp_path)
                 "decision": "hold",
                 "evaluation_hash": "b" * 64,
                 "evaluation_gate": "ACCEPTED",
+                "contract_hash": "c" * 64,
                 "evaluation": {"evaluation_hash": "b" * 64},
                 "evidence": [],
                 "assumptions": [],
@@ -857,6 +862,8 @@ def test_catedralx_snapshot_is_signed_when_key_configured(monkeypatch, tmp_path)
         "_verify_evaluation_hash_via_cli",
         lambda evaluation, kind: None,
     )
+
+    monkeypatch.setattr(worker_loop, "_verify_contract_hash_via_module", lambda decision: None)
     monkeypatch.setattr(subprocess, "run", fake_run)
     monkeypatch.setenv(
         "CATEDRALX_SNAPSHOT_SIGNING_SECRET", "worker-loop-test-signing-key-32-bytes!"
@@ -1102,7 +1109,7 @@ def test_catedralx_general_route_blocks_tampered_evaluation(monkeypatch, tmp_pat
     )
     blocked_mismatch = worker_loop._run_catedralx(payload)
     assert blocked_mismatch["status"] == "BLOCKED"
-    assert blocked_mismatch["reason"] == "decision_result_evaluation_hash_mismatch"
+    assert blocked_mismatch["reason"] == "decision_result_contract_hash_mismatch"
 
     # La ausencia de evaluación cruda tampoco puede pasar por compatibilidad
     # heredada basada únicamente en el formato del hash.
@@ -1114,7 +1121,7 @@ def test_catedralx_general_route_blocks_tampered_evaluation(monkeypatch, tmp_pat
     )
     blocked_missing = worker_loop._run_catedralx(payload)
     assert blocked_missing["status"] == "BLOCKED"
-    assert blocked_missing["reason"] == "decision_result_evaluation_missing_or_invalid"
+    assert blocked_missing["reason"] == "decision_result_contract_hash_mismatch"
 
     tampered = copy.deepcopy(decision)
     # OJO: en este veredicto `score` ya es 0 (BLOCKED_UNCERTAINTY); manipular
@@ -1133,7 +1140,7 @@ def test_catedralx_general_route_blocks_tampered_evaluation(monkeypatch, tmp_pat
     monkeypatch.setattr(subprocess, "run", fake_run_tampered)
     blocked = worker_loop._run_catedralx(payload)
     assert blocked["status"] == "BLOCKED"
-    assert blocked["reason"] == "decision_result_evaluation_hash_verification_failed"
+    assert blocked["reason"] == "decision_result_contract_hash_mismatch"  # contract cubre evaluation
 
 
 def test_worker_loop_reconciles_verified_feedback_into_catedralx(monkeypatch):

@@ -22,9 +22,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Chalamandra-Magistral-deco/CatedralX
-          ref: 73869c1a6b16dd42bed09ccc07a496538698dd27
+          ref: f030c86c9ab41c1aad633f2cf54de72bf2f5cce4
           path: CatedralX
-          token: ${{ secrets.CATEDRALX_READ_TOKEN }}
           persist-credentials: false
 
       - name: Set up Python
