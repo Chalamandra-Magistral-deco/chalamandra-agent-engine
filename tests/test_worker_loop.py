@@ -1180,3 +1180,49 @@ def test_worker_loop_reconciles_verified_feedback_into_catedralx(monkeypatch):
     worker_loop._run_worker_loop(StopAfterOneWait())
 
     feedback.assert_called_once_with()
+
+
+def test_contract_hash_rejects_builder_loaded_from_another_checkout(
+    tmp_path, monkeypatch
+):
+    import importlib
+    import sys
+
+    checkout_a = tmp_path / "checkout_a"
+    checkout_b = tmp_path / "checkout_b"
+
+    for checkout in (checkout_a, checkout_b):
+        (checkout / "elite" / "contracts").mkdir(parents=True)
+        (checkout / "elite" / "__init__.py").write_text("")
+        (checkout / "elite" / "contracts" / "__init__.py").write_text("")
+
+    builder_a = checkout_a / "elite" / "contracts" / "builder.py"
+    builder_a.write_text(
+        "def verify_decision_result_hash(decision):\n"
+        "    return True\n"
+    )
+
+    # Aislar los módulos para no depender de imports previos.
+    for name in (
+        "elite.contracts.builder",
+        "elite.contracts",
+        "elite",
+    ):
+        monkeypatch.delitem(sys.modules, name, raising=False)
+
+    # Precargar el builder desde el checkout A.
+    monkeypatch.syspath_prepend(str(checkout_a))
+    loaded_builder = importlib.import_module("elite.contracts.builder")
+
+    assert Path(loaded_builder.__file__).resolve() == builder_a.resolve()
+
+    # Agents debe utilizar el checkout B.
+    monkeypatch.setattr(
+        worker_loop, "_catedral_repo", lambda: checkout_b
+    )
+
+    error = worker_loop._verify_contract_hash_via_module(
+        {"evaluation_hash": "test"}
+    )
+
+    assert error == "decision_result_contract_hash_module_origin_mismatch"

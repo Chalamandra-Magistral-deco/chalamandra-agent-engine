@@ -174,11 +174,26 @@ def _verify_contract_hash_via_module(decision: dict) -> str | None:
     try:
         import importlib
         import sys
-        repo = _catedral_repo()
+        from pathlib import Path
+
+        repo = Path(_catedral_repo()).resolve()
         repo_str = str(repo)
         if repo_str not in sys.path:
             sys.path.insert(0, repo_str)
+
         module = importlib.import_module("elite.contracts.builder")
+
+        expected_module = (
+            repo / "elite" / "contracts" / "builder.py"
+        ).resolve()
+        actual_origin = getattr(module, "__file__", None)
+
+        if not actual_origin:
+            return "decision_result_contract_hash_module_origin_mismatch"
+
+        if Path(actual_origin).resolve() != expected_module:
+            return "decision_result_contract_hash_module_origin_mismatch"
+
         if module.verify_decision_result_hash(decision) is not True:
             return "decision_result_contract_hash_mismatch"
         return None
