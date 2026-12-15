@@ -133,6 +133,10 @@ def test_catedralx_subprocess_uses_worker_python(monkeypatch, tmp_path):
     captured = {}
 
     def fake_run(args, *, cwd, env, capture_output, text, timeout, check=False):
+        if "verify-result-store" in args:
+            return subprocess.CompletedProcess(args, 0, json.dumps({
+                "valid": True, "result_id": "canonical-result", "record_hash": "c" * 64,
+            }), "")
         captured.update(env=env.copy(), cwd=cwd, timeout=timeout)
         snapshot_path = Path(env["CATEDRALX_SNAPSHOT_PATH"])
         snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
@@ -826,6 +830,10 @@ def test_catedralx_snapshot_is_signed_when_key_configured(monkeypatch, tmp_path)
     captured = {}
 
     def fake_run(args, *, cwd, env, capture_output, text, timeout, check=False):
+        if "verify-result-store" in args:
+            return subprocess.CompletedProcess(args, 0, json.dumps({
+                "valid": True, "result_id": "canonical-result", "record_hash": "c" * 64,
+            }), "")
         captured.update(env=env.copy())
         captured["snapshot"] = json.loads(
             Path(env["CATEDRALX_SNAPSHOT_PATH"]).read_text(encoding="utf-8")
@@ -1049,9 +1057,13 @@ def test_catedralx_general_route_blocks_tampered_evaluation(monkeypatch, tmp_pat
 
     real_run = subprocess.run
     decision = _real_central_decision_result(monkeypatch, tmp_path)
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv(
+        "CATEDRALX_RESULT_STORE_PATH", str(tmp_path / "catedralx-state" / "results.jsonl")
+    )
 
     def fake_run(args, *, cwd, env, capture_output, text, timeout, check=False):
-        if "verify-evaluation-hash" in args:
+        if "verify-evaluation-hash" in args or "verify-result-store" in args:
             return real_run(
                 args, cwd=cwd, env=env, capture_output=capture_output,
                 text=text, timeout=timeout, check=check,
@@ -1173,3 +1185,90 @@ def test_worker_loop_reconciles_verified_feedback_into_catedralx(monkeypatch):
     worker_loop._run_worker_loop(StopAfterOneWait())
 
     feedback.assert_called_once_with()
+
+def test_result_store_integrity_verifier_binds_worker_copy(monkeypatch, tmp_path):
+    import subprocess
+
+    canonical = {
+        "result_id": "0123456789abcdef0123456789abcdef",
+        "engine": "CatedralX",
+        "decision": "hold",
+        "evaluation_hash": "a" * 64,
+    }
+    monkeypatch.setenv("CATEDRALX_PATH", str(tmp_path / "CatedralX"))
+    captured = {}
+
+    def fake_run(args, *, cwd, env, capture_output, text, timeout, check):
+        expected_path = Path(args[args.index("--expected-file") + 1])
+        captured["expected"] = json.loads(expected_path.read_text(encoding="utf-8"))
+        captured["args"] = args
+        return subprocess.CompletedProcess(
+            args, 0,
+            stdout=json.dumps({
+                "valid": True,
+                "result_id": canonical["result_id"],
+                "record_hash": "b" * 64,
+            }),
+            stderr="",
+        )
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    assert worker_loop._verify_result_store_record_via_cli(canonical) is None
+    assert captured["expected"] == canonical
+    assert captured["args"][2] == "verify-result-store"
+
+
+def test_result_store_integrity_verifier_fails_closed(monkeypatch, tmp_path):
+    import subprocess
+
+    canonical = {
+        "result_id": "0123456789abcdef0123456789abcdef",
+        "engine": "CatedralX",
+    }
+    monkeypatch.setenv("CATEDRALX_PATH", str(tmp_path / "CatedralX"))
+    monkeypatch.setattr(
+        subprocess, "run",
+        lambda *args, **kwargs: subprocess.CompletedProcess(
+            args[0], 1, stdout='{"valid":false}', stderr="checkpoint mismatch"
+        ),
+    )
+    assert worker_loop._verify_result_store_record_via_cli(canonical) == (
+        "decision_result_store_integrity_verification_failed"
+    )
+
+def test_result_store_worker_bridge_executes_canonical_cli(monkeypatch, tmp_path):
+    import sys
+
+    catedralx_root = Path(os.environ.get("CATEDRALX_PATH", Path(__file__).resolve().parents[2] / "CatedralX")).resolve()
+    elite = str(catedralx_root / "elite")
+    if elite not in sys.path:
+        sys.path.insert(0, elite)
+    from contracts.result_store import append_result
+
+    store = tmp_path / "results.jsonl"
+    monkeypatch.setenv("CATEDRALX_RESULT_STORE_PATH", str(store))
+    record = {
+        "result_id": "0123456789abcdef0123456789abcdef",
+        "status": "UNCERTAIN",
+        "engine": "CatedralX",
+        "decision": "hold",
+        "evaluation_hash": "a" * 64,
+        "evaluation_gate": "BLOCKED_UNCERTAINTY",
+        "cycle_id": None,
+        "evidence": [],
+        "assumptions": [],
+        "risks": [],
+        "provenance": [],
+        "trace_id": "1234567890abcdef1234567890abcdef",
+        "analysis_only": True,
+        "orders_created": False,
+        "orders_executed": False,
+    }
+    append_result(record, store)
+    assert worker_loop._verify_result_store_record_via_cli(record) is None
+
+    altered = dict(record)
+    altered["decision"] = "buy"
+    assert worker_loop._verify_result_store_record_via_cli(altered) == (
+        "decision_result_store_integrity_verification_failed"
+    )
