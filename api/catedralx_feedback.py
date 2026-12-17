@@ -22,16 +22,33 @@ logger = logging.getLogger(__name__)
 
 
 def _catedralx_root() -> Path:
+    """Resolve the configured checkout or a canonical sibling checkout.
+
+    Match the worker resolver so feedback reconciliation works with either
+    ``CatedralX`` or ``catedralx`` directory casing. An explicit configured
+    path is authoritative and never falls back to a different checkout.
+    """
     configured = os.getenv("CATEDRALX_PATH", "").strip()
-    root = (
-        Path(configured).expanduser()
-        if configured
-        else Path(__file__).resolve().parents[2] / "CatedralX"
+    required = Path("elite") / "FEX" / "GOVERNANCE" / "economic_cycle.py"
+
+    if configured:
+        root = Path(configured).expanduser().resolve(strict=True)
+        if not (root / required).is_file():
+            raise FileNotFoundError(
+                "CATEDRALX_PATH no contiene FEX/GOVERNANCE/economic_cycle.py"
+            )
+        return root
+
+    workspace = Path(__file__).resolve().parents[2]
+    for name in ("CatedralX", "catedralx"):
+        candidate = workspace / name
+        if (candidate / required).is_file():
+            return candidate.resolve()
+
+    raise FileNotFoundError(
+        "No se encontró un checkout CatedralX/catedralx con "
+        "elite/FEX/GOVERNANCE/economic_cycle.py; configura CATEDRALX_PATH"
     )
-    root = root.resolve(strict=True)
-    if not (root / "elite" / "FEX" / "GOVERNANCE" / "economic_cycle.py").is_file():
-        raise FileNotFoundError("CATEDRALX_PATH no contiene FEX/GOVERNANCE/economic_cycle.py")
-    return root
 
 
 def _load_economic_cycle(root: Path):
