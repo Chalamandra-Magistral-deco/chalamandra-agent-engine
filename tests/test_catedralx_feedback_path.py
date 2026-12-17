@@ -6,7 +6,7 @@ from api import catedralx_feedback
 def _make_checkout(path):
     target = path / "elite" / "FEX" / "GOVERNANCE" / "economic_cycle.py"
     target.parent.mkdir(parents=True)
-    target.write_text("# test checkout\\n", encoding="utf-8")
+    target.write_text("# test checkout\n", encoding="utf-8")
     return path
 
 
