@@ -50,7 +50,7 @@ def sign_test_decision(payload):
     env = {
         "PATH": os.environ.get("PATH", ""),
         "PYTHONPATH": str(REPO_ROOT),
-        "CHALAMANDRA_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
+        "CHALAMANDRA_VERIFIER_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
         "CHALAMANDRA_VERIFIER_ID": payload["verifier_id"],
     }
     action = "ACCEPT" if payload["outcome"] == "accepted" else "REJECT"
@@ -80,7 +80,8 @@ def api_server(monkeypatch):
         TEST_VERIFIER_KEY.verify_key.encode().hex(),
     )
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", "independent-test-verifier")
-    monkeypatch.delenv("CHALAMANDRA_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VERIFIER_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VENOUS_ED25519_SEED", raising=False)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_SECRET", raising=False)
     monkeypatch.delenv("CHALAMANDRA_HMAC_SECRET", raising=False)
     server = create_server("127.0.0.1", 0)

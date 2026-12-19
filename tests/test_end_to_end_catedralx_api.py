@@ -72,7 +72,7 @@ def _sign_decision(decision):
     env = {
         "PATH": os.environ.get("PATH", ""),
         "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
-        "CHALAMANDRA_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
+        "CHALAMANDRA_VERIFIER_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
         "CHALAMANDRA_VERIFIER_ID": decision["verifier_id"],
     }
     action = "ACCEPT" if decision["outcome"] == "accepted" else "REJECT"
@@ -105,7 +105,8 @@ def test_catedralx_to_agents_api_worker_preserves_blocked_missing_input(tmp_path
         "CHALAMANDRA_VERIFIER_PUBLIC_KEY", TEST_VERIFIER_KEY.verify_key.encode().hex()
     )
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", "isolated-test-verifier")
-    monkeypatch.delenv("CHALAMANDRA_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VERIFIER_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VENOUS_ED25519_SEED", raising=False)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_SECRET", raising=False)
     monkeypatch.delenv("CHALAMANDRA_HMAC_SECRET", raising=False)
     monkeypatch.setenv("CHALAMANDRA_API_TOKEN", "integration-test-api-token")
@@ -287,7 +288,8 @@ def test_catedralx_agents_verification_and_distribution_full_lifecycle(
     monkeypatch.setenv("CATEDRALX_HORMONAS_HMAC_KEY", "integration-test-hormonas-hmac-key-32-bytes-minimum")
     monkeypatch.setenv("CHALAMANDRA_TRACE_LOG_PATH", str(tmp_path / "agents-state" / "traces.jsonl"))
     for secret_name in (
-        "CHALAMANDRA_ED25519_SEED",
+        "CHALAMANDRA_VERIFIER_ED25519_SEED",
+        "CHALAMANDRA_VENOUS_ED25519_SEED",
         "CHALAMANDRA_VERIFIER_SECRET",
         "CHALAMANDRA_HMAC_SECRET",
     ):

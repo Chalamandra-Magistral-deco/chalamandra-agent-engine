@@ -116,7 +116,7 @@ def _signed_decision(candidate: dict, outcome: str) -> dict:
     env = {
         "PATH": os.environ.get("PATH", ""),
         "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
-        "CHALAMANDRA_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
+        "CHALAMANDRA_VERIFIER_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
         "CHALAMANDRA_VERIFIER_ID": decision["verifier_id"],
     }
     confirmation_action = "ACCEPT" if outcome == "accepted" else "REJECT"

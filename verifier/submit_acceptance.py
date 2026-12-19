@@ -12,7 +12,7 @@ mismatched ``sub``.
 
 Example (reviewed input JSON -> isolated signer -> API submitter):
   python verifier/independent_acceptance_verifier.py --confirm ACCEPT:<candidate_id> \
-    < decision.json | env -u CHALAMANDRA_ED25519_SEED \
+    < decision.json | env -u CHALAMANDRA_VERIFIER_ED25519_SEED -u CHALAMANDRA_VENOUS_ED25519_SEED \
       CHALAMANDRA_API_ALLOW_PRIVATE_HTTP=true \
       CHALAMANDRA_ACCEPTANCE_URL=http://agents-api:8766/v1/acceptance \
       CHALAMANDRA_ACCEPTANCE_TOKEN='<short-lived-token>' \

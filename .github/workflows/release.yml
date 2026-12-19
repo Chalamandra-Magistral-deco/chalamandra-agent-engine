@@ -146,6 +146,7 @@ jobs:
           webhook_secret="synthetic-smoke-webhook-secret-32-bytes-min"
           verifier_id="isolated-docker-e2e-verifier"
           verifier_seed="$(printf '44%.0s' {1..32})"
+          venous_seed="$(printf '55%.0s' {1..32})"
           verifier_public_key="$(docker run --rm --entrypoint python --env TEST_SEED="$verifier_seed" chalamandra-agents:ci -c 'import os; from nacl.signing import SigningKey; print(SigningKey(bytes.fromhex(os.environ["TEST_SEED"])).verify_key.encode().hex())')"
 
           docker network create chalamandra-agents-ci
@@ -162,6 +163,7 @@ jobs:
             --env CHALAMANDRA_API_ENABLE_MODEL_CALLS=false \
             --env CHALAMANDRA_VERIFIER_ID="$verifier_id" \
             --env CHALAMANDRA_VERIFIER_PUBLIC_KEY="$verifier_public_key" \
+            --env CHALAMANDRA_VENOUS_ED25519_SEED="$venous_seed" \
             --env CHALAMANDRA_WEBHOOK_SECRET="$webhook_secret" \
             --env CHALAMANDRA_WEBHOOK_PRIVATE_HOST_ALLOWLIST=chalamandra-e2e-runner-ci \
             chalamandra-agents:ci
@@ -218,7 +220,7 @@ jobs:
             --env CHALAMANDRA_CATEDRALX_JWT_SECRET="$service_secret" \
             --env CHALAMANDRA_WEBHOOK_SECRET="$webhook_secret" \
             --env CHALAMANDRA_VERIFIER_ID="$verifier_id" \
-            --env CHALAMANDRA_ED25519_SEED="$verifier_seed" \
+            --env CHALAMANDRA_VERIFIER_ED25519_SEED="$verifier_seed" \
             --entrypoint python \
             chalamandra-agents:ci \
             /app/scripts/docker_business_e2e.py

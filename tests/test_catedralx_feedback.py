@@ -88,7 +88,8 @@ def test_verified_business_acceptance_closes_economic_cycle_once(monkeypatch, tm
     monkeypatch.setenv("CATEDRALX_PATH", str(CATEDRALX_ROOT))
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", signing_key.verify_key.encode().hex())
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", verifier_id)
-    monkeypatch.setenv("CHALAMANDRA_ED25519_SEED", signing_key.encode().hex())
+    venous_key = SigningKey(bytes(range(64, 96)))
+    monkeypatch.setenv("CHALAMANDRA_VENOUS_ED25519_SEED", venous_key.encode().hex())
 
     candidate = {
         "candidate_id": "candidate-feedback-test",
@@ -128,6 +129,9 @@ def test_verified_business_acceptance_closes_economic_cycle_once(monkeypatch, tm
         assert event["cycle_id"] == cycle_id
         assert isinstance(event.get("signature"), str), "Cada evento debe tener firma Ed25519"
         assert len(event["signature"]) == 128, "Firma Ed25519 hex = 128 caracteres"
+        unsigned = {k: v for k, v in event.items() if k != "signature"}
+        canonical = json.dumps(unsigned, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        venous_key.verify_key.verify(canonical, bytes.fromhex(event["signature"]))
 
     # 3. El payload del feedback incluye la lección de honestidad comercial.
     feedback_payload = venous_events[1]["payload"]
@@ -334,7 +338,8 @@ def test_fex_full_lifecycle_through_api_worker_and_feedback(
             verifier_key.verify_key.encode().hex(),
         )
         monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", verifier_id)
-        monkeypatch.setenv("CHALAMANDRA_ED25519_SEED", verifier_key.encode().hex())
+        venous_key = SigningKey(bytes(range(64, 96)))
+        monkeypatch.setenv("CHALAMANDRA_VENOUS_ED25519_SEED", venous_key.encode().hex())
         decision = _signed_acceptance(candidate, verifier_key, verifier_id)
         decision["decision_id"] = str(uuid.uuid4())
         decision["criteria_checked"] = [

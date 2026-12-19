@@ -37,7 +37,7 @@ def _run_verifier(decision, *, confirm=None, verifier_id="isolated-test-verifier
         "PYTHONDONTWRITEBYTECODE": "1",
     }
     if seed is not None:
-        environment["CHALAMANDRA_ED25519_SEED"] = seed
+        environment["CHALAMANDRA_VERIFIER_ED25519_SEED"] = seed
     if verifier_id is not None:
         environment["CHALAMANDRA_VERIFIER_ID"] = verifier_id
     action = "ACCEPT" if decision["outcome"] == "accepted" else "REJECT"
@@ -65,7 +65,7 @@ def test_independent_process_signs_after_explicit_candidate_confirmation(monkeyp
     monkeypatch.setenv(
         "CHALAMANDRA_VERIFIER_PUBLIC_KEY", VERIFIER_KEY.verify_key.encode().hex()
     )
-    monkeypatch.delenv("CHALAMANDRA_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VERIFIER_ED25519_SEED", raising=False)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_SECRET", raising=False)
     monkeypatch.delenv("CHALAMANDRA_HMAC_SECRET", raising=False)
     assert verify_decision(decision, signed["signature"]) is True

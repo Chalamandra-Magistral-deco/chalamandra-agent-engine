@@ -182,10 +182,13 @@ def reconcile_feedback_once(
                 # firmado con Ed25519 que CatedralX consumirá con su propio script.
                 import os as _os
                 from nacl.signing import SigningKey
-                seed_hex = _os.getenv("CHALAMANDRA_ED25519_SEED", "")
+                seed_hex = _os.getenv("CHALAMANDRA_VENOUS_ED25519_SEED", "")
                 if len(seed_hex) != 64:
-                    raise ValueError("CHALAMANDRA_ED25519_SEED no configurada para firmar el retorno venoso.")
+                    raise ValueError("CHALAMANDRA_VENOUS_ED25519_SEED no configurada para firmar el retorno venoso.")
                 signing_key = SigningKey(bytes.fromhex(seed_hex))
+                verifier_public = _os.getenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", "").strip().lower()
+                if verifier_public and signing_key.verify_key.encode().hex() == verifier_public:
+                    raise ValueError("CHALAMANDRA_VENOUS_ED25519_SEED debe ser distinta del verifier.")
                 venous_path = ledger.with_name(ledger.name + ".venous.jsonl")
 
                 def _emit_event(evt_type: str, evt_payload: dict) -> bool:

@@ -67,7 +67,8 @@ def api_server(monkeypatch):
         TEST_VERIFIER_KEY.verify_key.encode().hex(),
     )
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", "independent-test-verifier")
-    monkeypatch.delenv("CHALAMANDRA_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VERIFIER_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VENOUS_ED25519_SEED", raising=False)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_SECRET", raising=False)
     monkeypatch.delenv("CHALAMANDRA_HMAC_SECRET", raising=False)
     server = create_server("127.0.0.1", 0)

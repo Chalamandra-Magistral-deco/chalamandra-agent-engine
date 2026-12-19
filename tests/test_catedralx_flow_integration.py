@@ -44,6 +44,7 @@ if not (CATEDRALX_ROOT / "elite" / "FEX" / "GOVERNANCE" / "economic_cycle.py").i
 
 TEST_VERIFIER_SEED_HEX = "33" * 32
 TEST_VERIFIER_KEY = SigningKey(bytes.fromhex(TEST_VERIFIER_SEED_HEX))
+TEST_VENOUS_SEED_HEX = "55" * 32
 VERIFIER_CLI = Path(__file__).resolve().parents[1] / "verifier" / "independent_acceptance_verifier.py"
 
 
@@ -51,7 +52,7 @@ def _sign_decision(decision: dict) -> str:
     env = {
         "PATH": os.environ.get("PATH", ""),
         "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
-        "CHALAMANDRA_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
+        "CHALAMANDRA_VERIFIER_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
         "CHALAMANDRA_VERIFIER_ID": decision["verifier_id"],
     }
     action = "ACCEPT" if decision["outcome"] == "accepted" else "REJECT"
@@ -118,7 +119,8 @@ def test_catedralx_authorized_proposal_flows_through_agents_to_acceptance_gate(
         "CHALAMANDRA_VERIFIER_PUBLIC_KEY", TEST_VERIFIER_KEY.verify_key.encode().hex()
     )
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", "isolated-test-verifier")
-    monkeypatch.delenv("CHALAMANDRA_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VERIFIER_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VENOUS_ED25519_SEED", raising=False)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_SECRET", raising=False)
     monkeypatch.delenv("CHALAMANDRA_HMAC_SECRET", raising=False)
     monkeypatch.setenv("CHALAMANDRA_API_TOKEN", "synthetic-api-token-for-tests-only")
@@ -280,7 +282,7 @@ def test_approved_business_cycle_runs_with_models_off_and_returns_after_acceptan
         "CHALAMANDRA_VERIFIER_PUBLIC_KEY", TEST_VERIFIER_KEY.verify_key.encode().hex()
     )
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", "isolated-business-test-verifier")
-    monkeypatch.setenv("CHALAMANDRA_ED25519_SEED", TEST_VERIFIER_SEED_HEX)
+    monkeypatch.setenv("CHALAMANDRA_VENOUS_ED25519_SEED", TEST_VENOUS_SEED_HEX)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_SECRET", raising=False)
     monkeypatch.delenv("CHALAMANDRA_HMAC_SECRET", raising=False)
     monkeypatch.setenv("CHALAMANDRA_API_ENABLE_MODEL_CALLS", "false")

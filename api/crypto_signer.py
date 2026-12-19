@@ -1,8 +1,9 @@
 """Canonical payload and Ed25519 verification for the Agents API.
 
-This module deliberately contains no signing function. The private seed and
-signing operation live only in verifier/independent_acceptance_verifier.py,
-which is not copied into the production API image.
+This module deliberately contains no signing function. The verifier private
+seed lives only in verifier/independent_acceptance_verifier.py, which is not
+copied into the production API image. Venous return signing uses a separate
+seed in api/catedralx_feedback.py and must never equal the verifier identity.
 
 Analogía biológica (descriptiva, no normativa):
 Anticuerpos y Verificación Criptográfica (Ed25519).

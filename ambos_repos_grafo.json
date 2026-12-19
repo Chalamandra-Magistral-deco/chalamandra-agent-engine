@@ -1,0 +1,7009 @@
+{
+  "repos": [
+    "catedralx",
+    "agents"
+  ],
+  "nodes": [
+    {
+      "id": "EnergyLedger",
+      "status": "PENDIENTE_SIN_EVIDENCIA",
+      "pending_verification": true,
+      "role": "pending",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "conftest",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX.DECISION",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX.DECISION.black_scholes",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX.DECISION.delta_neutral",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX.DECISION.limites",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX.DECISION.operador",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX.DECISION.ordenes",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX.DECISION.posicion",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX.DECISION.riesgo",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.AEX.ejecutor",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.DSX",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.DSX.DEFENSE",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.DSX.DEFENSE.defense",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.DSX.DEFENSE.f_codec",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.DSX.DEFENSE.fragmenter",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.DSX.DEFENSE.guardian_ram",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.DSX.DEFENSE.guards",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.DSX.DEFENSE.lateral_core",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.DSX.DEFENSE.sandbox_deceptor",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.ENERGY",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.ENERGY.resource_governor",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.ENERGY.virtual_vanadium_battery",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX.FEEDBACK",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX.FEEDBACK.feedback_loop",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 1,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX.FEEDBACK.trainer",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX.FEEDBACK.user_feedback",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX.GOVERNANCE",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX.GOVERNANCE.economic_cycle",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX.GOVERNANCE.producer",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX.GOVERNANCE.sustainability",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.FEX.trainer",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.entropia",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.ganancias",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.homeostasis",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.kelly_vince",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.mental",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.poder_real",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.reserve_estimator",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.resico",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.sentiment_engine",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.OPTIMIZE.system_entropy",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MCX.multicriteria",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MSX",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MSX.cycle_manifest",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 1,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MSX.energy_ledger",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.MSX.provenance",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE.api_pulse",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE.bunker",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE.data_feeder",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 2,
+      "d_total": 4,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE.http_transport",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE.percepcion",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE.radar_watcher",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE.sensors",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 2,
+      "d_total": 3,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE.snapshot_signing",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.PERCEIVE.stream_altar",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.active_inference",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.affective",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.anharmonic",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.cerebellum",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.cognitive_state",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 4,
+      "d_total": 4,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.core_contract",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.dynamic_constraints",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.economic_feedback",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.fex_feedback_adapter",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.financial_engine",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.flujo_neural",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.free_energy",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.geometry",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.gyroscope",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.hamiltonian",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.hurst_analyzer",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.log_rotation",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.master_cycle",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.mental_power",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.multicriteria",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.neurotransmisores",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.orchestrator",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 11,
+      "d_in": 1,
+      "d_total": 12,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.procesador",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 1,
+      "d_total": 3,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.razon",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.report_composition",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 2,
+      "d_total": 3,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.schemas",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.REASON.state_paths",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 2,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.consola_vectores",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.dispatch_agents",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.dispatch_authorized_cycles",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.feed_once",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.feedback_label",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.feedback_report",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.impact_cycle",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.nexus",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.reconcile_venous_feedback",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.user_feedback",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.verify_approver_identity",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.verify_evaluation_hash",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.bin.verify_result_store",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.contracts",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.contracts.actions",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.contracts.builder",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 5,
+      "d_total": 6,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.contracts.result_store",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 2,
+      "d_total": 4,
+      "repo": "catedralx"
+    },
+    {
+      "id": "elite.contracts.validation",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "scripts",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "scripts.backtest_public_candles",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "scripts.extract_architecture_map",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "scripts.extract_relations_map",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "scripts.generar_blueprint_real",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "scripts.mostrar_handoff_real",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.conftest_state_isolation",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_acceptance_contract",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_action_contract",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_active_inference",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_affective_profile",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_analitico_free_energy",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_backtest_public_candles",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_candle_continuity",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_cathedral_vectors",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_chalamandra_core_contract",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_chalamandra_fex_feedback_adapter",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_chalamandra_master_cycle",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_cognitive_state",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_cycle_manifest",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_decision_result",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_decision_result_integrity",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_decision_result_mirror",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_dispatch_agents",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_dispatch_authorized_cycles",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_dsx_mcx_contracts",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_dynamic_constraints",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_dynamic_constraints_numeric_hardening",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_economic_cycle",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_economic_feedback",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_estabilidad_aex",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_evaluation_hash_verification",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_feedback_loop",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_financial_engine",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_flujo_neural",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_free_energy",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_gyroscope",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_hormonal_state_integrity",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_http_transport",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_kelly_uniqueness",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_log_rotation",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_mcx_adaptive_budget",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_mcx_ganancias",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_mcx_homeostasis_primitives",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_msx_energy_ledger",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_multicriteria",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_order_safety",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_panic_integration",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_reserve_estimator",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_resource_monitor",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_runtime_boundary_evidence",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_sensory_homeostasis_contract",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_snapshot_freshness",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_snapshot_signature",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_sustainability_governance",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_trace_propagation",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_unified_state",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_user_feedback",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "tests.test_virtual_vanadium_battery",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "catedralx"
+    },
+    {
+      "id": "EnergyLedger",
+      "status": "PENDIENTE_SIN_EVIDENCIA",
+      "pending_verification": true,
+      "role": "pending",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters._pydantic_compat",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters._retry",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 4,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters.base",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 29,
+      "d_total": 30,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters.claude",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 2,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters.deepseek",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 2,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters.gemini",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 3,
+      "d_total": 5,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters.gpt",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 2,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters.ollama",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 5,
+      "d_total": 6,
+      "repo": "agents"
+    },
+    {
+      "id": "adapters.ollama_cloud",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 3,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "api",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 33,
+      "d_total": 33,
+      "repo": "agents"
+    },
+    {
+      "id": "api.acceptance_store",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 5,
+      "d_in": 1,
+      "d_total": 6,
+      "repo": "agents"
+    },
+    {
+      "id": "api.candidate_store",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "api.catedralx_feedback",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 3,
+      "d_total": 5,
+      "repo": "agents"
+    },
+    {
+      "id": "api.crypto_signer",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 12,
+      "d_total": 13,
+      "repo": "agents"
+    },
+    {
+      "id": "api.distribution_reconciler",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "api.distribution_store",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "api.heartbeat",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "api.jsonl_index",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 5,
+      "d_total": 6,
+      "repo": "agents"
+    },
+    {
+      "id": "api.jsonl_store",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "api.locking",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "api.safe_http",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 7,
+      "d_total": 7,
+      "repo": "agents"
+    },
+    {
+      "id": "api.server_loop",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 5,
+      "d_in": 10,
+      "d_total": 15,
+      "repo": "agents"
+    },
+    {
+      "id": "api.state_dir",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 7,
+      "d_total": 7,
+      "repo": "agents"
+    },
+    {
+      "id": "api.subscription_store",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "api.task_bus",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "api.task_contracts",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 6,
+      "d_total": 7,
+      "repo": "agents"
+    },
+    {
+      "id": "api.trace_parser",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "api.trace_store",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "api.validation",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 10,
+      "d_total": 10,
+      "repo": "agents"
+    },
+    {
+      "id": "api.webhook_dispatcher",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 6,
+      "d_in": 3,
+      "d_total": 9,
+      "repo": "agents"
+    },
+    {
+      "id": "core",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 12,
+      "d_total": 12,
+      "repo": "agents"
+    },
+    {
+      "id": "core.agent_registry",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "core.cognitive_state",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 4,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "core.decomposer",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 9,
+      "d_total": 11,
+      "repo": "agents"
+    },
+    {
+      "id": "core.executor",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 5,
+      "d_in": 2,
+      "d_total": 7,
+      "repo": "agents"
+    },
+    {
+      "id": "core.master",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 12,
+      "d_in": 14,
+      "d_total": 26,
+      "repo": "agents"
+    },
+    {
+      "id": "core.model_router",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 3,
+      "d_total": 5,
+      "repo": "agents"
+    },
+    {
+      "id": "core.orchestrator",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 10,
+      "d_in": 13,
+      "d_total": 23,
+      "repo": "agents"
+    },
+    {
+      "id": "core.skill_router",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 3,
+      "d_in": 2,
+      "d_total": 5,
+      "repo": "agents"
+    },
+    {
+      "id": "core.task_validator",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 2,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "core.tool_registry",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "core.worker_loop",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 6,
+      "d_in": 0,
+      "d_total": 6,
+      "repo": "agents"
+    },
+    {
+      "id": "dynamics",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "agents"
+    },
+    {
+      "id": "dynamics.analyze",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "dynamics.model",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "dynamics.stability",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "dynamics.sweep",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 3,
+      "d_in": 1,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "extract_adjacency",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "agents"
+    },
+    {
+      "id": "pipeline",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 3,
+      "d_in": 5,
+      "d_total": 8,
+      "repo": "agents"
+    },
+    {
+      "id": "pipeline.catedralx_tool",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 1,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "pipeline.comparison",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 3,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "pipeline.dynamics_tool",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 4,
+      "d_in": 1,
+      "d_total": 5,
+      "repo": "agents"
+    },
+    {
+      "id": "pipeline.fx_market_data",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "pipeline.lead_classifier",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 2,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "pipeline.parallel",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 2,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "pipeline.search_term_miner",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 2,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "pipeline.synthesis",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 2,
+      "d_in": 1,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "registry",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "agents"
+    },
+    {
+      "id": "registry.models",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 3,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "scripts.docker_business_e2e",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "scripts.gen_requirements_lock",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "agents"
+    },
+    {
+      "id": "scripts.reconcile_catedralx_feedback",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "telemetry",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "agents"
+    },
+    {
+      "id": "telemetry.resources",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 2,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "telemetry.stats",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 1,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "telemetry.trace",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 3,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.conftest",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_acceptance_api",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_acceptance_contract_schema",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_acceptance_store_reconciliation",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_acceptance_submitter",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_acceptance_token_binding",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_adapter_states",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_agent_registry",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_agente_elite",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_analitico_cognitive_state",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_candidate_publication_outbox",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_candidate_record_integrity",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_capabilities",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_catedralx_feedback",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_catedralx_flow_integration",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_catedralx_tool",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_cognitive_state",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_contract",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_crypto_and_trace",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_decomposer",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_decomposer_validation",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_distribution",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_distribution_reconciler",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 5,
+      "d_in": 0,
+      "d_total": 5,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_distribution_redispatch",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_distribution_store",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_dynamics",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_end_to_end_catedralx_api",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_executor",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_file_locking",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_fx_market_data",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_gemini_config",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_http_api",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 5,
+      "d_in": 0,
+      "d_total": 5,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_independent_verifier",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_integration_master",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_integration_validation",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 5,
+      "d_in": 0,
+      "d_total": 5,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_invariantes_cognitivas",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_invariantes_contratos",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_lead_classifier",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_magis_worker_real_lease",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_master",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_model_defaults",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 7,
+      "d_in": 0,
+      "d_total": 7,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_model_router",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_ollama",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_ollama_cloud",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_ollama_tool_calls",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_opportunity_e2e",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_opportunity_e2e_subprocess",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_orchestrator",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_performance_controls",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_pipeline",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 4,
+      "d_in": 0,
+      "d_total": 4,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_propiedades_hypothesis",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_provider_credentials",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_regression_bloqueo",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_resource_telemetry",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_routing_execution",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_runtime_config",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_search_term_miner",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_ssrf_override_policy",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_synthesis",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_task_bus_concurrency",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_task_bus_dead_letter",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_task_contracts",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_task_validator",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_tool_registry",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_trace",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 5,
+      "d_in": 0,
+      "d_total": 5,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_trace_enrichment",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 2,
+      "d_in": 0,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_worker_heartbeat",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_worker_loop",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_worker_runtime_contract",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 1,
+      "d_in": 0,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tests.test_worker_task_timeout",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "source",
+      "d_out": 3,
+      "d_in": 0,
+      "d_total": 3,
+      "repo": "agents"
+    },
+    {
+      "id": "tools",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "sink",
+      "d_out": 0,
+      "d_in": 1,
+      "d_total": 1,
+      "repo": "agents"
+    },
+    {
+      "id": "tools.agente_elite",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "agents"
+    },
+    {
+      "id": "validar_fisicoquimica",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "isolated",
+      "d_out": 0,
+      "d_in": 0,
+      "d_total": 0,
+      "repo": "agents"
+    },
+    {
+      "id": "verifier.independent_acceptance_verifier",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 1,
+      "d_total": 2,
+      "repo": "agents"
+    },
+    {
+      "id": "verifier.submit_acceptance",
+      "status": "CODE_DISCOVERED",
+      "pending_verification": false,
+      "role": "transit",
+      "d_out": 1,
+      "d_in": 1,
+      "d_total": 2,
+      "repo": "agents"
+    }
+  ],
+  "edges": [
+    {
+      "source": "elite.AEX.DECISION.operador",
+      "target": "elite.AEX.DECISION.black_scholes",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/AEX/DECISION/operador.py:16"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.AEX.DECISION.operador",
+      "target": "elite.AEX.DECISION.posicion",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/AEX/DECISION/operador.py:17"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.DSX.DEFENSE.guards",
+      "target": "elite.DSX.DEFENSE.f_codec",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/DSX/DEFENSE/guards.py:19"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.DSX.DEFENSE.guards",
+      "target": "elite.DSX.DEFENSE.fragmenter",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/DSX/DEFENSE/guards.py:20"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.DSX.DEFENSE.guards",
+      "target": "elite.DSX.DEFENSE.sandbox_deceptor",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/DSX/DEFENSE/guards.py:21"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.FEX.FEEDBACK.feedback_loop",
+      "target": "elite.FEX.GOVERNANCE.producer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/FEX/FEEDBACK/feedback_loop.py:24"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.MCX.OPTIMIZE.ganancias",
+      "target": "elite.MCX.OPTIMIZE.mental",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/MCX/OPTIMIZE/ganancias.py:14"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.MCX.OPTIMIZE.ganancias",
+      "target": "elite.MCX.OPTIMIZE.poder_real",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/MCX/OPTIMIZE/ganancias.py:15"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.MCX.OPTIMIZE.ganancias",
+      "target": "elite.MCX.OPTIMIZE.sentiment_engine",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/MCX/OPTIMIZE/ganancias.py:16"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.MCX.OPTIMIZE.ganancias",
+      "target": "elite.MCX.OPTIMIZE.system_entropy",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/MCX/OPTIMIZE/ganancias.py:17"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.MSX.cycle_manifest",
+      "target": "elite.MSX.provenance",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/MSX/cycle_manifest.py:21"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.PERCEIVE.api_pulse",
+      "target": "elite.PERCEIVE.data_feeder",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/PERCEIVE/api_pulse.py:9"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.PERCEIVE.api_pulse",
+      "target": "elite.PERCEIVE.snapshot_signing",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/PERCEIVE/api_pulse.py:10"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.PERCEIVE.data_feeder",
+      "target": "elite.PERCEIVE.sensors",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/PERCEIVE/data_feeder.py:15"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.PERCEIVE.data_feeder",
+      "target": "elite.PERCEIVE.snapshot_signing",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/PERCEIVE/data_feeder.py:16"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.PERCEIVE.percepcion",
+      "target": "elite.PERCEIVE.sensors",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/PERCEIVE/percepcion.py:14"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.PERCEIVE.sensors",
+      "target": "elite.PERCEIVE.snapshot_signing",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/PERCEIVE/sensors.py:12"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.PERCEIVE.stream_altar",
+      "target": "elite.PERCEIVE.data_feeder",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/PERCEIVE/stream_altar.py:19"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.PERCEIVE.stream_altar",
+      "target": "elite.PERCEIVE.http_transport",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/PERCEIVE/stream_altar.py:20"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.PERCEIVE.stream_altar",
+      "target": "elite.PERCEIVE.radar_watcher",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/PERCEIVE/stream_altar.py:21"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.active_inference",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:29"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.cognitive_state",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:33"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.dynamic_constraints",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:24"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.economic_feedback",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:25"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.financial_engine",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:26"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.hamiltonian",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:27"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.neurotransmisores",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:34"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.procesador",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:30"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.report_composition",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:31"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.schemas",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:32"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.orchestrator",
+      "target": "elite.REASON.state_paths",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/orchestrator.py:35"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.procesador",
+      "target": "elite.REASON.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/procesador.py:279"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.procesador",
+      "target": "elite.REASON.state_paths",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/procesador.py:15"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.REASON.report_composition",
+      "target": "elite.REASON.cognitive_state",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/REASON/report_composition.py:15"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.contracts.builder",
+      "target": "elite.contracts.actions",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/contracts/builder.py:21"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.contracts.result_store",
+      "target": "elite.contracts.builder",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/contracts/result_store.py:129"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "elite.contracts.result_store",
+      "target": "elite.contracts.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "elite/contracts/result_store.py:21"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "scripts.mostrar_handoff_real",
+      "target": "elite.REASON.cognitive_state",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "scripts/mostrar_handoff_real.py:10"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "scripts.mostrar_handoff_real",
+      "target": "elite.contracts.builder",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "scripts/mostrar_handoff_real.py:9"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_analitico_free_energy",
+      "target": "elite.REASON.free_energy",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_analitico_free_energy.py:9"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_backtest_public_candles",
+      "target": "scripts.backtest_public_candles",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_backtest_public_candles.py:6"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_cognitive_state",
+      "target": "elite.FEX.FEEDBACK.feedback_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_cognitive_state.py:3"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_cognitive_state",
+      "target": "elite.MSX.provenance",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_cognitive_state.py:4"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_cognitive_state",
+      "target": "elite.REASON.cognitive_state",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_cognitive_state.py:5"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_cognitive_state",
+      "target": "elite.REASON.report_composition",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_cognitive_state.py:12"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_cycle_manifest",
+      "target": "elite.MSX.cycle_manifest",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_cycle_manifest.py:6"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_cycle_manifest",
+      "target": "elite.MSX.provenance",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_cycle_manifest.py:11"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_decision_result",
+      "target": "elite.contracts.builder",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_decision_result.py:5"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_decision_result",
+      "target": "elite.contracts.result_store",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 9,
+      "locations": [
+        "tests/test_decision_result.py:6",
+        "tests/test_decision_result.py:318",
+        "tests/test_decision_result.py:358",
+        "tests/test_decision_result.py:379",
+        "tests/test_decision_result.py:411",
+        "tests/test_decision_result.py:426",
+        "tests/test_decision_result.py:439",
+        "tests/test_decision_result.py:453",
+        "tests/test_decision_result.py:465"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_decision_result_integrity",
+      "target": "elite.contracts.builder",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_decision_result_integrity.py:7"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_decision_result_integrity",
+      "target": "elite.contracts.result_store",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_decision_result_integrity.py:11"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_decision_result_mirror",
+      "target": "elite.contracts",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_decision_result_mirror.py:4"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_estabilidad_aex",
+      "target": "elite.AEX.DECISION",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_estabilidad_aex.py:15"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_estabilidad_aex",
+      "target": "elite.AEX.ejecutor",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_estabilidad_aex.py:14"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_evaluation_hash_verification",
+      "target": "elite.contracts.builder",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 2,
+      "locations": [
+        "tests/test_evaluation_hash_verification.py:272",
+        "tests/test_evaluation_hash_verification.py:312"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_log_rotation",
+      "target": "elite.REASON.log_rotation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_log_rotation.py:10"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "tests.test_mcx_homeostasis_primitives",
+      "target": "elite.MCX.OPTIMIZE.homeostasis",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_mcx_homeostasis_primitives.py:1"
+      ],
+      "repo": "catedralx"
+    },
+    {
+      "source": "adapters.base",
+      "target": "adapters._pydantic_compat",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/base.py:19"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.claude",
+      "target": "adapters._retry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/claude.py:20"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.claude",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/claude.py:14"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.deepseek",
+      "target": "adapters._retry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/deepseek.py:21"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.deepseek",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/deepseek.py:15"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.gemini",
+      "target": "adapters._retry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/gemini.py:20"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.gemini",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/gemini.py:14"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.gpt",
+      "target": "adapters._retry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/gpt.py:20"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.gpt",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/gpt.py:14"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.ollama",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/ollama.py:16"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "adapters.ollama_cloud",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "adapters/ollama_cloud.py:17"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.acceptance_store",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/acceptance_store.py:212"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.acceptance_store",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/acceptance_store.py:23"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.acceptance_store",
+      "target": "api.jsonl_index",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/acceptance_store.py:24"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.acceptance_store",
+      "target": "api.state_dir",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/acceptance_store.py:25"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.acceptance_store",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/acceptance_store.py:26"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.candidate_store",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/candidate_store.py:136"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.candidate_store",
+      "target": "api.jsonl_index",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/candidate_store.py:20"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.candidate_store",
+      "target": "api.state_dir",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/candidate_store.py:22"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.candidate_store",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/candidate_store.py:21"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.catedralx_feedback",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/catedralx_feedback.py:26"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.catedralx_feedback",
+      "target": "api.locking",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/catedralx_feedback.py:27"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.crypto_signer",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/crypto_signer.py:23"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.distribution_reconciler",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/distribution_reconciler.py:22"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.distribution_store",
+      "target": "api.jsonl_index",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/distribution_store.py:21"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.distribution_store",
+      "target": "api.jsonl_store",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/distribution_store.py:10"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.distribution_store",
+      "target": "api.state_dir",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/distribution_store.py:22"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.distribution_store",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/distribution_store.py:23"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.jsonl_index",
+      "target": "api.locking",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/jsonl_index.py:16"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.server_loop",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 6,
+      "locations": [
+        "api/server_loop.py:24",
+        "api/server_loop.py:25",
+        "api/server_loop.py:26",
+        "api/server_loop.py:27",
+        "api/server_loop.py:33",
+        "api/server_loop.py:34"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.server_loop",
+      "target": "api.task_contracts",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/server_loop.py:28"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.server_loop",
+      "target": "api.trace_parser",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/server_loop.py:35"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.server_loop",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/server_loop.py:36"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.server_loop",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/server_loop.py:46"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.subscription_store",
+      "target": "api.jsonl_index",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/subscription_store.py:16"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.subscription_store",
+      "target": "api.jsonl_store",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/subscription_store.py:4"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.subscription_store",
+      "target": "api.safe_http",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/subscription_store.py:15"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.subscription_store",
+      "target": "api.state_dir",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/subscription_store.py:17"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.task_bus",
+      "target": "api.state_dir",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/task_bus.py:16"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.task_contracts",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 2,
+      "locations": [
+        "api/task_contracts.py:15",
+        "api/task_contracts.py:26"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.trace_store",
+      "target": "api.locking",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/trace_store.py:13"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.webhook_dispatcher",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/webhook_dispatcher.py:15"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.webhook_dispatcher",
+      "target": "api.jsonl_store",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/webhook_dispatcher.py:4"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.webhook_dispatcher",
+      "target": "api.safe_http",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/webhook_dispatcher.py:16"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.webhook_dispatcher",
+      "target": "api.state_dir",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/webhook_dispatcher.py:18"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.webhook_dispatcher",
+      "target": "api.trace_parser",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/webhook_dispatcher.py:17"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "api.webhook_dispatcher",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "api/webhook_dispatcher.py:19"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.decomposer",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/decomposer.py:10"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.decomposer",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/decomposer.py:11"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.executor",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/executor.py:18"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.executor",
+      "target": "core.agent_registry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/executor.py:20"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.executor",
+      "target": "core.decomposer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/executor.py:19"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.executor",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/executor.py:24"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.executor",
+      "target": "core.task_validator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/executor.py:21"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:24"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "core.agent_registry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:26"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "core.decomposer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:25"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "core.executor",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:27"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "core.model_router",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:30"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:28"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "core.skill_router",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:29"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "core.tool_registry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:31"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "pipeline.catedralx_tool",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:33"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "pipeline.dynamics_tool",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:32"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "pipeline.lead_classifier",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:35"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.master",
+      "target": "pipeline.search_term_miner",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/master.py:34"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.model_router",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/model_router.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.model_router",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/model_router.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "adapters.claude",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:15"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "adapters.deepseek",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:13"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "adapters.gemini",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:12"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "adapters.gpt",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:14"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "adapters.ollama",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:10"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "adapters.ollama_cloud",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:11"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:19"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "registry.models",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:18"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.orchestrator",
+      "target": "telemetry.trace",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/orchestrator.py:17"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.skill_router",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/skill_router.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.skill_router",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/skill_router.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.skill_router",
+      "target": "core.tool_registry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/skill_router.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.worker_loop",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 4,
+      "locations": [
+        "core/worker_loop.py:24",
+        "core/worker_loop.py:25",
+        "core/worker_loop.py:26",
+        "core/worker_loop.py:27"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.worker_loop",
+      "target": "api.heartbeat",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/worker_loop.py:36"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.worker_loop",
+      "target": "api.task_contracts",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 2,
+      "locations": [
+        "core/worker_loop.py:28",
+        "core/worker_loop.py:277"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.worker_loop",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/worker_loop.py:37"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.worker_loop",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/worker_loop.py:34"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "core.worker_loop",
+      "target": "telemetry.resources",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "core/worker_loop.py:35"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "dynamics.sweep",
+      "target": "dynamics.analyze",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "dynamics/sweep.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "dynamics.sweep",
+      "target": "dynamics.model",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "dynamics/sweep.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "dynamics.sweep",
+      "target": "dynamics.stability",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "dynamics/sweep.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline",
+      "target": "pipeline.comparison",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/__init__.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline",
+      "target": "pipeline.parallel",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/__init__.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline",
+      "target": "pipeline.synthesis",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/__init__.py:12"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.catedralx_tool",
+      "target": "api.validation",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/catedralx_tool.py:22"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.catedralx_tool",
+      "target": "pipeline.fx_market_data",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/catedralx_tool.py:21"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.comparison",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/comparison.py:11"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.dynamics_tool",
+      "target": "dynamics.analyze",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/dynamics_tool.py:12"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.dynamics_tool",
+      "target": "dynamics.model",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/dynamics_tool.py:13"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.dynamics_tool",
+      "target": "dynamics.stability",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/dynamics_tool.py:14"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.dynamics_tool",
+      "target": "dynamics.sweep",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/dynamics_tool.py:18"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.parallel",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/parallel.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.parallel",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/parallel.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.synthesis",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/synthesis.py:15"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "pipeline.synthesis",
+      "target": "pipeline.comparison",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "pipeline/synthesis.py:16"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "scripts.docker_business_e2e",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "scripts/docker_business_e2e.py:29"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "scripts.reconcile_catedralx_feedback",
+      "target": "api.catedralx_feedback",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "scripts/reconcile_catedralx_feedback.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "telemetry.stats",
+      "target": "telemetry.trace",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "telemetry/stats.py:220"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "telemetry.trace",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "telemetry/trace.py:11"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.conftest",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/conftest.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.conftest",
+      "target": "api.task_contracts",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/conftest.py:35"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_api",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_api.py:567"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_api",
+      "target": "api.acceptance_store",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_api.py:558"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_api",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_api.py:15"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_api",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_api.py:16"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_contract_schema",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_contract_schema.py:37"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_contract_schema",
+      "target": "verifier.independent_acceptance_verifier",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_contract_schema.py:38"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_store_reconciliation",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_store_reconciliation.py:12"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_store_reconciliation",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_store_reconciliation.py:13"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_submitter",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_submitter.py:12"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_submitter",
+      "target": "verifier.submit_acceptance",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 5,
+      "locations": [
+        "tests/test_acceptance_submitter.py:13",
+        "tests/test_acceptance_submitter.py:137",
+        "tests/test_acceptance_submitter.py:145",
+        "tests/test_acceptance_submitter.py:158",
+        "tests/test_acceptance_submitter.py:174"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_token_binding",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_token_binding.py:21"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_acceptance_token_binding",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_acceptance_token_binding.py:22"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_adapter_states",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_adapter_states.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_agent_registry",
+      "target": "core.agent_registry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_agent_registry.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_agent_registry",
+      "target": "core.decomposer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_agent_registry.py:235"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_agent_registry",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_agent_registry.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_agente_elite",
+      "target": "tools",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_agente_elite.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_analitico_cognitive_state",
+      "target": "core.cognitive_state",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_analitico_cognitive_state.py:10"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_candidate_publication_outbox",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_candidate_publication_outbox.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_candidate_publication_outbox",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_candidate_publication_outbox.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_candidate_record_integrity",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 2,
+      "locations": [
+        "tests/test_candidate_record_integrity.py:17",
+        "tests/test_candidate_record_integrity.py:149"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_candidate_record_integrity",
+      "target": "api.state_dir",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_candidate_record_integrity.py:150"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_capabilities",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_capabilities.py:1"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_capabilities",
+      "target": "adapters.ollama",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_capabilities.py:2"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_capabilities",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_capabilities.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_capabilities",
+      "target": "registry.models",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_capabilities.py:4"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_feedback",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 3,
+      "locations": [
+        "tests/test_catedralx_feedback.py:27",
+        "tests/test_catedralx_feedback.py:185",
+        "tests/test_catedralx_feedback.py:203"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_feedback",
+      "target": "api.catedralx_feedback",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_catedralx_feedback.py:28"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_feedback",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_catedralx_feedback.py:187"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_feedback",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_catedralx_feedback.py:186"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_flow_integration",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 2,
+      "locations": [
+        "tests/test_catedralx_flow_integration.py:22",
+        "tests/test_catedralx_flow_integration.py:271"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_flow_integration",
+      "target": "api.catedralx_feedback",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_catedralx_flow_integration.py:583"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_flow_integration",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_catedralx_flow_integration.py:30"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_flow_integration",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_catedralx_flow_integration.py:21"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_tool",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_catedralx_tool.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_catedralx_tool",
+      "target": "pipeline",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_catedralx_tool.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_cognitive_state",
+      "target": "core.cognitive_state",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_cognitive_state.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_contract",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 4,
+      "locations": [
+        "tests/test_contract.py:51",
+        "tests/test_contract.py:117",
+        "tests/test_contract.py:203",
+        "tests/test_contract.py:251"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_contract",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_contract.py:23"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_contract",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_contract.py:24"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_crypto_and_trace",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 2,
+      "locations": [
+        "tests/test_crypto_and_trace.py:11",
+        "tests/test_crypto_and_trace.py:12"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_crypto_and_trace",
+      "target": "api.trace_parser",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_crypto_and_trace.py:13"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_decomposer",
+      "target": "core.decomposer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 5,
+      "locations": [
+        "tests/test_decomposer.py:8",
+        "tests/test_decomposer.py:50",
+        "tests/test_decomposer.py:56",
+        "tests/test_decomposer.py:64",
+        "tests/test_decomposer.py:70"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_decomposer_validation",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_decomposer_validation.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_decomposer_validation",
+      "target": "core.decomposer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_decomposer_validation.py:4"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution",
+      "target": "api.safe_http",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution",
+      "target": "api.webhook_dispatcher",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution_reconciler",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution_reconciler.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution_reconciler",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution_reconciler.py:17"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution_reconciler",
+      "target": "api.safe_http",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution_reconciler.py:18"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution_reconciler",
+      "target": "api.webhook_dispatcher",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution_reconciler.py:19"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution_reconciler",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution_reconciler.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution_redispatch",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution_redispatch.py:11"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution_redispatch",
+      "target": "api.safe_http",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution_redispatch.py:12"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution_redispatch",
+      "target": "api.webhook_dispatcher",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution_redispatch.py:13"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_distribution_store",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_distribution_store.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_dynamics",
+      "target": "dynamics.analyze",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_dynamics.py:4"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_dynamics",
+      "target": "dynamics.model",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_dynamics.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_dynamics",
+      "target": "dynamics.stability",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_dynamics.py:2"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_dynamics",
+      "target": "pipeline",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_dynamics.py:73"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_end_to_end_catedralx_api",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 2,
+      "locations": [
+        "tests/test_end_to_end_catedralx_api.py:96",
+        "tests/test_end_to_end_catedralx_api.py:260"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_end_to_end_catedralx_api",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_end_to_end_catedralx_api.py:98"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_end_to_end_catedralx_api",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_end_to_end_catedralx_api.py:97"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_executor",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_executor.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_executor",
+      "target": "core.decomposer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_executor.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_executor",
+      "target": "core.executor",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_executor.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_executor",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 4,
+      "locations": [
+        "tests/test_executor.py:240",
+        "tests/test_executor.py:306",
+        "tests/test_executor.py:355",
+        "tests/test_executor.py:387"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_file_locking",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_file_locking.py:14"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_file_locking",
+      "target": "api.jsonl_index",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_file_locking.py:15"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_fx_market_data",
+      "target": "pipeline",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_fx_market_data.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_gemini_config",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_gemini_config.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_gemini_config",
+      "target": "adapters.gemini",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_gemini_config.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_http_api",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 10,
+      "locations": [
+        "tests/test_http_api.py:15",
+        "tests/test_http_api.py:126",
+        "tests/test_http_api.py:538",
+        "tests/test_http_api.py:580",
+        "tests/test_http_api.py:651",
+        "tests/test_http_api.py:679",
+        "tests/test_http_api.py:734",
+        "tests/test_http_api.py:932",
+        "tests/test_http_api.py:956",
+        "tests/test_http_api.py:992"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_http_api",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_http_api.py:735"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_http_api",
+      "target": "api.safe_http",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_http_api.py:17"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_http_api",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_http_api.py:14"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_http_api",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_http_api.py:16"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_independent_verifier",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_independent_verifier.py:10"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_integration_master",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_integration_master.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_integration_validation",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_integration_validation.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_integration_validation",
+      "target": "core.decomposer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_integration_validation.py:4"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_integration_validation",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_integration_validation.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_integration_validation",
+      "target": "core.model_router",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_integration_validation.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_integration_validation",
+      "target": "core.skill_router",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_integration_validation.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_invariantes_cognitivas",
+      "target": "core.cognitive_state",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_invariantes_cognitivas.py:15"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_invariantes_contratos",
+      "target": "api.task_contracts",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_invariantes_contratos.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_lead_classifier",
+      "target": "pipeline.lead_classifier",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_lead_classifier.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_magis_worker_real_lease",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_magis_worker_real_lease.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_magis_worker_real_lease",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_magis_worker_real_lease.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_master",
+      "target": "core.decomposer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_master.py:64"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_master",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_master.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_model_defaults",
+      "target": "adapters.claude",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_model_defaults.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_model_defaults",
+      "target": "adapters.deepseek",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_model_defaults.py:4"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_model_defaults",
+      "target": "adapters.gemini",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_model_defaults.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_model_defaults",
+      "target": "adapters.gpt",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_model_defaults.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_model_defaults",
+      "target": "adapters.ollama",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_model_defaults.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_model_defaults",
+      "target": "adapters.ollama_cloud",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_model_defaults.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_model_defaults",
+      "target": "registry.models",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_model_defaults.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_model_router",
+      "target": "core.model_router",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_model_router.py:1"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_ollama",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_ollama.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_ollama",
+      "target": "adapters.ollama",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_ollama.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_ollama_cloud",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_ollama_cloud.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_ollama_cloud",
+      "target": "adapters.ollama_cloud",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_ollama_cloud.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_ollama_cloud",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_ollama_cloud.py:10"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_ollama_tool_calls",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_ollama_tool_calls.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_ollama_tool_calls",
+      "target": "adapters.ollama",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_ollama_tool_calls.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_opportunity_e2e",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_opportunity_e2e.py:26"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_opportunity_e2e",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_opportunity_e2e.py:33"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_opportunity_e2e_subprocess",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_opportunity_e2e_subprocess.py:30"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_orchestrator",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_orchestrator.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_orchestrator",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_orchestrator.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_performance_controls",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_performance_controls.py:10"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_performance_controls",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_performance_controls.py:11"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_performance_controls",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_performance_controls.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_pipeline",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_pipeline.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_pipeline",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_pipeline.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_pipeline",
+      "target": "pipeline.comparison",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_pipeline.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_pipeline",
+      "target": "pipeline.parallel",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_pipeline.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_propiedades_hypothesis",
+      "target": "core.cognitive_state",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_propiedades_hypothesis.py:21"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_provider_credentials",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_provider_credentials.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_regression_bloqueo",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_regression_bloqueo.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_resource_telemetry",
+      "target": "telemetry.resources",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_resource_telemetry.py:4"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_routing_execution",
+      "target": "core.decomposer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_routing_execution.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_routing_execution",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_routing_execution.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_runtime_config",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_runtime_config.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_search_term_miner",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_search_term_miner.py:1"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_search_term_miner",
+      "target": "pipeline",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_search_term_miner.py:2"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_search_term_miner",
+      "target": "pipeline.search_term_miner",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_search_term_miner.py:3"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_ssrf_override_policy",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_ssrf_override_policy.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_ssrf_override_policy",
+      "target": "api.safe_http",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_ssrf_override_policy.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_synthesis",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_synthesis.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_synthesis",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_synthesis.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_synthesis",
+      "target": "pipeline",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_synthesis.py:7"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_task_bus_concurrency",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_task_bus_concurrency.py:10"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_task_bus_dead_letter",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_task_bus_dead_letter.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_task_contracts",
+      "target": "api.task_contracts",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 5,
+      "locations": [
+        "tests/test_task_contracts.py:7",
+        "tests/test_task_contracts.py:301",
+        "tests/test_task_contracts.py:308",
+        "tests/test_task_contracts.py:322",
+        "tests/test_task_contracts.py:418"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_task_contracts",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_task_contracts.py:5"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_task_validator",
+      "target": "core.task_validator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_task_validator.py:1"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_tool_registry",
+      "target": "core.tool_registry",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_tool_registry.py:6"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_trace",
+      "target": "adapters.base",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_trace.py:9"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_trace",
+      "target": "core.master",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_trace.py:138"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_trace",
+      "target": "core.orchestrator",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_trace.py:10"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_trace",
+      "target": "telemetry.stats",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_trace.py:11"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_trace",
+      "target": "telemetry.trace",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_trace.py:12"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_trace_enrichment",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_trace_enrichment.py:12"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_trace_enrichment",
+      "target": "api.server_loop",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_trace_enrichment.py:13"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_worker_heartbeat",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_worker_heartbeat.py:4"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_worker_loop",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_worker_loop.py:8"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_worker_runtime_contract",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_worker_runtime_contract.py:2"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_worker_task_timeout",
+      "target": "api",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_worker_task_timeout.py:17"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_worker_task_timeout",
+      "target": "api.task_contracts",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_worker_task_timeout.py:18"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "tests.test_worker_task_timeout",
+      "target": "core",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "tests/test_worker_task_timeout.py:16"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "verifier.independent_acceptance_verifier",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "verifier/independent_acceptance_verifier.py:22"
+      ],
+      "repo": "agents"
+    },
+    {
+      "source": "verifier.submit_acceptance",
+      "target": "api.crypto_signer",
+      "type": "dependencia_codigo",
+      "evidence": "D",
+      "verified_by_trace": false,
+      "weight": 1,
+      "locations": [
+        "verifier/submit_acceptance.py:44"
+      ],
+      "repo": "agents"
+    }
+  ],
+  "pending_nodes": [
+    "EnergyLedger"
+  ]
+}
