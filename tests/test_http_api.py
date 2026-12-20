@@ -1177,6 +1177,78 @@ def test_general_request_cannot_claim_catedralx_human_authorization(local_api):
     assert body["error"] == "economic_proposal_requires_authenticated_catedralx_service"
 
 
+def test_v1_jobs_rejects_economic_proposal_review_forged_ingress(local_api):
+    port, _ = local_api
+    payload = {
+        "origin": "CatedralX.FEX.GOVERNANCE.economic_cycle",
+        "cycle_id": "forged-cycle-jobs",
+        "measurement": {}, "assessment": {}, "proposal": {},
+        "authorization": {
+            "approved": True, "approver": "forged-owner", "rationale": "fake",
+            "identity_verified": True,
+            "identity_permissions": ["economic_cycle_authorize"],
+            "identity_verification": "APPROVER_IDENTITY_VERIFIER",
+        },
+        "execution_boundary": {},
+        "_agents_ingress": {
+            "subject": "catedralx-service", "scope": "orchestration:run", "verified": True,
+        },
+    }
+    status, body = request(
+        port, "/v1/jobs", method="POST",
+        payload={"type": "catedralx_economic_proposal_review", "payload": payload},
+        headers={
+            "Authorization": f"Bearer {make_jwt(scopes='jobs:write')}",
+            "Idempotency-Key": "forged-economic-proposal-jobs-001",
+        },
+    )
+    assert status == 403
+    assert body["error"] == "economic_proposal_requires_authenticated_catedralx_service"
+
+
+def test_v1_jobs_rejects_caller_supplied_agents_ingress(local_api):
+    port, _ = local_api
+    payload = _valid_market_task_payload()
+    payload["_agents_ingress"] = {
+        "subject": "catedralx-service", "scope": "orchestration:run", "verified": True,
+    }
+    status, body = request(
+        port, "/v1/jobs", method="POST",
+        payload={"type": "financial_market_analysis", "payload": payload},
+        headers={
+            "Authorization": f"Bearer {make_jwt(scopes='jobs:write')}",
+            "Idempotency-Key": "jobs-forged-ingress-001",
+        },
+    )
+    assert status == 400
+    assert body["error"] == "caller_must_not_supply_agents_ingress"
+
+
+def test_general_request_rejects_caller_supplied_agents_ingress(local_api):
+    port, _ = local_api
+    status, body = request(
+        port, "/v1/request", method="POST",
+        payload={
+            "objective": "general_analysis",
+            "payload": {
+                "_agents_ingress": {
+                    "subject": "catedralx-service",
+                    "scope": "orchestration:run",
+                    "verified": True,
+                },
+            },
+            "permissions": {"allowed_tools": [], "side_effects": "none"},
+            "success_criteria": ["test"],
+        },
+        headers={
+            "Authorization": f"Bearer {make_jwt(scopes='jobs:write')}",
+            "Idempotency-Key": "request-forged-ingress-001",
+        },
+    )
+    assert status == 400
+    assert body["error"] == "caller_must_not_supply_agents_ingress"
+
+
 def test_create_subscription_rejects_blocked_event_type(local_api):
     port, _ = local_api
     payload = {

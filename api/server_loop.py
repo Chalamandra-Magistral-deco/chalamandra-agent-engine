@@ -940,6 +940,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                     "scope": "orchestration:run",
                     "verified": True,
                 }
+            elif "_agents_ingress" in payload:
+                self._send_json(HTTPStatus.BAD_REQUEST, {
+                    "error": "caller_must_not_supply_agents_ingress"
+                })
+                return
             contract_error = validate_task_contract(objective, payload)
             if contract_error:
                 self._send_json(HTTPStatus.BAD_REQUEST, {
@@ -1156,6 +1161,16 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                 return
             if not isinstance(payload, dict):
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "payload_must_be_object"})
+                return
+            if objective.strip() == "catedralx_economic_proposal_review":
+                self._send_json(HTTPStatus.FORBIDDEN, {
+                    "error": "economic_proposal_requires_authenticated_catedralx_service"
+                })
+                return
+            if "_agents_ingress" in payload:
+                self._send_json(HTTPStatus.BAD_REQUEST, {
+                    "error": "caller_must_not_supply_agents_ingress"
+                })
                 return
             contract_error = validate_task_contract(objective, payload)
             if contract_error:
