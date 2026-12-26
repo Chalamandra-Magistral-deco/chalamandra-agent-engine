@@ -1,13 +1,3 @@
 # False positives — test fixtures para tests/test_http_api.py
-# Valores deterministas de "Idempotency-Key" usados en regresiones HTTP
-# del endpoint /v1/jobs. No son autenticación real.
-#
-# El nombre del header "Idempotency-Key" matchea el patrón generic-api-key
-# de gitleaks, pero estos son datos de test, no secretos.
-#
-# Fingerprints referencian el commit c1626fd (K1-AUTHN-01 fix) donde se
-# introdujeron las líneas. Gitleaks escanea toda la historia y las
-# encuentra en cualquier commit posterior que las contenga.
-
 c1626fdc4c688f53f9fcb2cca3c1ea03b28e9d76:tests/test_http_api.py:generic-api-key:1202
 c1626fdc4c688f53f9fcb2cca3c1ea03b28e9d76:tests/test_http_api.py:generic-api-key:1220
