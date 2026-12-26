@@ -5,6 +5,7 @@ from unittest.mock import Mock
 import pytest
 from nacl.signing import SigningKey
 
+from core import worker_loop
 from api import (
     acceptance_store,
     candidate_store,
@@ -12,7 +13,6 @@ from api import (
     distribution_store,
     subscription_store,
     task_bus,
-    worker_loop,
 )
 from api.crypto_signer import create_canonical_payload
 from api.safe_http import ResolvedWebhookTarget
@@ -53,7 +53,7 @@ def _accept_candidate(monkeypatch, candidate_id="cand-reconcile-1"):
     }
     candidate_store.save_candidate(candidate)
     decision = {
-        "decision_id": "dec-reconcile-1",
+        "decision_id": "dec-00000001",
         "candidate_id": candidate_id,
         "outcome": "accepted",
         "criteria_checked": ["schema"],
@@ -103,7 +103,7 @@ def test_failed_distribution_is_retried_and_delivered(monkeypatch, verifier_env)
     candidate_id = _accept_candidate(monkeypatch)
     _patch_no_subscriptions(monkeypatch)
     sent = webhook_dispatcher.dispatch_event(
-        "result.accepted", candidate_id, TRACE_ID, event_id="acceptance:dec-reconcile-1"
+        "result.accepted", candidate_id, TRACE_ID, event_id="acceptance:dec-00000001"
     )
     assert sent == 0
     assert distribution_store.latest_dispatch(candidate_id)["status"] == "failed"
@@ -120,6 +120,8 @@ def test_failed_distribution_is_retried_and_delivered(monkeypatch, verifier_env)
         "skipped_throttled": 0,
         "skipped_invalid": 0,
         "skipped_operational_sync": 0,
+        "already_delivered": 0,
+        "skipped_in_progress": 0,
     }
     assert webhook_dispatcher.post_json.call_count == 1
     assert distribution_store.latest_dispatch(candidate_id)["status"] == "dispatched"
@@ -148,7 +150,7 @@ def test_reconciler_repairs_acceptance_task_state_before_dispatch(monkeypatch, v
         event_type="result.accepted",
         result_id=candidate_id,
         trace_id=TRACE_ID,
-        event_id="acceptance:dec-reconcile-1",
+        event_id="acceptance:dec-00000001",
     )
     assert report["delivered"] == 1
     assert report["skipped_operational_sync"] == 0
@@ -177,7 +179,7 @@ def test_dispatched_result_is_not_retried(monkeypatch, verifier_env):
     candidate_id = _accept_candidate(monkeypatch)
     _patch_working_subscription(monkeypatch)
     sent = webhook_dispatcher.dispatch_event(
-        "result.accepted", candidate_id, TRACE_ID, event_id="acceptance:dec-reconcile-1"
+        "result.accepted", candidate_id, TRACE_ID, event_id="acceptance:dec-00000001"
     )
     assert sent == 1
     calls = webhook_dispatcher.post_json.call_count
@@ -193,7 +195,7 @@ def test_retry_is_throttled_by_interval(monkeypatch, verifier_env):
     candidate_id = _accept_candidate(monkeypatch)
     _patch_no_subscriptions(monkeypatch)
     webhook_dispatcher.dispatch_event(
-        "result.accepted", candidate_id, TRACE_ID, event_id="acceptance:dec-reconcile-1"
+        "result.accepted", candidate_id, TRACE_ID, event_id="acceptance:dec-00000001"
     )
     report = distribution_reconciler.reconcile_failed_distributions(
         min_interval_seconds=300
@@ -218,7 +220,7 @@ def test_rejected_decision_is_not_reconciled(monkeypatch, verifier_env):
     }
     candidate_store.save_candidate(candidate)
     decision = {
-        "decision_id": "dec-reconcile-2",
+        "decision_id": "dec-00000002",
         "candidate_id": "cand-reconcile-2",
         "outcome": "rejected",
         "criteria_checked": ["schema"],
@@ -249,6 +251,8 @@ def test_worker_loop_runs_reconciliation(monkeypatch):
             "examined": 0, "retried": 0, "delivered": 0,
             "still_failed": 0, "skipped_throttled": 0, "skipped_invalid": 0,
             "skipped_operational_sync": 0,
+            "already_delivered": 0,
+            "skipped_in_progress": 0,
         },
     )
     monkeypatch.setenv("CHALAMANDRA_WORKER_POLL_INTERVAL", "0.05")

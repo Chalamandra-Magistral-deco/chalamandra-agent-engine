@@ -3,12 +3,21 @@
 Por defecto solo escucha en 127.0.0.1. La ejecución de tareas que llaman modelos
 está deshabilitada hasta configurarla expresamente y definir un token de API.
 No se habilita CORS ni se expone una consola de shell.
+
+Analogía biológica (descriptiva, no normativa):
+Membrana Contractual: Puerta de Entrada HTTP (Flujo Vital).
+
+Implementada con la biblioteca estándar. Por defecto solo escucha en 127.0.0.1.
+Esta membrana recibe las solicitudes del Hemisferio Izquierdo (CatedralX) o de
+usuarios externos, valida el contrato y las encola en el TaskBus. No expone
+ejecución arbitraria ni consolas de shell.
 """
 from __future__ import annotations
 
 import asyncio
 import ipaddress
 import json
+import logging
 import os
 import uuid
 from datetime import datetime, timezone
@@ -24,6 +33,7 @@ from api.task_contracts import (
 from api import candidate_store
 from api import trace_store
 from api.trace_parser import parse_traceparent
+from api.validation import is_valid_trace_id
 import threading
 from collections.abc import Mapping
 from dataclasses import asdict, is_dataclass
@@ -36,13 +46,14 @@ from urllib.parse import urlsplit
 from core.master import Master
 
 SERVICE_NAME = "chalamandra-agent-engine"
+logger = logging.getLogger("chalamandra.api")
 MAX_BODY_BYTES = 64 * 1024
 MAX_TASK_CHARS = 8_000
 
 
 def _is_loopback_host(host: str) -> bool:
     """Allow loopback, plus explicit wildcard binding inside a controlled container."""
-    if host == "0.0.0.0" and os.getenv("ALLOW_CONTAINER_BIND", "").strip().lower() == "true":
+    if host == "0.0.0.0" and os.getenv("ALLOW_CONTAINER_BIND", "").strip().lower() == "true":  # nosec B104  # opt-in explícito documentado y testeado
         return True
     if host.casefold() == "localhost":
         return True
@@ -130,7 +141,7 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
     server_version = "ChalamandraAgentEngine"
     sys_version = ""
 
-    def log_message(self, format_string: str, *args: Any) -> None:
+    def log_message(self, _format_string: str, *args: Any) -> None:
         # No se registran cuerpos, tokens, cabeceras de autorización ni query strings.
         raw_client = self.client_address[0]
         client = raw_client.decode("utf-8", "replace") if isinstance(raw_client, bytes) else raw_client
@@ -160,8 +171,8 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             )
         except OSError as exc:
             # Trace storage failure is observable; never print request bodies or secrets.
-            print(f"trace_store_error trace_id={trace_id} error={type(exc).__name__}")
-        print(f"api {client} trace_id={trace_id} {self.command} {safe_path} status={status or '-'}")
+            logger.exception("trace store error", extra={"trace_id": trace_id, "error_type": type(exc).__name__, "error": str(exc)})
+        logger.info("http request", extra={"client": client, "trace_id": trace_id, "method": self.command, "path": safe_path, "status": status})
 
     def _send_json(self, status: HTTPStatus, payload: Any) -> None:
         encoded = json.dumps(
@@ -723,7 +734,7 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                 })
                 return
             trace_id = acceptance.get("trace_id") or candidate.get("trace_id")
-            if not isinstance(trace_id, str) or len(trace_id) != 32:
+            if not is_valid_trace_id(trace_id):
                 self._send_json(HTTPStatus.CONFLICT, {"error": "accepted_result_trace_id_invalid"})
                 return
             requested_trace_id = body.get("trace_id")
@@ -929,6 +940,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                     "scope": "orchestration:run",
                     "verified": True,
                 }
+            elif "_agents_ingress" in payload:
+                self._send_json(HTTPStatus.BAD_REQUEST, {
+                    "error": "caller_must_not_supply_agents_ingress"
+                })
+                return
             contract_error = validate_task_contract(objective, payload)
             if contract_error:
                 self._send_json(HTTPStatus.BAD_REQUEST, {
@@ -1146,6 +1162,16 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             if not isinstance(payload, dict):
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "payload_must_be_object"})
                 return
+            if objective.strip() == "catedralx_economic_proposal_review":
+                self._send_json(HTTPStatus.FORBIDDEN, {
+                    "error": "economic_proposal_requires_authenticated_catedralx_service"
+                })
+                return
+            if "_agents_ingress" in payload:
+                self._send_json(HTTPStatus.BAD_REQUEST, {
+                    "error": "caller_must_not_supply_agents_ingress"
+                })
+                return
             contract_error = validate_task_contract(objective, payload)
             if contract_error:
                 self._send_json(HTTPStatus.BAD_REQUEST, {
@@ -1233,7 +1259,8 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                     HTTPStatus.BAD_REQUEST,
                     {"error": "invalid_tool_call", "detail": str(exc)[:500]},
                 )
-            except Exception:
+            except Exception as exc:
+                logger.exception("tool execution failed", extra={"path": path, "error_type": type(exc).__name__, "error": str(exc)})
                 self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "tool_execution_failed"})
             return
 
@@ -1253,7 +1280,8 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                 with self.server.execution_lock:
                     result = asyncio.run(method(task))
                 self._send_json(HTTPStatus.OK, {"status": "ok", "result": result})
-            except Exception:
+            except Exception as exc:
+                logger.exception("task execution failed", extra={"path": path, "error_type": type(exc).__name__, "error": str(exc)})
                 self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "task_execution_failed"})
             return
 

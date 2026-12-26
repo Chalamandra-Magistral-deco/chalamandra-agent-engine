@@ -2,8 +2,17 @@
 
 Market observations never imply permission to run CatedralX's economic
 /governance evaluation. Only the explicit economic-evaluation type may do so.
+
+Analogía biológica (descriptiva, no normativa):
+Cuerpo Calloso y Contratos de Tareas (Recepción de Estímulos).
+
+Valida que los paquetes de datos (oportunidades, evaluaciones) que llegan
+desde el Hemisferio Izquierdo (CatedralX) o desde el exterior tengan la
+estructura canónica y los campos obligatorios. Si el contrato no es válido,
+el estímulo es rechazado antes de llegar a los músculos (worker_loop).
 """
 from __future__ import annotations
+from api.validation import is_valid_ed25519_public_key_hex, is_valid_ed25519_signature_hex, is_valid_trace_id
 
 import json
 import math
@@ -14,14 +23,13 @@ from typing import Any
 
 from nacl.exceptions import BadSignatureError
 from nacl.signing import VerifyKey
+from api.validation import is_valid_opportunity_digest
 
 FINANCIAL_MARKET_ANALYSIS = "financial_market_analysis"
 CATEDRALX_ECONOMIC_EVALUATION = "catedralx_economic_evaluation"
 CATEDRALX_ECONOMIC_PROPOSAL_REVIEW = "catedralx_economic_proposal_review"
 
 CATEDRALX_OPPORTUNITY_EVALUATION = "catedralx_opportunity_evaluation"
-_OPPORTUNITY_TRACE_RE = re.compile(r"^[0-9a-f]{32}$")
-_OPPORTUNITY_DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def _opportunity_payload_error(payload: dict[str, Any]) -> str | None:
@@ -43,7 +51,7 @@ def _opportunity_payload_error(payload: dict[str, Any]) -> str | None:
     if type(payload.get("horizon_months")) is not int or not 1 <= payload["horizon_months"] <= 120:
         return "opportunity_horizon_months_invalid"
     trace = payload.get("trace_id")
-    if not isinstance(trace, str) or not _OPPORTUNITY_TRACE_RE.fullmatch(trace) or trace == "0" * 32:
+    if not is_valid_trace_id(trace):
         return "opportunity_trace_id_invalid"
     for field in ("capital_required", "available_capital"):
         value = payload.get(field)
@@ -69,7 +77,7 @@ def _opportunity_payload_error(payload: dict[str, Any]) -> str | None:
             return "opportunity_evidence_id_invalid"
         if not isinstance(source, str) or not source.strip():
             return "opportunity_evidence_source_required"
-        if not isinstance(digest, str) or not _OPPORTUNITY_DIGEST_RE.fullmatch(digest):
+        if not is_valid_opportunity_digest(digest):
             return "opportunity_evidence_digest_invalid"
         if not isinstance(observed_at, str) or not observed_at.strip():
             return "opportunity_evidence_observed_at_required"
@@ -170,7 +178,7 @@ def _verify_market_source_attestation(payload: dict[str, Any]) -> str | None:
     expected_key_id = os.getenv("CHALAMANDRA_MARKET_SOURCE_KEY_ID", "").strip()
     if not public_hex or not expected_key_id:
         return "market_source_verification_not_configured"
-    if not re.fullmatch(r"[0-9a-fA-F]{64}", public_hex):
+    if not is_valid_ed25519_public_key_hex(public_hex):
         return "market_source_public_key_invalid"
     attestation = payload.get("source_attestation")
     if not isinstance(attestation, dict):
@@ -178,7 +186,7 @@ def _verify_market_source_attestation(payload: dict[str, Any]) -> str | None:
     if attestation.get("key_id") != expected_key_id:
         return "market_source_attestation_key_id_mismatch"
     signature_hex = attestation.get("signature")
-    if not isinstance(signature_hex, str) or not re.fullmatch(r"[0-9a-fA-F]{128}", signature_hex):
+    if not is_valid_ed25519_signature_hex(signature_hex):
         return "market_source_attestation_signature_invalid"
     try:
         VerifyKey(bytes.fromhex(public_hex)).verify(

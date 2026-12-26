@@ -1,12 +1,19 @@
+"""Append-only Ed25519 acceptance store. Private signing keys never enter the API.
 
-"""Append-only Ed25519 acceptance store. Private signing keys never enter the API."""
+Analogía biológica (descriptiva, no normativa):
+Memoria Inmunológica (Timo / Registro de Aceptación).
+
+Almacén de solo anexado (append-only) para las decisiones de aceptación
+firmadas con Ed25519. Actúa como el timo: solo permite que las células
+(candidatos) que han sido verificadas criptográficamente y no están
+duplicadas pasen a formar parte de la memoria a largo plazo del organismo.
+"""
 from __future__ import annotations
 
 import fcntl
 import json
 import logging
 import os
-import re
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -15,6 +22,7 @@ from typing import Any, Iterator
 from api.crypto_signer import verify_decision
 from api.jsonl_index import JsonlIndex
 from api.state_dir import agents_state_dir
+from api.validation import is_valid_decision_id, is_valid_ed25519_signature_hex, is_valid_evidence_digest, is_valid_trace_id
 
 logger = logging.getLogger(__name__)
 
@@ -22,8 +30,6 @@ _CANONICAL_FIELDS = (
     "decision_id", "candidate_id", "outcome", "criteria_checked", "reasons",
     "missing_evidence", "verifier_id", "evidence_digest", "decided_at", "trace_id",
 )
-_TRACE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
-_DECISION_ID_RE = re.compile(r"^[0-9a-fA-F-]{8,64}$")
 
 
 def _state_dir() -> Path:
@@ -56,6 +62,10 @@ def _append(path: Path, record: dict[str, Any]) -> None:
     # Crear con permisos estrictos desde el primer instante
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
     try:
+        try:
+            path.chmod(0o600)
+        except OSError:
+            logger.debug("acceptance state path unavailable", exc_info=True)
         with os.fdopen(fd, "a", encoding="utf-8") as stream:
             stream.write(encoded)
             stream.flush()
@@ -71,7 +81,7 @@ def _append(path: Path, record: dict[str, Any]) -> None:
         try:
             os.close(fd)
         except OSError:
-            pass
+            logger.debug("acceptance state path unavailable", exc_info=True)
         raise
 
 
@@ -89,13 +99,13 @@ def _validate_decision_shape(decision: dict[str, Any]) -> None:
         if not isinstance(decision[field], str) or not decision[field].strip():
             raise ValueError(f"{field} debe ser texto no vacío")
 
-    if not _DECISION_ID_RE.fullmatch(decision["decision_id"]):
+    if not is_valid_decision_id(decision["decision_id"]):
         raise ValueError("decision_id tiene formato inválido")
 
-    if not _TRACE_ID_RE.fullmatch(decision["trace_id"]) or decision["trace_id"] == "0" * 32:
+    if not is_valid_trace_id(decision["trace_id"]):
         raise ValueError("trace_id debe ser un W3C trace ID de 32 caracteres hexadecimales no-cero")
 
-    if not re.fullmatch(r"[0-9a-f]{64}", decision["evidence_digest"]):
+    if not is_valid_evidence_digest(decision["evidence_digest"]):
         raise ValueError("evidence_digest debe ser SHA-256 hexadecimal de 64 caracteres")
 
     if decision["outcome"] not in {"accepted", "rejected"}:
@@ -116,7 +126,7 @@ def _validate_decision_shape(decision: dict[str, Any]) -> None:
 
     if "signature" in decision and (
         not isinstance(decision["signature"], str)
-        or not re.fullmatch(r"[0-9a-fA-F]{128}", decision["signature"])
+        or not is_valid_ed25519_signature_hex(decision["signature"])
     ):
         raise ValueError("signature debe ser una firma Ed25519 hexadecimal de 128 caracteres")
 
@@ -134,7 +144,7 @@ def _validate_candidate_trace(candidate: dict[str, Any], decision_trace_id: str)
     candidate_trace_id = candidate.get("trace_id")
     if (
         not isinstance(candidate_trace_id, str)
-        or not _TRACE_ID_RE.fullmatch(candidate_trace_id)
+        or not is_valid_trace_id(candidate_trace_id)
         or candidate_trace_id == "0" * 32
     ):
         raise ValueError("El candidato no contiene un trace_id W3C válido")
@@ -251,12 +261,15 @@ def get_acceptance(candidate_id: str) -> dict[str, Any] | None:
             for record in matches
         ]
 
-        # Regla de CatedralX: un candidato = máximo una decisión.
-        # Más de una es corrupción, no reconciliación.
         if len(validated) > 1:
+            def _semantic_key(rec):
+                return {k: v for k, v in rec.items() if k not in ("decision_id", "decided_at", "signature")}
+            first_key = _semantic_key(validated[0])
+            if all(_semantic_key(r) == first_key for r in validated[1:]):
+                return validated[0]
             raise ValueError(
-                f"Se encontraron {len(validated)} decisiones para el candidato {candidate_id}; "
-                "se esperaba exactamente una. Store inconsistente."
+                f"Acceptance semántico conflictivo para candidato {candidate_id}: "
+                "se encontraron decisiones distintas para el mismo candidato."
             )
 
         return validated[0]
@@ -275,6 +288,7 @@ def list_accepted_decisions() -> dict[str, Any]:
     decisions: list[dict[str, Any]] = []
     invalid_skipped = 0
     errors: list[dict[str, Any]] = []
+    invalid_errors: list[dict] = []
 
     with store.locked() as db:
         latest = store.latest_by_key(db, "candidate_id")
@@ -294,6 +308,7 @@ def list_accepted_decisions() -> dict[str, Any]:
                 "acceptance record omitido: candidate_id inválido, decision_id=%s",
                 decision_id,
             )
+            invalid_errors.append(_invalid_error(record, "invalid_candidate_id"))
             continue
 
         try:
@@ -311,13 +326,42 @@ def list_accepted_decisions() -> dict[str, Any]:
                 decision_id,
                 exc,
             )
+            invalid_errors.append(_invalid_error(record, _classify_invalid_reason(str(exc))))
             continue
 
         if validated.get("outcome") == "accepted":
             decisions.append(validated)
 
+    globals()['_LAST_INVALID_ERRORS'] = list(invalid_errors)
     return {
         "decisions": decisions,
         "invalid_skipped": invalid_skipped,
         "errors": errors,
     }
+
+
+_LAST_INVALID_ERRORS: list[dict] = []
+
+
+def _invalid_error(record, reason: str) -> dict[str, str]:
+    cid = record.get("candidate_id") if isinstance(record, dict) else None
+    return {"candidate_id": cid, "reason": reason}
+
+
+def _classify_invalid_reason(err_text: str) -> str:
+    low = (err_text or "").lower()
+    if "firma" in low or "signature" in low or "ed25519" in low:
+        return "signature_invalid"
+    return "invalid_acceptance"
+
+
+def list_invalid_acceptance_errors():
+    """Solo errores que el store detectó durante verificación."""
+    try:
+        list_accepted_decisions()
+    except Exception as exc:
+        logger.warning(
+            "invalid acceptance record skipped",
+            extra={"error": str(exc), "error_type": type(exc).__name__},
+        )
+    return list(globals().get("_LAST_INVALID_ERRORS", []))

@@ -26,9 +26,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Chalamandra-Magistral-deco/CatedralX
-          ref: 73869c1a6b16dd42bed09ccc07a496538698dd27
+          ref: 93e850868e6ae5d385f5bb26be5ffcec88e80ad0
           path: CatedralX
-          token: ${{ secrets.CATEDRALX_READ_TOKEN }}
           persist-credentials: false
 
       - name: Set up Python
@@ -52,10 +51,10 @@ jobs:
         run: python -m pytest -q --ignore=CatedralX --junitxml=junit-agents.xml
 
       - name: Ruff lint gate
-        run: python -m ruff check api adapters core dynamics pipeline registry telemetry tests
+        run: python -m ruff check api adapters core dynamics engine pipeline registry telemetry tests
 
       - name: Mypy type-check gate
-        run: python -m mypy api adapters core dynamics pipeline registry telemetry
+        run: python -m mypy api adapters core dynamics engine pipeline registry telemetry
 
       - name: Preserve test report
         if: always()
@@ -79,9 +78,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Chalamandra-Magistral-deco/CatedralX
-          ref: 73869c1a6b16dd42bed09ccc07a496538698dd27
+          ref: 93e850868e6ae5d385f5bb26be5ffcec88e80ad0
           path: CatedralX
-          token: ${{ secrets.CATEDRALX_READ_TOKEN }}
           persist-credentials: false
 
       - name: Set up Docker Buildx
@@ -148,6 +146,7 @@ jobs:
           webhook_secret="synthetic-smoke-webhook-secret-32-bytes-min"
           verifier_id="isolated-docker-e2e-verifier"
           verifier_seed="$(printf '44%.0s' {1..32})"
+          venous_seed="$(printf '55%.0s' {1..32})"
           verifier_public_key="$(docker run --rm --entrypoint python --env TEST_SEED="$verifier_seed" chalamandra-agents:ci -c 'import os; from nacl.signing import SigningKey; print(SigningKey(bytes.fromhex(os.environ["TEST_SEED"])).verify_key.encode().hex())')"
 
           docker network create chalamandra-agents-ci
@@ -164,6 +163,7 @@ jobs:
             --env CHALAMANDRA_API_ENABLE_MODEL_CALLS=false \
             --env CHALAMANDRA_VERIFIER_ID="$verifier_id" \
             --env CHALAMANDRA_VERIFIER_PUBLIC_KEY="$verifier_public_key" \
+            --env CHALAMANDRA_VENOUS_ED25519_SEED="$venous_seed" \
             --env CHALAMANDRA_WEBHOOK_SECRET="$webhook_secret" \
             --env CHALAMANDRA_WEBHOOK_PRIVATE_HOST_ALLOWLIST=chalamandra-e2e-runner-ci \
             chalamandra-agents:ci
@@ -220,7 +220,7 @@ jobs:
             --env CHALAMANDRA_CATEDRALX_JWT_SECRET="$service_secret" \
             --env CHALAMANDRA_WEBHOOK_SECRET="$webhook_secret" \
             --env CHALAMANDRA_VERIFIER_ID="$verifier_id" \
-            --env CHALAMANDRA_ED25519_SEED="$verifier_seed" \
+            --env CHALAMANDRA_VERIFIER_ED25519_SEED="$verifier_seed" \
             --entrypoint python \
             chalamandra-agents:ci \
             /app/scripts/docker_business_e2e.py

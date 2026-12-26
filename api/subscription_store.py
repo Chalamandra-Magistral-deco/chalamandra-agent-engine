@@ -1,8 +1,9 @@
 """Persistencia y política SSRF para suscripciones webhook."""
 from __future__ import annotations
 
+from api.jsonl_store import append_jsonl, read_jsonl
+
 import ipaddress
-import json
 import os
 import socket
 import uuid
@@ -24,39 +25,10 @@ def _subs_file() -> Path:
 
 
 def _append(path: Path, record: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    try:
-        path.chmod(0o600)
-    except OSError:
-        pass
-
+    append_jsonl(path, record)
 
 def _read_all(path: Path) -> list[dict]:
-    """Fail closed when the append-only subscription ledger is malformed."""
-    if not path.exists():
-        return []
-    records: list[dict] = []
-    with path.open("r", encoding="utf-8") as stream:
-        for line_number, line in enumerate(stream, 1):
-            if not line.strip():
-                continue
-            try:
-                record = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise ValueError(
-                    f"subscriptions.jsonl inválido en línea {line_number}"
-                ) from exc
-            if not isinstance(record, dict):
-                raise ValueError(
-                    f"Registro de suscripción no-objeto en línea {line_number}"
-                )
-            records.append(record)
-    return records
-
+    return read_jsonl(path, invalid_prefix="subscriptions.jsonl inválido en línea", non_object_prefix="Registro de suscripción no-objeto en línea")
 
 def resolve_safe_url(url: str) -> ResolvedWebhookTarget | None:
     """Resolve once and return a destination that can be connected to by pinned IP.

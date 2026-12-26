@@ -5,7 +5,8 @@ import sqlite3
 
 import pytest
 
-from api import candidate_store, task_bus, worker_loop
+from core import worker_loop
+from api import candidate_store, task_bus
 
 
 def _without_digest(record):

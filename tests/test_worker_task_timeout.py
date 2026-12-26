@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from api import task_bus, worker_loop
+from core import worker_loop
+from api import task_bus
 from api.task_contracts import CATEDRALX_OPPORTUNITY_EVALUATION
 
 TRACE_ID = "abcdefabcdefabcdefabcdefabcdefab"

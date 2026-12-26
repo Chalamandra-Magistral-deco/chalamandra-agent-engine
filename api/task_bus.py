@@ -1,4 +1,13 @@
-"""Task Bus atómico usando SQLite (Fase 1 corregida)."""
+"""Task Bus atómico usando SQLite (Fase 1 corregida).
+
+Analogía biológica (descriptiva, no normativa):
+Cuerpo Calloso: TaskBus Atómico y Circulación de Tareas.
+
+Gestiona la sangre circulatoria (tareas) usando SQLite en modo WAL.
+Implementa un sistema de 'Dead Letter' para aislar tareas que fallan
+repetidamente, evitando que el tejido necrótico bloquee la circulación
+del resto del organismo.
+"""
 import json
 import os
 import sqlite3

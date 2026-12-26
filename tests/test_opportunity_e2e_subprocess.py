@@ -116,7 +116,8 @@ def test_opportunity_subprocess_api_worker_webhook_full_flow(tmp_path, monkeypat
     )
     monkeypatch.setenv("CHALAMANDRA_WEBHOOK_PRIVATE_HOST_ALLOWLIST", "127.0.0.1")
     for secret_name in (
-        "CHALAMANDRA_ED25519_SEED",
+        "CHALAMANDRA_VERIFIER_ED25519_SEED",
+        "CHALAMANDRA_VENOUS_ED25519_SEED",
         "CHALAMANDRA_VERIFIER_SECRET",
         "CHALAMANDRA_HMAC_SECRET",
     ):
@@ -166,12 +167,12 @@ def test_opportunity_subprocess_api_worker_webhook_full_flow(tmp_path, monkeypat
     env["CHALAMANDRA_API_HOST"] = "127.0.0.1"
     env["CHALAMANDRA_API_PORT"] = str(api_port)
     api_process = subprocess.Popen(
-        [sys.executable, "-m", "api.server"],
+        [sys.executable, "-m", "api.server_loop"],
         cwd=REPO_ROOT, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
     )
     worker_process = subprocess.Popen(
-        [sys.executable, "-m", "api.worker_loop"],
+        [sys.executable, "-m", "core.worker_loop"],
         cwd=REPO_ROOT, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
     )
@@ -292,7 +293,7 @@ def test_opportunity_subprocess_api_worker_webhook_full_flow(tmp_path, monkeypat
         verifier_env = {
             "PATH": os.environ.get("PATH", ""),
             "PYTHONPATH": str(REPO_ROOT),
-            "CHALAMANDRA_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
+            "CHALAMANDRA_VERIFIER_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
             "CHALAMANDRA_VERIFIER_ID": VERIFIER_ID,
         }
         signed = subprocess.run(

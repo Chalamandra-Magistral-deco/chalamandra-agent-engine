@@ -16,7 +16,7 @@ from abc import ABC, abstractmethod
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, Field, field_validator
+from adapters._pydantic_compat import BaseModel, Field, field_validator
 
 
 def _positive_int_env(name: str, default: int) -> int:
@@ -133,7 +133,7 @@ class ModelRequest(BaseModel):
 
     @field_validator("trace_id")
     @classmethod
-    def _reject_zero_trace_id(cls, value: str | None) -> str | None:
+    def _reject_zero_trace_id(_cls, value: str | None) -> str | None:
         if value == "0" * 32:
             raise ValueError("trace_id W3C no puede ser todo ceros")
         return value
@@ -163,7 +163,7 @@ class ModelResponse(BaseModel):
 
     @field_validator("trace_id")
     @classmethod
-    def _reject_zero_trace_id(cls, value: str | None) -> str | None:
+    def _reject_zero_trace_id(_cls, value: str | None) -> str | None:
         if value == "0" * 32:
             raise ValueError("trace_id W3C no puede ser todo ceros")
         return value

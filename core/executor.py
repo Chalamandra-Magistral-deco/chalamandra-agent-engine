@@ -1,4 +1,12 @@
-"""Ejecutor de grafos de tareas (DAG) con soporte de paralelismo por capas."""
+"""Ejecutor de grafos de tareas (DAG) con soporte de paralelismo por capas.
+
+Analogía biológica (descriptiva, no normativa):
+Executor: El Músculo y el Cuerpo (Ejecución del Plan).
+
+Ejecuta los grafos de tareas (DAG) con paralelismo. Toma el plan aprobado
+por el Master y mueve los recursos (llamadas a LLMs, herramientas) para
+materializar la intención de negocio.
+"""
 
 from __future__ import annotations
 

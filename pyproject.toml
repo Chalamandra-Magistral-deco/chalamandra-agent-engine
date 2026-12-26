@@ -44,3 +44,11 @@ include = ["dynamics*", "adapters*", "pipeline*", "registry*", "telemetry*", "co
 [tool.pytest.ini_options]
 pythonpath = ["."]
 asyncio_default_fixture_loop_scope = "function"
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+skips = ["B101", "B105", "B112", "B311", "B404", "B603", "B607"]
+
+
+[tool.coverage.report]
+fail_under = 70

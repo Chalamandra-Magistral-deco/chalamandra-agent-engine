@@ -39,7 +39,7 @@ def _sign_in_separate_process(record):
         "PATH": os.environ.get("PATH", ""),
         "PYTHONPATH": str(REPO_ROOT),
         "PYTHONDONTWRITEBYTECODE": "1",
-        "CHALAMANDRA_ED25519_SEED": TEST_SEED_HEX,
+        "CHALAMANDRA_VERIFIER_ED25519_SEED": TEST_SEED_HEX,
         "CHALAMANDRA_VERIFIER_ID": record["verifier_id"],
     }
     result = subprocess.run(
@@ -67,7 +67,7 @@ def test_api_crypto_module_has_no_signing_entrypoint():
 def test_verification_requires_public_key_even_if_caller_has_private_seed(monkeypatch):
     record = get_base_record()
     signature = _sign_in_separate_process(record)
-    monkeypatch.setenv("CHALAMANDRA_ED25519_SEED", TEST_SEED_HEX)
+    monkeypatch.setenv("CHALAMANDRA_VERIFIER_ED25519_SEED", TEST_SEED_HEX)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", raising=False)
     with pytest.raises(ValueError, match="CHALAMANDRA_VERIFIER_PUBLIC_KEY"):
         verify_decision(record, signature)

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import fcntl
 import json
+import logging
 import os
 import time
 import uuid
@@ -19,6 +20,7 @@ from typing import Any, Callable, TypeVar
 import psutil
 
 F = TypeVar("F", bound=Callable[..., Any])
+logger = logging.getLogger(__name__)
 
 
 def _resource_path() -> Path | None:
@@ -57,7 +59,7 @@ def _append_record(path: Path, record: dict[str, Any]) -> None:
         try:
             os.close(fd)
         except OSError:
-            pass
+            logger.debug("resource telemetry unavailable", exc_info=True)
         raise
 
 

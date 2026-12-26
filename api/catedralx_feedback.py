@@ -3,6 +3,14 @@
 This process consumes only acceptance records already verified and written by the
 Agents API. It never changes model parameters, enables trading, or claims business
 impact from acceptance; commercial outcomes require separately observed evidence.
+
+Analogía biológica (descriptiva, no normativa):
+Retorno Venoso (Feedback al Cerebro).
+
+Toma la sangre procesada (las decisiones aceptadas y verificadas) y la
+devuelve al Hemisferio Izquierdo (CatedralX) para que actualice su libro
+contable (economic_cycle). Es la vía aferente que cierra el bucle cognitivo,
+pero garantiza que el feedback nunca active el trading automático.
 """
 from __future__ import annotations
 
@@ -84,6 +92,7 @@ def reconcile_feedback_once(
 
     # Una sola boca: el store ya hace forma, firma, verifier y regla de decisión.
     accepted_view = acceptance_store.list_accepted_decisions()
+    failures.extend(acceptance_store.list_invalid_acceptance_errors())
     records = accepted_view["decisions"]
 
     if accepted_view["invalid_skipped"]:
@@ -168,67 +177,78 @@ def reconcile_feedback_once(
                     continue
 
                 now = datetime.now(timezone.utc).isoformat()
+                # ─── RETORNO VENOSO FIRMADO (Separación de Poderes) ───
+                # Agents NO escribe en el ledger de CatedralX. Emite un evento
+                # firmado con Ed25519 que CatedralX consumirá con su propio script.
+                import os as _os
+                from nacl.signing import SigningKey
+                seed_hex = _os.getenv("CHALAMANDRA_VENOUS_ED25519_SEED", "")
+                if len(seed_hex) != 64:
+                    raise ValueError("CHALAMANDRA_VENOUS_ED25519_SEED no configurada para firmar el retorno venoso.")
+                signing_key = SigningKey(bytes.fromhex(seed_hex))
+                verifier_public = _os.getenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", "").strip().lower()
+                if verifier_public and signing_key.verify_key.encode().hex() == verifier_public:
+                    raise ValueError("CHALAMANDRA_VENOUS_ED25519_SEED debe ser distinta del verifier.")
+                venous_path = ledger.with_name(ledger.name + ".venous.jsonl")
+
+                def _emit_event(evt_type: str, evt_payload: dict) -> bool:
+                    """Emite un evento firmado si no fue emitido antes (idempotente)."""
+                    if venous_path.exists():
+                        with venous_path.open("r", encoding="utf-8") as vf:
+                            existing = [json.loads(line) for line in vf if line.strip()]
+                        if any(e.get("cycle_id") == cycle_id and e.get("event_type") == evt_type for e in existing):
+                            return False
+                    event = {
+                        "schema_version": 1,
+                        "event_type": evt_type,
+                        "cycle_id": cycle_id,
+                        "payload": evt_payload,
+                        "issued_at": now,
+                    }
+                    canonical = json.dumps(event, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+                    event["signature"] = signing_key.sign(canonical).signature.hex()
+                    with venous_path.open("a", encoding="utf-8") as f:
+                        f.write(json.dumps(event, ensure_ascii=False, sort_keys=True) + "\n")
+                        f.flush()
+                        _os.fsync(f.fileno())
+                    return True
+
+                emitted = False
 
                 if stage == "authorize":
-                    evidence = (
-                        "Ed25519 independent acceptance verified; "
-                        f"decision_id={record.get('decision_id')}; candidate_id={candidate_id}; "
-                        f"anchored_evidence_digest={anchored_digest}; trace_id={record.get('trace_id')}"
-                    )
-                    verification_result = (
-                        "accepted_for_structural_review; commercial_impact_unmeasured"
-                        if outcome == "accepted"
-                        else "rejected_by_independent_acceptance; commercial_impact_unmeasured"
-                    )
+                    verify_payload = {
+                        "evidence": f"Ed25519 independent acceptance verified; decision_id={record.get('decision_id')}; candidate_id={candidate_id}; evidence_digest={anchored_digest}; trace_id={record.get('trace_id')}",
+                        "result": "accepted_for_structural_review; commercial_impact_unmeasured" if outcome == "accepted" else "rejected_by_independent_acceptance; commercial_impact_unmeasured",
+                        "verified_at": now,
+                        "candidate_id": candidate_id,
+                        "decision_id": record.get("decision_id"),
+                        "trace_id": record.get("trace_id"),
+                        "independent_check": "ed25519_signature_verifier_identity_and_candidate_digest",
+                        "evidence_recounted": True,
+                        "evidence_recount_method": "recompute_candidate_evidence_digest",
+                        "evidence_recount_scope": "candidate_integrity_only_commercial_impact_unmeasured",
+                        "anchored_evidence_digest": anchored_digest,
+                        "current_evidence_digest": current_digest,
+                        "evidence_still_matches": current_digest == anchored_digest,
+                        "commercial_impact_unmeasured": True,
+                    }
+                    emitted = _emit_event("verify", verify_payload) or emitted
 
-                    cycle_module.registrar_evento(
-                        "verify",
-                        {
-                            "evidence": evidence,
-                            "result": verification_result,
-                            "verified_at": now,
-                            "candidate_id": candidate_id,
-                            "decision_id": record.get("decision_id"),
-                            "trace_id": record.get("trace_id"),
-                            "independent_check": "ed25519_acceptance_store",
-                            "anchored_evidence_digest": anchored_digest,
-                            "current_evidence_digest": current_digest,
-                            "evidence_still_matches": current_digest == anchored_digest,
-                            "commercial_impact_unmeasured": True,
-                        },
-                        path=ledger,
-                        cycle_id=cycle_id,
-                    )
-                    stage = "verify"
+                feedback_payload = {
+                    "lesson": "El candidato superó la validación independiente; esto no demuestra por sí solo demanda, ingresos ni impacto comercial." if outcome == "accepted" else "El candidato fue rechazado por la validación independiente; revisar evidencia y criterios.",
+                    "next_action": "medir_resultado_comercial_observado_antes_de_afirmar_impacto" if outcome == "accepted" else "corregir_evidencia_y_solicitar_nueva_revision",
+                    "candidate_id": candidate_id,
+                    "decision_id": record.get("decision_id"),
+                    "outcome": outcome,
+                    "anchored_evidence_digest": anchored_digest,
+                    "trace_id": record.get("trace_id"),
+                }
+                emitted = _emit_event("feedback", feedback_payload) or emitted
 
-                if stage == "verify":
-                    if outcome == "accepted":
-                        lesson = (
-                            "El candidato superó la validación independiente; esto no demuestra por sí solo "
-                            "demanda, ingresos ni impacto comercial."
-                        )
-                        next_action = "medir_resultado_comercial_observado_antes_de_afirmar_impacto"
-                    else:
-                        lesson = "El candidato fue rechazado por la validación independiente; revisar evidencia y criterios."
-                        next_action = "corregir_evidencia_y_solicitar_nueva_revision"
-
-                    cycle_module.registrar_evento(
-                        "feedback",
-                        {
-                            "lesson": lesson,
-                            "next_action": next_action,
-                            "candidate_id": candidate_id,
-                            "decision_id": record.get("decision_id"),
-                            "outcome": outcome,
-                            "trace_id": record.get("trace_id"),
-                            "anchored_evidence_digest": anchored_digest,
-                        },
-                        path=ledger,
-                        cycle_id=cycle_id,
-                    )
-
-                    if cycle_id not in processed:
-                        processed.append(cycle_id)
+                if emitted:
+                    processed.append(cycle_id)
+                else:
+                    skipped += 1
         finally:
             # El context manager del lock ya libera; si tu helper no lo hace,
             # se mantiene el unlock explícito solo si el fd sigue bloqueado.

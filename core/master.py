@@ -1,4 +1,12 @@
-"""Master: punto de entrada del sistema de agentes."""
+"""Master: punto de entrada del sistema de agentes.
+
+Analogía biológica (descriptiva, no normativa):
+Master: Coordinador del Hemisferio Derecho (Adaptación y Ejecución).
+
+Punto de entrada del sistema de agentes. Recibe los mandatos autorizados de
+CatedralX, los descompone en tareas y asigna los modelos/herramientas
+necesarios para ejecutar la adaptación al mercado.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +16,10 @@ import typing
 from collections.abc import Mapping, Sequence
 from typing import Any, get_args, get_origin, get_type_hints
 
-from pydantic import TypeAdapter
+try:
+    from pydantic import TypeAdapter  # type: ignore[import-not-found]
+except ModuleNotFoundError:  # Termux sin toolchain Rust; TypeAdapter queda no disponible.
+    TypeAdapter = None  # type: ignore[assignment,misc]
 
 from adapters.base import Skill
 from core.decomposer import Decomposer

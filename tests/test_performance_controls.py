@@ -6,8 +6,9 @@ import stat
 
 import pytest
 
-from api import candidate_store, subscription_store, task_bus, trace_store, worker_loop
-from api.server import EngineHTTPServer, EngineRequestHandler
+from core import worker_loop
+from api import candidate_store, subscription_store, task_bus, trace_store
+from api.server_loop import EngineHTTPServer, EngineRequestHandler
 
 
 def test_task_queue_queries_use_partial_indexes(tmp_path, monkeypatch):
