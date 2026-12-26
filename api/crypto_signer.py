@@ -17,7 +17,6 @@ from __future__ import annotations
 import json
 import logging
 import os
-import re
 from typing import Any
 
 from api.validation import is_valid_ed25519_public_key_hex, is_valid_ed25519_signature_hex

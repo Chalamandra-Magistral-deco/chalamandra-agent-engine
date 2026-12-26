@@ -4,7 +4,6 @@ from __future__ import annotations
 from api.jsonl_store import append_jsonl, read_jsonl
 
 import ipaddress
-import json
 import os
 import socket
 import uuid

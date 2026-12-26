@@ -10,9 +10,6 @@ from __future__ import annotations
 from api.jsonl_store import append_jsonl, read_jsonl
 
 import fcntl
-import json
-import os
-import re
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
