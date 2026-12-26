@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: engine-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
@@ -43,13 +47,13 @@ jobs:
           CATEDRALX_PATH: ${{ github.workspace }}/CatedralX
           # Ephemeral test-only key; never used by production deployments.
           CATEDRALX_HORMONAS_HMAC_KEY: "ci-only-catedralx-hormones-hmac-key-2026"
-        run: python -m pytest -q --ignore=CatedralX
+        run: python -m pytest -q --ignore=CatedralX engine
 
       - name: Lint
-        run: python -m ruff check api adapters core dynamics pipeline registry telemetry tests
+        run: python -m ruff check api adapters core dynamics engine pipeline registry telemetry tests
 
       - name: Type check
-        run: python -m mypy api adapters core dynamics pipeline registry telemetry
+        run: python -m mypy api adapters core dynamics engine pipeline registry telemetry
 
   secret-history-scan:
     name: Scan all Git history with Gitleaks
