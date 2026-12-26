@@ -6,7 +6,7 @@ NO autoriza, NO ejecuta, NO reemplaza guards, HMAC ni Φ.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from itertools import product
 from typing import Any, Callable
 

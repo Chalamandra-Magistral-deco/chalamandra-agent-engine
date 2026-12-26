@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import random
 random.seed(42)
 
-from core.cognitive_state import CognitiveController, CognitiveInputs
+from core.cognitive_state import CognitiveController, CognitiveInputs  # noqa: E402
 
 
 def test_outputs_acotados():

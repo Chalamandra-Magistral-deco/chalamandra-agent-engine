@@ -11,7 +11,6 @@ import logging
 import asyncio
 import inspect
 import os
-import re
 import signal
 import threading
 import multiprocessing
@@ -563,7 +562,6 @@ def _verify_business_approver_identity(payload: dict, authorization: dict, measu
     ):
         raise ValueError("human_identity_context_mismatch")
 
-    import re
 
     catedralx_root = _catedral_repo().resolve()
     elite_path = (catedralx_root / "elite").resolve()
@@ -1109,7 +1107,7 @@ def _run_worker_loop(stop_event=None):
         # The durable SQLite outbox remains pending and is retried on the next poll.
         try:
             publication_report = candidate_store.reconcile_pending_publications()
-        except Exception as exc:
+        except Exception:
             logger.exception("candidate publication reconciliation failed", extra={"trace_id": "worker-loop"})
         else:
             if publication_report["published"]:
@@ -1129,7 +1127,7 @@ def _run_worker_loop(stop_event=None):
             last_distribution_reconcile = now_mono
             try:
                 distribution_report = distribution_reconciler.reconcile_failed_distributions()
-            except Exception as exc:
+            except Exception:
                 logger.exception("distribution reconciliation failed", extra={"trace_id": "worker-loop"})
             else:
                 if distribution_report["retried"]:
@@ -1149,7 +1147,7 @@ def _run_worker_loop(stop_event=None):
             last_feedback_reconcile = now_mono
             try:
                 feedback_report = catedralx_feedback.reconcile_feedback_once()
-            except Exception as exc:
+            except Exception:
                 logger.exception("catedralx feedback reconciliation failed", extra={"trace_id": "worker-loop"})
             else:
                 if feedback_report["processed_count"] or feedback_report["errors"]:
