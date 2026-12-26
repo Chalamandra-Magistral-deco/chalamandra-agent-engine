@@ -48,7 +48,7 @@ jobs:
           CATEDRALX_PATH: ${{ github.workspace }}/CatedralX
           # Ephemeral test-only key; never used by production deployments.
           CATEDRALX_HORMONAS_HMAC_KEY: "ci-only-catedralx-hormones-hmac-key-2026"
-        run: python -m pytest -q --ignore=CatedralX engine --junitxml=junit-agents.xml
+        run: python -m pytest -q --ignore=CatedralX tests engine --junitxml=junit-agents.xml
 
       - name: Ruff lint gate
         run: python -m ruff check api adapters core dynamics engine pipeline registry telemetry tests
