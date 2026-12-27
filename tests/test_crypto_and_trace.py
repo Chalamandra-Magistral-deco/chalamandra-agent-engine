@@ -69,7 +69,10 @@ def test_verification_requires_public_key_even_if_caller_has_private_seed(monkey
     signature = _sign_in_separate_process(record)
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ED25519_SEED", TEST_SEED_HEX)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", raising=False)
-    with pytest.raises(ValueError, match="CHALAMANDRA_VERIFIER_PUBLIC_KEY"):
+    with pytest.raises(
+        crypto_signer.VerifierConfigurationError,
+        match="CHALAMANDRA_VERIFIER_PUBLIC_KEY",
+    ):
         verify_decision(record, signature)
 
 
