@@ -26,9 +26,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Chalamandra-Magistral-deco/CatedralX
-          ref: 73869c1a6b16dd42bed09ccc07a496538698dd27
+          ref: 784e9e3f79ae15160b233658cbf732fb055442c3
           path: CatedralX
-          token: ${{ secrets.CATEDRALX_READ_TOKEN }}
           persist-credentials: false
 
       - name: Set up Python
@@ -79,9 +78,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Chalamandra-Magistral-deco/CatedralX
-          ref: 73869c1a6b16dd42bed09ccc07a496538698dd27
+          ref: 784e9e3f79ae15160b233658cbf732fb055442c3
           path: CatedralX
-          token: ${{ secrets.CATEDRALX_READ_TOKEN }}
           persist-credentials: false
 
       - name: Set up Docker Buildx
