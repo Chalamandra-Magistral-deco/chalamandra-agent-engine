@@ -4,7 +4,7 @@
 # - tests/test_*.py son secretos sintéticos de pruebas (JWT / Idempotency-Key de test).
 # - .github/workflows/release.yml (commits viejos) es la clave desechable de CI
 #   ("aaaa...a", 64 caracteres) usada solo en el smoke-test.
-# Se allowlistean los 12 commits del historial que contienen esos hallazgos
+# Se allowlistean los 13 commits del historial que contienen esos hallazgos
 # (sus únicos hallazgos son los listados arriba). Los commits nuevos no se ven
 # afectados: un secreto real en un commit futuro seguirá siendo detectado.
 [extend]
@@ -24,4 +24,5 @@ commits = [
   "29ab644ebd7a1cda5961b4fb6b81905c35217124",
   "758c7a93c7baccd11dfcb476afaacfb9b508f861",
   "b676fb709d604dc553bb9bce3cb1c09681168423",
+  "c1626fdc4c688f53f9fcb2cca3c1ea03b28e9d76",
 ]
