@@ -22,7 +22,7 @@ from typing import Any, Iterator
 from api.crypto_signer import verify_decision
 from api.jsonl_index import JsonlIndex
 from api.state_dir import agents_state_dir
-from api.validation import is_valid_decision_id, is_valid_ed25519_signature_hex, is_valid_evidence_digest, is_valid_trace_id
+from api.validation import is_valid_ed25519_signature_hex, is_valid_evidence_digest, is_valid_trace_id
 
 logger = logging.getLogger(__name__)
 
@@ -98,9 +98,6 @@ def _validate_decision_shape(decision: dict[str, Any]) -> None:
     for field in ("decision_id", "candidate_id", "verifier_id", "evidence_digest", "trace_id", "decided_at"):
         if not isinstance(decision[field], str) or not decision[field].strip():
             raise ValueError(f"{field} debe ser texto no vacío")
-
-    if not is_valid_decision_id(decision["decision_id"]):
-        raise ValueError("decision_id tiene formato inválido")
 
     if not is_valid_trace_id(decision["trace_id"]):
         raise ValueError("trace_id debe ser un W3C trace ID de 32 caracteres hexadecimales no-cero")
@@ -337,6 +334,7 @@ def list_accepted_decisions() -> dict[str, Any]:
         "decisions": decisions,
         "invalid_skipped": invalid_skipped,
         "errors": errors,
+        "invalid_errors": invalid_errors,
     }
 
 
@@ -345,7 +343,7 @@ _LAST_INVALID_ERRORS: list[dict] = []
 
 def _invalid_error(record, reason: str) -> dict[str, str]:
     cid = record.get("candidate_id") if isinstance(record, dict) else None
-    return {"candidate_id": cid, "reason": reason}
+    return {"candidate_id": cid if isinstance(cid, str) else "", "reason": reason}
 
 
 def _classify_invalid_reason(err_text: str) -> str:

@@ -2,19 +2,17 @@
 from __future__ import annotations
 
 import re
+from typing import TypeGuard
 
 _TRACE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
-_DECISION_ID_RE = re.compile(r"^[0-9a-fA-F-]{8,64}$")
 
-def is_valid_trace_id(value) -> bool:
+def is_valid_trace_id(value: object) -> TypeGuard[str]:
     return (
         isinstance(value, str)
         and _TRACE_ID_RE.fullmatch(value) is not None
         and value != "0" * 32
     )
 
-def is_valid_decision_id(value) -> bool:
-    return isinstance(value, str) and _DECISION_ID_RE.fullmatch(value) is not None
 
 _SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -50,7 +48,7 @@ def is_valid_ed25519_public_key_hex(value) -> bool:
     # Llave publica Ed25519, 32 bytes. No es SHA-256 ni llave HMAC aunque comparta largo.
     return isinstance(value, str) and _ED25519_PUBLIC_KEY_RE.fullmatch(value) is not None
 
-def is_valid_ed25519_signature_hex(value) -> bool:
+def is_valid_ed25519_signature_hex(value: object) -> TypeGuard[str]:
     # Firma Ed25519, 64 bytes. Misma en decision y en attestation.
     return isinstance(value, str) and _ED25519_SIGNATURE_RE.fullmatch(value) is not None
 
