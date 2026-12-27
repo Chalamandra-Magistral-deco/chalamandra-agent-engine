@@ -247,13 +247,23 @@ def get_acceptance(candidate_id: str) -> dict[str, Any] | None:
             for record in matches
         ]
 
-        # Regla de CatedralX: un candidato = máximo una decisión.
-        # Más de una es corrupción, no reconciliación.
+        # Los reintentos firmados pueden dejar más de un registro append-only.
+        # Se conserva la primera decisión si todas son semánticamente idénticas;
+        # no se reescribe el historial ni se ignoran firmas inválidas.
         if len(validated) > 1:
-            raise ValueError(
-                f"Se encontraron {len(validated)} decisiones para el candidato {candidate_id}; "
-                "se esperaba exactamente una. Store inconsistente."
+            semantic_fields = tuple(
+                field for field in _CANONICAL_FIELDS
+                if field not in {"decision_id", "decided_at"}
             )
+            baseline = tuple(validated[0][field] for field in semantic_fields)
+            if any(
+                tuple(record[field] for field in semantic_fields) != baseline
+                for record in validated[1:]
+            ):
+                raise ValueError(
+                    f"Conflicto semántico entre decisiones firmadas para el candidato {candidate_id}; "
+                    "reconciliación bloqueada."
+                )
 
         return validated[0]
 
