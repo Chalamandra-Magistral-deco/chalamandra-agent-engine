@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Chalamandra-Magistral-deco/CatedralX
-          ref: 784e9e3f79ae15160b233658cbf732fb055442c3
+          ref: 3236c9457b932198db7bd05b2847bfd750d1c128
           path: CatedralX
           persist-credentials: false
 
@@ -79,7 +79,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Chalamandra-Magistral-deco/CatedralX
-          ref: 784e9e3f79ae15160b233658cbf732fb055442c3
+          ref: 3236c9457b932198db7bd05b2847bfd750d1c128
           path: CatedralX
           persist-credentials: false
 
