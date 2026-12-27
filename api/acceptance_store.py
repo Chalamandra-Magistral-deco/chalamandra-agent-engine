@@ -23,7 +23,6 @@ _CANONICAL_FIELDS = (
     "missing_evidence", "verifier_id", "evidence_digest", "decided_at", "trace_id",
 )
 _TRACE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
-_DECISION_ID_RE = re.compile(r"^[0-9a-fA-F-]{8,64}$")
 
 
 def _state_dir() -> Path:
@@ -88,9 +87,6 @@ def _validate_decision_shape(decision: dict[str, Any]) -> None:
     for field in ("decision_id", "candidate_id", "verifier_id", "evidence_digest", "trace_id", "decided_at"):
         if not isinstance(decision[field], str) or not decision[field].strip():
             raise ValueError(f"{field} debe ser texto no vacío")
-
-    if not _DECISION_ID_RE.fullmatch(decision["decision_id"]):
-        raise ValueError("decision_id tiene formato inválido")
 
     if not _TRACE_ID_RE.fullmatch(decision["trace_id"]) or decision["trace_id"] == "0" * 32:
         raise ValueError("trace_id debe ser un W3C trace ID de 32 caracteres hexadecimales no-cero")
