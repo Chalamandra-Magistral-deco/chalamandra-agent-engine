@@ -1,6 +1,6 @@
 # Chalamandra Agent Engine
 
-Motor coordinador Python de Chalamandra Magistral, compuesto por el núcleo `core.master.Master`, una API HTTP local (`api.server`) y un worker persistente (`api.worker_loop`). La biblioteca puede usarse directamente desde Python; la API y el worker son procesos independientes que comparten los contratos y el TaskBus.
+Motor coordinador Python de Chalamandra Magistral, compuesto por el núcleo `core.master.Master`, una API HTTP local (`api.server_loop`) y un worker persistente (`core.worker_loop`). La biblioteca puede usarse directamente desde Python; la API y el worker son procesos independientes que comparten los contratos y el TaskBus.
 
 ## Arquitectura
 
@@ -102,7 +102,7 @@ Las pruebas unitarias simulan HTTP y no consumen inferencia cloud.
 Ejecuta desde la raíz del repositorio después de instalar dependencias:
 
 ```bash
-python -m api.server
+python -m api.server_loop
 ```
 
 Rutas disponibles:

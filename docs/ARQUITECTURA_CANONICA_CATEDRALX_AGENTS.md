@@ -106,5 +106,5 @@ Esta revisión fue estática. No ejecutó código, tests, CI, contenedores ni se
 - [CatedralX multicriteria.py](https://github.com/Chalamandra-Magistral-deco/CatedralX/blob/main/elite/REASON/multicriteria.py)
 - [CatedralX percepcion.py](https://github.com/Chalamandra-Magistral-deco/CatedralX/blob/main/elite/PERCEIVE/percepcion.py)
 - [Agents task_contracts.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/task_contracts.py)
-- [Agents worker_loop.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/worker_loop.py)
+- [Agents worker_loop.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/core/worker_loop.py)
 - [Agents acceptance_store.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/acceptance_store.py)

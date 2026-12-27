@@ -74,7 +74,7 @@ Resultado esperado: estado de bloqueo/ incertidumbre con `missing_inputs` y razo
 | Elemento | Estado documental |
 |---|---|
 | Validación estructural y límites de contrato en `api/task_contracts.py` | Implementado en código |
-| Transporte de `dynamic_constraints` y `central_dimensions_bp` por `api/worker_loop.py` | Implementado en código |
+| Transporte de `dynamic_constraints` y `central_dimensions_bp` por `core/worker_loop.py` | Implementado en código |
 | Invocación del adaptador canónico de CatedralX y conservación del resultado | Implementado en código |
 | Productor producto/analytics con datos reales y procedencia | Pendiente |
 | Prueba E2E vigente con entradas reales del productor | Pendiente |

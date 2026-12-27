@@ -60,7 +60,7 @@ La procedencia por dimensión es un requisito de diseño pendiente: propietario,
 5. `elite/REASON/orchestrator.py` construye `SensoryInput` y pasa las entradas a los evaluadores.
 6. CatedralX produce su resultado de evaluación; Agents lo conserva como candidato y la aceptación independiente es otra etapa.
 
-Fuentes: [Agents task_contracts.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/task_contracts.py), [Agents worker_loop.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/worker_loop.py), [CatedralX percepcion.py](https://github.com/Chalamandra-Magistral-deco/CatedralX/blob/main/elite/PERCEIVE/percepcion.py), [CatedralX orchestrator.py](https://github.com/Chalamandra-Magistral-deco/CatedralX/blob/main/elite/REASON/orchestrator.py).
+Fuentes: [Agents task_contracts.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/api/task_contracts.py), [Agents worker_loop.py](https://github.com/Chalamandra-Magistral-deco/chalamandra-agent-engine/blob/main/core/worker_loop.py), [CatedralX percepcion.py](https://github.com/Chalamandra-Magistral-deco/CatedralX/blob/main/elite/PERCEIVE/percepcion.py), [CatedralX orchestrator.py](https://github.com/Chalamandra-Magistral-deco/CatedralX/blob/main/elite/REASON/orchestrator.py).
 
 ## 5. Estado de productor: resultado de búsqueda
 

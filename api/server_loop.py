@@ -1359,5 +1359,5 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# NOTE: api.server uses the stdlib EngineHTTPServer, not a FastAPI application.
+# NOTE: api.server_loop uses the stdlib EngineHTTPServer, not a FastAPI application.
 # api/distribution.py is an unintegrated draft and must not be included here.

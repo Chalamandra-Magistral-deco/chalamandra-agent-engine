@@ -51,4 +51,4 @@ RUN chown -R chalamandra:chalamandra /app /home/chalamandra/.local
 USER chalamandra
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD curl --fail --silent --show-error http://127.0.0.1:8766/healthz >/dev/null || exit 1
-CMD ["python","-m","api.server"]
+CMD ["python","-m","api.server_loop"]
