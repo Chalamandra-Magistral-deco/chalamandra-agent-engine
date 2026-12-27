@@ -117,7 +117,6 @@ def reconcile_failed_distributions(
         "examined": 0,
         "retried": 0,
         "delivered": 0,
-        "already_delivered": 0,
         "still_failed": 0,
         "skipped_throttled": 0,
         "skipped_invalid": int(listing["invalid_skipped"]),
@@ -189,12 +188,14 @@ def reconcile_failed_distributions(
 
         report["retried"] += 1
 
-        # Contrato esperado:
-        #   >0  = entregado
-        #   ==0 = ya entregado / idempotente
-        if delivered > 0:
+        # El retorno 0 no significa necesariamente "ya entregado":
+        # también representa ausencia de suscriptores o un despacho en curso.
+        # La fuente de verdad para clasificar el resultado es el estado durable.
+        final_dispatch = distribution_store.latest_dispatch(result_id)
+        final_status = final_dispatch.get("status") if final_dispatch else None
+        if final_status == "dispatched":
             report["delivered"] += 1
-        else:
-            report["already_delivered"] += 1
+        elif final_status == "failed":
+            report["still_failed"] += 1
 
     return report
