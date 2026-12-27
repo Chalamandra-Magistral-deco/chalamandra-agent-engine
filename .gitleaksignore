@@ -1,3 +1,6 @@
 # False positives — test fixtures para tests/test_http_api.py
 c1626fdc4c688f53f9fcb2cca3c1ea03b28e9d76:tests/test_http_api.py:generic-api-key:1202
 c1626fdc4c688f53f9fcb2cca3c1ea03b28e9d76:tests/test_http_api.py:generic-api-key:1220
+
+# False positive — placeholder restaurado desde origin/main en config/.env.example
+9e63eeb7b22ec092f44f12519a5040a3db1c2a16:config/.env.example:generic-api-key:8
