@@ -96,8 +96,10 @@ def verify_decision(
         logger.warning("verify_decision: formato de firma inválido")
         return False
 
+    # Configuration errors are deployment failures, not invalid signatures.
+    # Let a missing/malformed public key raise ValueError as documented.
+    public_key = _load_public_key()
     try:
-        public_key = _load_public_key()
         signature = bytes.fromhex(signature_hex)
         payload = create_canonical_payload(decision_record)
         public_key.verify(payload, signature)
