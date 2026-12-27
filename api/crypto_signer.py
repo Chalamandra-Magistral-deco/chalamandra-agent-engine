@@ -73,10 +73,14 @@ def _require_nacl() -> None:
         )
 
 
+class VerifierConfigurationError(RuntimeError):
+    """Falla de despliegue: clave publica ausente o malformada."""
+
+
 def _load_public_key() -> VerifyKey:
     public_hex = os.getenv("CHALAMANDRA_VERIFIER_PUBLIC_KEY", "").strip()
     if not is_valid_ed25519_public_key_hex(public_hex):
-        raise ValueError(
+        raise VerifierConfigurationError(
             "CHALAMANDRA_VERIFIER_PUBLIC_KEY debe contener exactamente "
             "64 caracteres hexadecimales"
         )
@@ -103,8 +107,8 @@ def verify_decision(
         logger.warning("verify_decision: formato de firma inválido")
         return False
 
+    public_key = _load_public_key()
     try:
-        public_key = _load_public_key()
         signature = bytes.fromhex(signature_hex)
         payload = create_canonical_payload(decision_record)
         public_key.verify(payload, signature)
@@ -115,4 +119,7 @@ def verify_decision(
     except TypeError as exc:
         # No se imprime el record completo: puede contener datos de negocio.
         logger.info("verify_decision: verificación fallida: %s", type(exc).__name__)
+        return False
+    except (ValueError, KeyError) as exc:
+        logger.info("verify_decision: payload no canonicalizable: %s", type(exc).__name__)
         return False
