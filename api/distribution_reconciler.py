@@ -178,7 +178,7 @@ def reconcile_failed_distributions(
             continue
 
         try:
-            delivered_count = webhook_dispatcher.dispatch_event(
+            webhook_dispatcher.dispatch_event(
                 event_type="result.accepted",
                 result_id=result_id,
                 trace_id=trace_id,
@@ -196,15 +196,14 @@ def reconcile_failed_distributions(
 
         report["retried"] += 1
 
-        # Contrato esperado:
-        #   >0  = entregado
-        #   ==0 = ya entregado / idempotente
         latest_after = distribution_store.latest_dispatch(result_id)
-        if latest_after is not None and latest_after.get("status") == "failed":
-            report["still_failed"] += 1
-        elif delivered_count > 0:
+        status = latest_after.get("status") if latest_after else None
+        if status == "dispatched":
             report["delivered"] += 1
+        elif status in {"dispatching", "in_progress"}:
+            report["skipped_in_progress"] += 1
         else:
-            report["already_delivered"] += 1
+            # failed, ausente o desconocido: sin evidencia durable de exito.
+            report["still_failed"] += 1
 
     return report

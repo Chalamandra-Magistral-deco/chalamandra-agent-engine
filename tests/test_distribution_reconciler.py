@@ -140,6 +140,12 @@ def test_reconciler_repairs_acceptance_task_state_before_dispatch(monkeypatch, v
     monkeypatch.setattr(task_bus, "mark_result_accepted", mark_accepted)
     dispatch = Mock(return_value=1)
     monkeypatch.setattr(webhook_dispatcher, "dispatch_event", dispatch)
+    dispatch_states = iter([None, {"status": "dispatched"}])
+    monkeypatch.setattr(
+        distribution_reconciler.distribution_store,
+        "latest_dispatch",
+        lambda _result_id: next(dispatch_states),
+    )
 
     report = distribution_reconciler.reconcile_failed_distributions(
         min_interval_seconds=0
