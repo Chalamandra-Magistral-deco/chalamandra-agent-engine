@@ -1,8 +1,16 @@
-"""Worker Loop real: procesa tareas del TaskBus (Fase 2)."""
+"""Worker Loop real: procesa tareas del TaskBus (Fase 2).
+
+Analogía biológica (descriptiva, no normativa):
+Músculo y Despacho: Worker Loop de Ejecución.
+
+Procesa las tareas encoladas en el TaskBus. Implementa timeouts, leases
+y llamadas al motor CatedralX. Es el encargado de materializar la acción
+física o la respuesta de negocio, respetando los límites de tiempo.
+"""
+import logging
 import asyncio
 import inspect
 import os
-import re
 import signal
 import threading
 import multiprocessing
@@ -25,6 +33,8 @@ from api.task_contracts import (
 from core.master import Master
 from telemetry.resources import record_task_resources
 from api.heartbeat import write_worker_heartbeat
+from api.validation import is_valid_cycle_digest, is_valid_evaluation_hash, is_valid_contract_hash, is_valid_result_id, is_valid_trace_id
+logger = logging.getLogger("chalamandra.worker")
 
 
 WORKER_TASK_TIMEOUT_SECONDS = 60
@@ -35,7 +45,7 @@ class TaskTimeout(Exception):
     pass
 
 
-def _task_timeout_handler(signum, frame):
+def _task_timeout_handler(signum, _frame):
     raise TaskTimeout(f"task exceeded {WORKER_TASK_TIMEOUT_SECONDS}s timeout")
 
 def _catedral_repo() -> Path:
@@ -156,6 +166,39 @@ def _verify_evaluation_hash_via_cli(evaluation: dict, kind: str) -> str | None:
             os.remove(temp_path)
 
 
+def _verify_contract_hash_via_module(decision: dict) -> str | None:
+    """Verifica contract_hash con el verificador canónico de CatedralX."""
+    if not isinstance(decision, dict):
+        return "decision_result_contract_hash_missing_or_invalid"
+    try:
+        import importlib
+        import sys
+        from pathlib import Path
+
+        repo = Path(_catedral_repo()).resolve()
+        repo_str = str(repo)
+        if repo_str not in sys.path:
+            sys.path.insert(0, repo_str)
+
+        module = importlib.import_module("elite.contracts.builder")
+
+        expected_module = (
+            repo / "elite" / "contracts" / "builder.py"
+        ).resolve()
+        actual_origin = getattr(module, "__file__", None)
+
+        if not actual_origin:
+            return "decision_result_contract_hash_module_origin_mismatch"
+
+        if Path(actual_origin).resolve() != expected_module:
+            return "decision_result_contract_hash_module_origin_mismatch"
+
+        if module.verify_decision_result_hash(decision) is not True:
+            return "decision_result_contract_hash_mismatch"
+        return None
+    except Exception:
+        return "decision_result_contract_hash_verification_error"
+
 def _run_catedralx(payload: dict) -> dict:
     """Ejecuta CatedralX con datos observados y su procedencia original."""
     import math
@@ -235,7 +278,7 @@ def _run_catedralx(payload: dict) -> dict:
     if source_error:
         return {"status": "BLOCKED", "reason": source_error}
     trace_id = payload.get("trace_id")
-    if not isinstance(trace_id, str) or not re.fullmatch(r"[0-9a-f]{32}", trace_id) or trace_id == "0" * 32:
+    if not is_valid_trace_id(trace_id):
         return {"status": "BLOCKED", "reason": "missing_or_invalid_trace_id"}
 
     # H-02: on this path the worker is the snapshot writer, so it signs what
@@ -311,7 +354,7 @@ def _run_catedralx(payload: dict) -> dict:
             }
         required = {
             "result_id", "status", "engine", "decision", "evidence", "assumptions",
-            "risks", "provenance", "trace_id", "evaluation_hash", "evaluation_gate", "analysis_only",
+            "risks", "provenance", "trace_id", "evaluation_hash", "evaluation_gate", "contract_hash", "analysis_only",
             "orders_created", "orders_executed",
         }
         if not required.issubset(decision):
@@ -320,8 +363,13 @@ def _run_catedralx(payload: dict) -> dict:
                 "reason": "decision_result_contract_missing_fields",
                 "missing_fields": sorted(required - set(decision)),
             }
-        if not isinstance(decision.get("evaluation_hash"), str) or not __import__("re").fullmatch(r"[0-9a-f]{64}", decision["evaluation_hash"]):
+        if not is_valid_evaluation_hash(decision.get("evaluation_hash")):
             return {"status": "BLOCKED", "reason": "decision_result_evaluation_hash_missing_or_invalid"}
+        if not is_valid_contract_hash(decision.get("contract_hash")):
+            return {"status": "BLOCKED", "reason": "decision_result_contract_hash_missing_or_invalid"}
+        failure_contract = _verify_contract_hash_via_module(decision)
+        if failure_contract is not None:
+            return {"status": "BLOCKED", "reason": failure_contract}
         if (
             decision.get("engine") != "CatedralX"
             or decision.get("status") not in {
@@ -386,7 +434,7 @@ def _run_catedralx_opportunity(payload: dict) -> dict:
     import tempfile
 
     trace_id = payload.get("trace_id")
-    if not isinstance(trace_id, str) or not re.fullmatch(r"[0-9a-f]{32}", trace_id) or trace_id == "0" * 32:
+    if not is_valid_trace_id(trace_id):
         return {"status": "BLOCKED", "reason": "missing_or_invalid_trace_id"}
     fd, temp_path = tempfile.mkstemp(suffix=".json")
     try:
@@ -428,10 +476,10 @@ def _run_catedralx_opportunity(payload: dict) -> dict:
             or parsed.get("evaluation_domain") != "business_opportunity"
             or parsed.get("status") != "ANALYSIS_COMPLETE"
             or not isinstance(parsed.get("result_id"), str)
-            or not re.fullmatch(r"[0-9a-f]{32}", parsed["result_id"])
+            or not is_valid_result_id(parsed["result_id"])
             or parsed.get("trace_id") != trace_id
             or not isinstance(parsed.get("evaluation_hash"), str)
-            or not re.fullmatch(r"[0-9a-f]{64}", parsed["evaluation_hash"])
+            or not is_valid_evaluation_hash(parsed.get("evaluation_hash"))
             or parsed.get("decision_candidate") not in {"PURSUE", "DEFER", "REJECT"}
             or parsed.get("analysis_only") is not True
             or parsed.get("orders_created") is not False
@@ -514,7 +562,6 @@ def _verify_business_approver_identity(payload: dict, authorization: dict, measu
     ):
         raise ValueError("human_identity_context_mismatch")
 
-    import re
 
     catedralx_root = _catedral_repo().resolve()
     elite_path = (catedralx_root / "elite").resolve()
@@ -552,7 +599,7 @@ def _verify_business_approver_identity(payload: dict, authorization: dict, measu
         raise ValueError("catedralx_identity_cycle_module_path_mismatch")
     _verify_cycle_identity = economic_cycle._verify_cycle_identity
 
-    if not re.fullmatch(r"[0-9a-f]{64}", identity_context["cycle_digest"]):
+    if not is_valid_cycle_digest(identity_context["cycle_digest"]):
         raise ValueError("human_identity_cycle_digest_invalid")
     if identity_context.get("verify_at") is None:
         raise ValueError("human_identity_verification_time_missing")
@@ -723,7 +770,7 @@ def process_task(task: dict) -> dict:
         try:
             payload = json.loads(task["payload"])
         except json.JSONDecodeError:
-            pass
+            logger.debug("ignoring non-json line", exc_info=True)
 
     objective = task.get("objective", "")
     if isinstance(objective, str) and objective.strip() == CATEDRALX_OPPORTUNITY_EVALUATION:
@@ -1050,7 +1097,7 @@ def _run_worker_loop(stop_event=None):
             "CHALAMANDRA_FEEDBACK_RECONCILE_INTERVAL_SECONDS debe estar entre 5 y 3600"
         )
     task_bus.init_db()
-    print(f"Worker persistente iniciado pid={os.getpid()} poll={poll_interval}s")
+    logger.info("worker started", extra={"pid": os.getpid(), "poll_interval": poll_interval})
     write_worker_heartbeat("idle")
     last_distribution_reconcile = 0.0
     last_feedback_reconcile = 0.0
@@ -1060,19 +1107,18 @@ def _run_worker_loop(stop_event=None):
         # The durable SQLite outbox remains pending and is retried on the next poll.
         try:
             publication_report = candidate_store.reconcile_pending_publications()
-        except Exception as exc:
-            print(f"[worker] candidate publication reconciliation failed: {exc}")
+        except Exception:
+            logger.exception("candidate publication reconciliation failed", extra={"trace_id": "worker-loop"})
         else:
             if publication_report["published"]:
-                print(
-                    "[worker] candidate publications reconciled "
-                    f"recovered={publication_report['recovered']} "
-                    f"already_present={publication_report['already_present']}"
+                logger.info(
+                    "candidate publications reconciled",
+                    extra={"trace_id": "worker-loop", "recovered": publication_report['recovered'], "already_present": publication_report['already_present']},
                 )
             if publication_report["conflicted"]:
-                print(
-                    "[worker] candidate publications quarantined "
-                    f"conflicted={publication_report['conflicted']}"
+                logger.info(
+                    "candidate publications quarantined",
+                    extra={"trace_id": "worker-loop", "conflicted": publication_report['conflicted']},
                 )
         # C-4: reintento automático y acotado de distribuciones fallidas tras
         # aceptación. Un fallo del reconciliador nunca tumba el loop.
@@ -1081,15 +1127,13 @@ def _run_worker_loop(stop_event=None):
             last_distribution_reconcile = now_mono
             try:
                 distribution_report = distribution_reconciler.reconcile_failed_distributions()
-            except Exception as exc:
-                print(f"[worker] distribution reconciliation failed: {exc}")
+            except Exception:
+                logger.exception("distribution reconciliation failed", extra={"trace_id": "worker-loop"})
             else:
                 if distribution_report["retried"]:
-                    print(
-                        "[worker] distribution reconciled "
-                        f"retried={distribution_report['retried']} "
-                        f"delivered={distribution_report['delivered']} "
-                        f"still_failed={distribution_report['still_failed']}"
+                    logger.info(
+                        "distribution reconciled",
+                        extra={"trace_id": "worker-loop", "retried": distribution_report['retried'], "delivered": distribution_report['delivered'], "still_failed": distribution_report['still_failed']},
                     )
         # C-5: el retorno al ledger es automático, idempotente y fail-closed.
         # Solo se activa cuando la identidad y la clave pública del verificador
@@ -1103,14 +1147,13 @@ def _run_worker_loop(stop_event=None):
             last_feedback_reconcile = now_mono
             try:
                 feedback_report = catedralx_feedback.reconcile_feedback_once()
-            except Exception as exc:
-                print(f"[worker] CatedralX feedback reconciliation failed: {exc}")
+            except Exception:
+                logger.exception("catedralx feedback reconciliation failed", extra={"trace_id": "worker-loop"})
             else:
                 if feedback_report["processed_count"] or feedback_report["errors"]:
-                    print(
-                        "[worker] CatedralX feedback reconciled "
-                        f"processed={feedback_report['processed_count']} "
-                        f"errors={len(feedback_report['errors'])}"
+                    logger.info(
+                        "CatedralX feedback reconciled",
+                        extra={"trace_id": "worker-loop", "processed": feedback_report['processed_count'], "errors": len(feedback_report['errors'])},
                     )
         write_worker_heartbeat("idle")
         task = task_bus.get_next_task(lease_seconds=WORKER_TASK_LEASE_SECONDS)
@@ -1127,7 +1170,7 @@ def _run_worker_loop(stop_event=None):
                     None,
                     lease_token=task.get("lease_token"),
                 )
-                print(f"[worker] task {task['task_id']} timeout 60s -> failed")
+                logger.warning("task timeout", extra={"task_id": task["task_id"], "timeout_s": 60})
             except Exception as exc:
                 task_bus.mark_task_completed(
                     task["task_id"],
@@ -1135,7 +1178,7 @@ def _run_worker_loop(stop_event=None):
                     None,
                     lease_token=task.get("lease_token"),
                 )
-                print(f"[worker] task {task['task_id']} exception -> failed: {exc}")
+                logger.exception("task failed", extra={"task_id": task["task_id"]})
             finally:
                 signal.alarm(0)
             # Do not sleep after useful work; immediately claim the next task.
@@ -1161,7 +1204,7 @@ def main():
     if process_count == 1:
         stop_event = threading.Event()
 
-        def request_stop(signum, frame):
+        def request_stop(signum, _frame):
             stop_event.set()
 
         previous_handlers = {
@@ -1189,7 +1232,7 @@ def main():
         process.start()
         children[slot] = process
 
-    def request_stop(signum, frame):
+    def request_stop(signum, _frame):
         stop_event.set()
 
     previous_handlers = {
@@ -1205,7 +1248,7 @@ def main():
                     process.join()
                     del children[slot]
                     if not stop_event.is_set():
-                        print(f"[worker-supervisor] restarting slot={slot} exit={process.exitcode}")
+                        logger.warning("supervisor restarting slot", extra={"slot": slot, "exitcode": process.exitcode})
                         spawn_worker(slot)
     finally:
         stop_event.set()

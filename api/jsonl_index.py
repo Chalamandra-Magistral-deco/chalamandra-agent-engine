@@ -150,7 +150,7 @@ class JsonlIndex:
             raise ValueError(f"Field is not indexed: {field}")
         column = "key" + str(self.fields.index(field))
         rows = db.execute(
-            f"SELECT byte_offset, byte_length FROM records "
+            f"SELECT byte_offset, byte_length FROM records "  # nosec B608  # column=key{N} whitelisted, value via binding
             f"WHERE {column}=? ORDER BY seq ASC",
             (value,),
         ).fetchall()
@@ -205,7 +205,7 @@ class JsonlIndex:
             raise ValueError(f"Field is not indexed: {field}")
         column = "key" + str(self.fields.index(field))
         rows = db.execute(
-            "SELECT record.byte_offset, record.byte_length "
+            "SELECT record.byte_offset, record.byte_length "  # nosec B608  # column=key{N} whitelisted, value via binding
             "FROM records AS record "
             "JOIN ("
             f"SELECT {column}, MAX(seq) AS latest_seq FROM records "

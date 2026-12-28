@@ -53,7 +53,7 @@ def test_event_id_cannot_be_reused_for_another_result(monkeypatch, tmp_path):
     trace_id = "3234567890abcdef1234567890abcdef"
     distribution_store.reserve_dispatch("logical-result-a", "one-global-event", trace_id)
 
-    with pytest.raises(ValueError, match="event_id ya está asignado"):
+    with pytest.raises(ValueError, match="event_id ya pertenece a otro result_id"):
         distribution_store.reserve_dispatch("logical-result-b", "one-global-event", trace_id)
 
 

@@ -19,7 +19,7 @@ import pytest
 from nacl.signing import SigningKey
 
 from api.crypto_signer import create_canonical_payload
-from api.server import create_server
+from api.server_loop import create_server
 
 TEST_JWT_SECRET = "test-jwt-secret-for-acceptance-binding"
 TEST_VERIFIER_SEED_HEX = "11" * 32
@@ -37,7 +37,7 @@ def make_jwt(scopes="jobs:write jobs:read results:read acceptance:write", subjec
 
 def make_decision(**overrides):
     decision = {
-        "decision_id": "dec-1",
+        "decision_id": "dec-00000001",
         "candidate_id": "test-123",
         "outcome": "accepted",
         "criteria_checked": ["schema", "evidence_digest", "traceability"],
@@ -67,7 +67,8 @@ def api_server(monkeypatch):
         TEST_VERIFIER_KEY.verify_key.encode().hex(),
     )
     monkeypatch.setenv("CHALAMANDRA_VERIFIER_ID", "independent-test-verifier")
-    monkeypatch.delenv("CHALAMANDRA_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VERIFIER_ED25519_SEED", raising=False)
+    monkeypatch.delenv("CHALAMANDRA_VENOUS_ED25519_SEED", raising=False)
     monkeypatch.delenv("CHALAMANDRA_VERIFIER_SECRET", raising=False)
     monkeypatch.delenv("CHALAMANDRA_HMAC_SECRET", raising=False)
     server = create_server("127.0.0.1", 0)

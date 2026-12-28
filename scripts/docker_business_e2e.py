@@ -43,7 +43,7 @@ RECEIVER_HOST = "0.0.0.0"
 RECEIVER_PORT = 8767
 RECEIVER_DNS = "chalamandra-e2e-runner-ci"
 VERIFIER_ID = os.environ["CHALAMANDRA_VERIFIER_ID"]
-VERIFIER_SEED = os.environ["CHALAMANDRA_ED25519_SEED"]
+VERIFIER_SEED = os.environ["CHALAMANDRA_VERIFIER_ED25519_SEED"]
 JWT_SECRET = os.environ["CHALAMANDRA_JWT_SECRET"]
 SERVICE_SECRET = os.environ["CHALAMANDRA_CATEDRALX_JWT_SECRET"]
 WEBHOOK_SECRET = os.environ["CHALAMANDRA_WEBHOOK_SECRET"]
@@ -242,7 +242,7 @@ def sign_decision(decision: dict[str, Any]) -> dict[str, Any]:
         env={
             "PATH": os.environ.get("PATH", ""),
             "PYTHONPATH": "/app",
-            "CHALAMANDRA_ED25519_SEED": VERIFIER_SEED,
+            "CHALAMANDRA_VERIFIER_ED25519_SEED": VERIFIER_SEED,
             "CHALAMANDRA_VERIFIER_ID": VERIFIER_ID,
         },
         timeout=10,

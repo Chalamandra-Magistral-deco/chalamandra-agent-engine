@@ -2,7 +2,7 @@
 import json
 from datetime import datetime, timezone
 
-from api import worker_loop
+from core import worker_loop
 from conftest import sign_market_payload
 
 

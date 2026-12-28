@@ -20,7 +20,7 @@ from typing import Any
 import jwt
 import pytest
 
-from api.server import create_server
+from api.server_loop import create_server
 from core.master import Master
 
 TEST_JWT_SECRET = "test-general-jwt-secret-minimum-32-bytes"

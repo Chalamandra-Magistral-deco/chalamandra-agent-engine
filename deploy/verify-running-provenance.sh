@@ -23,7 +23,7 @@ PYTREE
 }
 AGENTS_REV="$(git -C "$ROOT" rev-parse HEAD)"; AGENTS_DIRTY="$(git_dirty "$ROOT")"; AGENTS_TREE="$(tree_sha256 "$ROOT")"
 CX_REV="$(git -C "$CATEDRALX_ROOT" rev-parse HEAD)"; CX_DIRTY="$(git_dirty "$CATEDRALX_ROOT")"; CX_TREE="$(tree_sha256 "$CATEDRALX_ROOT")"
-AGENTS_FILES=(api/server.py api/worker_loop.py api/task_bus.py api/candidate_store.py api/acceptance_store.py api/webhook_dispatcher.py pipeline/catedralx_tool.py)
+AGENTS_FILES=(api/server_loop.py core/worker_loop.py api/task_bus.py api/candidate_store.py api/acceptance_store.py api/webhook_dispatcher.py pipeline/catedralx_tool.py)
 CX_FILES=(elite/REASON/orchestrator.py elite/REASON/procesador.py)
 for container in agents-api agents-worker; do
   sudo docker inspect "$container" >/dev/null 2>&1 || { echo "BLOCKED: falta contenedor $container" >&2; exit 3; }

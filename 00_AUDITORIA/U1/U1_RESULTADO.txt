@@ -1,0 +1,11 @@
+{
+  "U1": "FAIL",
+  "repositorio": "chalamandra-agent-engine",
+  "universo_principal": "Agents",
+  "elementos_totales": 0,
+  "cobertura_pct": 0,
+  "incompletitud_pct": 0,
+  "errores": [],
+  "duplicados": [],
+  "regla": "U1 FAIL congela métricas topológicas, U2 y U3"
+}

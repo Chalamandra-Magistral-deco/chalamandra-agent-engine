@@ -137,7 +137,7 @@ def main() -> int:
 
     Side effects:
         Lee stdin con límite de 128 KiB y requiere `CHALAMANDRA_VERIFIER_ID` y
-        `CHALAMANDRA_ED25519_SEED` de 64 caracteres hexadecimales. Firma el payload
+        `CHALAMANDRA_VERIFIER_ED25519_SEED` de 64 caracteres hexadecimales. Firma el payload
         canónico; nunca imprime la semilla y no envía la decisión a la API.
 
     Example:
@@ -156,7 +156,7 @@ def main() -> int:
     if not verifier_id:
         print("verifier_identity_not_configured", file=sys.stderr)
         return 2
-    seed = os.getenv("CHALAMANDRA_ED25519_SEED", "")
+    seed = os.getenv("CHALAMANDRA_VERIFIER_ED25519_SEED", "")
     if SigningKey is None:
         print("pynacl_not_installed_in_verifier_environment", file=sys.stderr)
         return 2

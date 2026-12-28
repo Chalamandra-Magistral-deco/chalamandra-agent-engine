@@ -40,7 +40,7 @@ class ValidationResult:
 
         Example:
             if result.is_pass:
-                print("La salida pasó las reglas")
+                logger.info("task validation passed")
         """
         return self.status == "PASS"
 
@@ -57,7 +57,7 @@ class ValidationResult:
 
         Example:
             if result.is_fail:
-                print(result.errors)
+                logger.warning("task validation failed", extra={"errors": result.errors})
         """
         return self.status == "FAIL"
 

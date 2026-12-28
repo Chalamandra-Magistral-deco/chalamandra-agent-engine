@@ -34,3 +34,4 @@ config/*.save.*
 
 # Backups versionados fuera de las rutas activas
 _trash/
+config/worker.env

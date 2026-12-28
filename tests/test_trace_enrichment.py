@@ -10,7 +10,7 @@ server.py:_get_trace_id).
 import json
 
 from api import trace_store
-from api.server import EngineRequestHandler
+from api.server_loop import EngineRequestHandler
 
 
 def _read_traces(tmp_path):

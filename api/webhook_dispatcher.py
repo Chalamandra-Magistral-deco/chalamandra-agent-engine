@@ -1,6 +1,8 @@
 """Despacho durable de webhooks con firma, idempotencia y SSRF revalidado."""
 from __future__ import annotations
 
+from api.jsonl_store import append_jsonl
+
 import hashlib
 import hmac
 import json
@@ -14,6 +16,7 @@ from api import distribution_store, subscription_store
 from api.safe_http import PinnedWebhookError, post_json
 from api.trace_parser import parse_traceparent
 from api.state_dir import agents_state_dir
+from api.validation import is_valid_trace_id
 
 
 def _state_dir() -> Path:
@@ -42,30 +45,19 @@ def _sign_payload(payload: dict) -> str:
 
 def _log_dead_letter(url: str, payload: dict, error: str) -> None:
     path = _dead_letter_file()
-    path.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "url": url,
         "payload": payload,
         "error": error[:500],
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
-    with path.open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-    try:
-        path.chmod(0o600)
-    except OSError:
-        pass
-
+    append_jsonl(path, record)
 
 def _child_traceparent(
     trace_id: str, parent_traceparent: str | None = None
 ) -> str | None:
     """Build a W3C child span without changing the accepted result's trace ID."""
-    import re
-
-    if not re.fullmatch(r"[0-9a-f]{32}", trace_id) or trace_id == "0" * 32:
+    if not is_valid_trace_id(trace_id):
         return None
     parent = parse_traceparent(parent_traceparent)
     flags = (

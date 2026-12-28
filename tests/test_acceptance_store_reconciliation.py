@@ -58,8 +58,8 @@ def test_identical_signed_acceptances_reconcile_to_first_record_without_mutating
     first_at = datetime(2026, 10, 28, 18, 0, tzinfo=timezone.utc).isoformat()
     second_at = (datetime(2026, 10, 28, 18, 10, tzinfo=timezone.utc)).isoformat()
     records = [
-        _signed_record(key, decision_id="decision-first", decided_at=first_at),
-        _signed_record(key, decision_id="decision-replay", decided_at=second_at),
+        _signed_record(key, decision_id="11111111-1111-1111-1111-111111111111", decided_at=first_at),
+        _signed_record(key, decision_id="22222222-2222-2222-2222-222222222222", decided_at=second_at),
     ]
     original = _write(path, records)
 
@@ -67,7 +67,7 @@ def test_identical_signed_acceptances_reconcile_to_first_record_without_mutating
         result = acceptance_store.get_acceptance("candidate-duplicate-test")
 
     assert result is not None
-    assert result["decision_id"] == "decision-first"
+    assert result["decision_id"] == "11111111-1111-1111-1111-111111111111"
     assert result["outcome"] == "accepted"
     assert path.read_bytes() == original
     assert len(path.read_text(encoding="utf-8").splitlines()) == 2
@@ -79,8 +79,8 @@ def test_semantically_conflicting_signed_acceptances_fail_closed(monkeypatch, tm
     first_at = datetime(2026, 10, 28, 18, 0, tzinfo=timezone.utc).isoformat()
     second_at = (datetime(2026, 10, 28, 18, 10, tzinfo=timezone.utc)).isoformat()
     records = [
-        _signed_record(key, decision_id="decision-accept", decided_at=first_at),
-        _signed_record(key, decision_id="decision-reject", decided_at=second_at, outcome="rejected", reasons=["evidence insufficient"]),
+        _signed_record(key, decision_id="33333333-3333-3333-3333-333333333333", decided_at=first_at),
+        _signed_record(key, decision_id="44444444-4444-4444-4444-444444444444", decided_at=second_at, outcome="rejected", reasons=["evidence insufficient"]),
     ]
     _write(path, records)
 
@@ -93,8 +93,8 @@ def test_invalid_signature_in_duplicate_group_fails_closed(monkeypatch, tmp_path
     key = SigningKey(bytes.fromhex("33" * 32))
     path = _configure(monkeypatch, tmp_path, key)
     at = datetime(2026, 10, 28, 18, 0, tzinfo=timezone.utc).isoformat()
-    first = _signed_record(key, decision_id="decision-valid", decided_at=at)
-    second = _signed_record(key, decision_id="decision-invalid", decided_at=at)
+    first = _signed_record(key, decision_id="55555555-5555-5555-5555-555555555555", decided_at=at)
+    second = _signed_record(key, decision_id="66666666-6666-6666-6666-666666666666", decided_at=at)
     second["signature"] = "00" * 64
     _write(path, [first, second])
 

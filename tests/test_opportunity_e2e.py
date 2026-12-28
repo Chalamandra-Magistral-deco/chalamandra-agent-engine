@@ -30,7 +30,7 @@ from api import (
     task_bus,
     webhook_dispatcher,
 )
-from api.server import create_server
+from api.server_loop import create_server
 
 
 TEST_VERIFIER_SEED_HEX = "44" * 32
@@ -116,7 +116,7 @@ def _signed_decision(candidate: dict, outcome: str) -> dict:
     env = {
         "PATH": os.environ.get("PATH", ""),
         "PYTHONPATH": str(Path(__file__).resolve().parents[1]),
-        "CHALAMANDRA_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
+        "CHALAMANDRA_VERIFIER_ED25519_SEED": TEST_VERIFIER_SEED_HEX,
         "CHALAMANDRA_VERIFIER_ID": decision["verifier_id"],
     }
     confirmation_action = "ACCEPT" if outcome == "accepted" else "REJECT"
@@ -215,7 +215,7 @@ def test_opportunity_http_worker_catedralx_and_independent_acceptance(monkeypatc
     worker_env = os.environ.copy()
     worker_env["PYTHONPATH"] = str(repository_root)
     worker = subprocess.Popen(
-        [sys.executable, "-m", "api.worker_loop"],
+        [sys.executable, "-m", "core.worker_loop"],
         cwd=repository_root,
         env=worker_env,
         stdout=subprocess.DEVNULL,
