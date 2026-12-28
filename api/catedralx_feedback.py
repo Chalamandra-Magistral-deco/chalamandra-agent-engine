@@ -235,6 +235,13 @@ def reconcile_feedback_once(
                     emitted = _emit_event("verify", verify_payload) or emitted
 
                 feedback_payload = {
+                    # --- Flujo venoso: delta hormonal al retorno firmado ---
+                    "hormone_delta": {
+                        "dopamina_D":      0.05 if outcome == "accepted" else -0.02,
+                        "cortisol_C":      0.02 if outcome == "rejected" else -0.01,
+                        "serotonina_S":    0.03 if outcome == "accepted" else -0.02,
+                        "noradrenalina_N": 0.02 if outcome == "accepted" else  0.01,
+                    },
                     "lesson": "El candidato superó la validación independiente; esto no demuestra por sí solo demanda, ingresos ni impacto comercial." if outcome == "accepted" else "El candidato fue rechazado por la validación independiente; revisar evidencia y criterios.",
                     "next_action": "medir_resultado_comercial_observado_antes_de_afirmar_impacto" if outcome == "accepted" else "corregir_evidencia_y_solicitar_nueva_revision",
                     "candidate_id": candidate_id,

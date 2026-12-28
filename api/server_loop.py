@@ -488,6 +488,22 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                 },
             )
             return
+        if path == "/v1/anolito":
+            if not self._authorized(require_token=True, required_scope="results:read"):
+                self._send_json(HTTPStatus.UNAUTHORIZED, {"error": "unauthorized"})
+                return
+            try:
+                from telemetry.vrfb_anolito_hal import estado_anolito
+                state = estado_anolito()
+            except Exception as exc:
+                self._send_json(HTTPStatus.INTERNAL_SERVER_ERROR,
+                                {"error": "anolito_unavailable", "detail": str(exc)})
+                return
+            self._send_json(HTTPStatus.OK, {
+                "anolito": state,
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            })
+            return
         if path == "/v1/inspect":
             if not self._authorized(require_token=True, required_scope="results:read"):
                 self._send_json(HTTPStatus.UNAUTHORIZED, {"error": "unauthorized"})

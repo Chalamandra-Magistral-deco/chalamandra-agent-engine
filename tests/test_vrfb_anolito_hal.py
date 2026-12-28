@@ -1,0 +1,53 @@
+import pytest
+
+from telemetry.vrfb_anolito_hal import (
+    AnolitoCommand,
+    MockAnolitoTankHAL,
+    effective_flow_mL_min,
+    energy_from_anolito,
+)
+
+
+def test_mock_anolito_inicia_equilibrado():
+    hal = MockAnolitoTankHAL()
+    t = hal.read()
+    assert t.v2_frac == 0.5
+    assert t.v3_frac == 0.5
+    assert t.soc_anolito == pytest.approx(0.5)
+    assert t.flow_mL_min == 0.0
+
+
+def test_inject_dopamine_oxida_anolito():
+    hal = MockAnolitoTankHAL()
+    hal.inject_dopamine(0.8)
+    t = hal.read()
+    assert t.v3_frac == pytest.approx(0.8)
+    assert t.v2_frac == pytest.approx(0.2)
+    assert energy_from_anolito(hal) == pytest.approx(0.2)
+
+
+def test_perceive_abre_flujo():
+    hal = MockAnolitoTankHAL()
+    hal.apply(AnolitoCommand(0.0, 50.0, perceive_open=True))
+    t = hal.read()
+    assert t.flow_mL_min > 0
+    assert t.perceive_open is True
+
+
+def test_perceive_y_salida_no_simultaneas():
+    with pytest.raises(ValueError, match="cortocircuito"):
+        AnolitoCommand(0.0, 50.0, perceive_open=True, output_open=True).validate()
+
+
+def test_emergency_stop_aisla():
+    hal = MockAnolitoTankHAL()
+    hal.apply(AnolitoCommand(0.0, 50.0, perceive_open=True))
+    hal.emergency_stop()
+    t = hal.read()
+    assert t.flow_mL_min == 0.0
+    assert t.contactor == "OFF"
+
+
+def test_flujo_efectivo_rama_menor():
+    assert effective_flow_mL_min(50.0, 40.0) == 40.0
+    assert effective_flow_mL_min(30.0, 80.0) == 30.0
