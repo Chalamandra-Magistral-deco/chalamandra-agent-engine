@@ -30,6 +30,16 @@ def test_inject_dopamine_oxida_anolito():
     assert energy_from_anolito(hal) == pytest.approx(0.2)
 
 
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])
+def test_inject_dopamine_no_finita_no_muta(bad):
+    hal = MockAnolitoTankHAL()
+    hal.inject_dopamine(0.8)
+    before = (hal.v2_frac, hal.v3_frac)
+    with pytest.raises(ValueError, match="no finita"):
+        hal.inject_dopamine(bad)
+    assert (hal.v2_frac, hal.v3_frac) == before
+
+
 def test_perceive_abre_flujo():
     hal = MockAnolitoTankHAL()
     hal.apply(AnolitoCommand(0.0, 50.0, perceive_open=True))

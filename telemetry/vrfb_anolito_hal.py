@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import time as _time
 from dataclasses import dataclass, asdict
-from math import log
+from math import isfinite, log
 from typing import Literal, Protocol, runtime_checkable
 
 F = 96485.33212
@@ -140,7 +140,10 @@ class MockAnolitoTankHAL:
         self.apply(AnolitoCommand(0.0, 0.0, emergency_isolate=True))
 
     def inject_dopamine(self, dopamine: float) -> None:
-        d = max(0.0, min(1.0, float(dopamine)))
+        d = float(dopamine)
+        if not isfinite(d):
+            raise ValueError("dopamina no finita")
+        d = max(0.0, min(1.0, d))
         self.v3_frac = d
         self.v2_frac = 1.0 - d
 
