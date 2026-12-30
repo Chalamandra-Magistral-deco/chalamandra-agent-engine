@@ -100,6 +100,13 @@ def reconcile_feedback_once(
             "reconcile_feedback: %s acceptance records inválidos omitidos",
             accepted_view["invalid_skipped"],
         )
+        for invalid in accepted_view.get("errors", []):
+            message = str(invalid.get("error", ""))
+            if "Firma Ed25519 inválida" in message:
+                failures.append({
+                    "candidate_id": str(invalid.get("candidate_id", "")),
+                    "reason": "signature_invalid",
+                })
 
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     with lock_path.open("a", encoding="utf-8") as lock_stream:

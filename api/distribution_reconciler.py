@@ -1,16 +1,11 @@
-"""Reconciliacion periodica de distribuciones aceptadas.
+"""Reconciliación periódica de distribuciones fallidas tras aceptación (C-4).
 
-BIOMIMETICA TELEOLOGICA
------------------------
-Es el ARCO REFLEJO.
-
-- CatedralX = verdad soberana
-- acceptance_store = memoria de lo aceptado
-- distribution_store = memoria corporal
-- webhook_dispatcher = accion hacia afuera
-
-El fin: que la decision soberana llegue a todos los suscriptores,
-sin duplicar, sin perder, sin inventar exito.
+El worker reintenta distribuciones aceptadas con intervalo acotado. Antes de
+despachar, también repara la sincronización del TaskBus: una decisión firmada
+puede haberse persistido justo antes de que el proceso cayera al actualizar
+los estados operativos. La aceptación criptográfica es la fuente de verdad,
+pero no basta para distribuir hasta que todas las tareas vinculadas estén
+marcadas accepted.
 """
 from __future__ import annotations
 
@@ -106,6 +101,7 @@ def reconcile_failed_distributions(
     min_interval_seconds: int | None = None,
     now: datetime | None = None,
 ) -> dict[str, int]:
+    """Retry accepted results only after TaskBus confirms operational acceptance."""
     interval = (
         min_interval_seconds
         if min_interval_seconds is not None
@@ -121,20 +117,16 @@ def reconcile_failed_distributions(
         "examined": 0,
         "retried": 0,
         "delivered": 0,
-        "already_delivered": 0,
         "still_failed": 0,
         "skipped_throttled": 0,
         "skipped_invalid": int(listing["invalid_skipped"]),
         "skipped_operational_sync": 0,
-        "skipped_in_progress": 0,
     }
 
     for decision in listing["decisions"]:
         result_id = str(decision["candidate_id"])
         trace_id = str(decision["trace_id"])
         decision_id = str(decision["decision_id"])
-        event_id = f"acceptance:{decision_id}"
-
         report["examined"] += 1
 
         try:
@@ -154,7 +146,6 @@ def reconcile_failed_distributions(
 
         latest = distribution_store.latest_dispatch(result_id)
         if latest is not None and latest.get("status") == "dispatched":
-            report["already_delivered"] += 1
             continue
 
         last_time = _parse_time(latest.get("recorded_at")) if latest else None
@@ -170,15 +161,16 @@ def reconcile_failed_distributions(
             and age is not None
             and age < DEFAULT_DISPATCH_LEASE_SECONDS
         ):
-            report["skipped_in_progress"] += 1
             continue
 
         if age is not None and age < interval:
             report["skipped_throttled"] += 1
             continue
 
+        event_id = f"acceptance:{decision_id}"
+
         try:
-            webhook_dispatcher.dispatch_event(
+            delivered = webhook_dispatcher.dispatch_event(
                 event_type="result.accepted",
                 result_id=result_id,
                 trace_id=trace_id,
@@ -196,14 +188,14 @@ def reconcile_failed_distributions(
 
         report["retried"] += 1
 
-        latest_after = distribution_store.latest_dispatch(result_id)
-        status = latest_after.get("status") if latest_after else None
-        if status == "dispatched":
+        # El retorno 0 no significa necesariamente "ya entregado":
+        # también representa ausencia de suscriptores o un despacho en curso.
+        # La fuente de verdad para clasificar el resultado es el estado durable.
+        final_dispatch = distribution_store.latest_dispatch(result_id)
+        final_status = final_dispatch.get("status") if final_dispatch else None
+        if final_status == "dispatched":
             report["delivered"] += 1
-        elif status in {"dispatching", "in_progress"}:
-            report["skipped_in_progress"] += 1
-        else:
-            # failed, ausente o desconocido: sin evidencia durable de exito.
+        elif final_status == "failed":
             report["still_failed"] += 1
 
     return report
