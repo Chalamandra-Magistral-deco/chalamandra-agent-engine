@@ -174,7 +174,7 @@ def estado_anolito() -> dict:
       - campos canónicos del HAL: v2_frac, v3_frac, soc_anolito, potential_V,
         level_mL, temp_C, flow_mL_min, contactor, leak, delta_p_kPa
       - alias legacy que consumidores previos esperaban: potencia_disponible,
-        carga_actual, temperatura_c, presion_kpa, valvula_abierta, especies, ts
+        carga_actual, temperatura_c, presion_kpa (alias de delta_p_kPa diferencial, no absoluta), valvula_abierta, especies, ts
     """
     hal = _get_hal()
     t = hal.read()
@@ -194,7 +194,7 @@ def estado_anolito() -> dict:
         "potencia_disponible": t.soc_anolito,
         "carga_actual": t.soc_anolito,
         "temperatura_c": t.temp_C,
-        "presion_kpa": t.delta_p_kPa * 1000.0 if t.delta_p_kPa else 100.0,
+        "presion_kpa": t.delta_p_kPa,
         "valvula_abierta": bool(t.output_open),
         "especies": {"V2+": t.v2_frac, "V3+": t.v3_frac},
         "ts": _time.time(),

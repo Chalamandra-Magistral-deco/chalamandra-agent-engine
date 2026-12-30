@@ -1,4 +1,8 @@
+from types import SimpleNamespace
+
 import pytest
+
+import telemetry.vrfb_anolito_hal as hal_module
 
 from telemetry.vrfb_anolito_hal import (
     AnolitoCommand,
@@ -51,3 +55,32 @@ def test_emergency_stop_aisla():
 def test_flujo_efectivo_rama_menor():
     assert effective_flow_mL_min(50.0, 40.0) == 40.0
     assert effective_flow_mL_min(30.0, 80.0) == 30.0
+
+
+def test_estado_anolito_presion_kpa_es_delta_sin_inventar_absoluta(monkeypatch):
+    telemetry = SimpleNamespace(
+        v2_frac=0.5,
+        v3_frac=0.5,
+        soc_anolito=0.5,
+        potential_V=0.0,
+        level_mL=100.0,
+        temp_C=25.0,
+        flow_mL_min=0.0,
+        contactor="OFF",
+        leak=False,
+        delta_p_kPa=0.0,
+        output_open=False,
+    )
+    monkeypatch.setattr(
+        hal_module,
+        "_HAL_SINGLETON",
+        SimpleNamespace(read=lambda: telemetry),
+    )
+
+    state = hal_module.estado_anolito()
+    assert state["delta_p_kPa"] == 0.0
+    assert state["presion_kpa"] == 0.0
+
+    telemetry.delta_p_kPa = 2.5
+    state = hal_module.estado_anolito()
+    assert state["presion_kpa"] == 2.5
