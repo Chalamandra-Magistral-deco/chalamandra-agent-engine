@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, asdict
 from math import log
+import time as _time
 from typing import Literal, Protocol, runtime_checkable
 
 F = 96485.33212
@@ -154,8 +155,6 @@ def effective_flow_mL_min(flow_anolito: float, flow_catolito: float) -> float:
     return min(flow_anolito, flow_catolito)
 
 # --- estado_anolito (delega al HAL real) ---
-import time as _time
-
 # Singleton lazy: MockAnolitoTankHAL por defecto si no hay hardware real.
 _HAL_SINGLETON = None
 

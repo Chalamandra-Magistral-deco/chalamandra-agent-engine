@@ -1,6 +1,3 @@
-import os
-import pytest
-
 from core import worker_loop
 
 
