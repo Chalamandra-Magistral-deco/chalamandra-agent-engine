@@ -39,6 +39,75 @@ class CognitiveInputs:
     actual: float | None = None
     memory_reliability: float = 0.5
 
+    @classmethod
+    def from_hormones(cls, hormones: dict | None) -> "CognitiveInputs":
+        """H-6: deriva inputs cognitivos desde payload.hormones de CatedralX.
+
+        Acepta dos formatos:
+          {"concentracion": {dopamina_D, glutamato_E, cortisol_C, gaba_G,
+                             noradrenalina_N, serotonina_S, acetilcolina_A}}
+          o el dict plano directamente.
+
+        Mapeo:
+          energy      = (dopamina_D + glutamato_E) / 2   [motivación + excitación]
+          stress      = max(cortisol_C, gaba_G)          [estrés + inhibición]
+          attention   = noradrenalina_N
+          confidence  = serotonina_S
+          curiosity   = acetilcolina_A
+          uncertainty = 1 - (glutamato_E * dopamina_D)
+          memory_reliability = serotonina_S
+
+        Fallback a defaults si:
+          - hormones no es dict
+          - no tiene `concentracion` ni las claves esperadas
+          - valores no numéricos
+        """
+        if not isinstance(hormones, dict):
+            return cls()
+
+        conc = hormones.get("concentracion")
+        if not isinstance(conc, dict):
+            conc = hormones  # formato plano
+
+        # Consistencia: dict vacío o concentracion vacía → mismos defaults que
+        # None/"not a dict". Antes, {} llenaba los _get() con defaults por-hormona
+        # (energy=0.5, stress=0.4, uncertainty=0.75) ≠ dataclass default
+        # (energy=1.0, stress=0.0, uncertainty=0.5) — inconsistencia.
+        if not conc:
+            return cls()
+
+        def _get(key: str, default: float) -> float:
+            v = conc.get(key, default)
+            try:
+                f = float(v)
+            except (TypeError, ValueError, OverflowError):
+                return default
+            if not math.isfinite(f):
+                return default
+            return min(1.0, max(0.0, f))
+
+        da = _get("dopamina_D", 0.5)
+        glu = _get("glutamato_E", 0.5)
+        cort = _get("cortisol_C", 0.3)
+        gaba = _get("gaba_G", 0.4)
+        ne = _get("noradrenalina_N", 0.3)
+        sero = _get("serotonina_S", 0.5)
+        ach = _get("acetilcolina_A", 0.5)
+
+        energy = (da + glu) / 2.0
+        stress = max(cort, gaba)
+        uncertainty = max(0.0, min(1.0, 1.0 - (glu * da)))
+
+        return cls(
+            attention=ne,
+            confidence=sero,
+            uncertainty=uncertainty,
+            energy=energy,
+            stress=stress,
+            curiosity=ach,
+            memory_reliability=sero,
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class CognitiveState:

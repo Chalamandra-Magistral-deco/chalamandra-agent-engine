@@ -97,26 +97,24 @@ class Executor:
 
     def __init__(
         self,
-        master: "Master | None" = None,
+        master: "Master",
         validator: TaskValidator | None = None,
     ) -> None:
         """
         Configura el Master de ejecución y el validador de resultados.
 
         Args:
-            master (Master | None): Control plane a utilizar; si se omite, crea un Master.
+            master (Master): Control plane a utilizar. Obligatorio: Executor no crea su propio Master.
             validator (TaskValidator | None): Validador; si se omite, crea el validador determinista.
 
         Returns:
             None.
 
-        Side effects:
-            Si no se proporciona `master`, inicializará el orquestador y sus adapters.
 
         Example:
             executor = Executor(master=master, validator=TaskValidator())
         """
-        self.master = master or Master()
+        self.master = master
         self.validator = validator or TaskValidator()
 
     def build_levels(self, subtasks: list[Subtask]) -> list[list[Subtask]]:

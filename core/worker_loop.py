@@ -40,6 +40,73 @@ logger = logging.getLogger("chalamandra.worker")
 WORKER_TASK_TIMEOUT_SECONDS = 60
 WORKER_TASK_LEASE_SECONDS = 120
 
+# VRFB Anolito gate (opt-in via env vars; off by default).
+_vrfb_anolito_hal = None
+
+
+def _get_anolito_hal():
+    """Lazy init Anolito HAL when CHALAMANDRA_VRFB_HAL=mock."""
+    global _vrfb_anolito_hal
+    if os.getenv("CHALAMANDRA_VRFB_HAL", "").strip().lower() != "mock":
+        return None
+    if _vrfb_anolito_hal is None:
+        from telemetry.vrfb_anolito_hal import MockAnolitoTankHAL
+        _vrfb_anolito_hal = MockAnolitoTankHAL()
+    return _vrfb_anolito_hal
+
+
+def _evaluate_anolito_gate(task: dict | None = None):
+    """Return (state_dict | None, should_block).
+
+    Distingue tres casos:
+      1) HAL no configurado (env var ausente) → gate off, no block. No es error.
+      2) HAL configurado, evaluación OK → usa energy del anolito + hormones del payload.
+      3) HAL configurado pero evaluación falla → fail-CLOSED: block.
+         (disciplina consistente con CatedralX: si no se puede probar, no se gasta)
+    """
+    hal = _get_anolito_hal()
+    if hal is None:
+        return None, False
+    try:
+        from core.cognitive_state import CognitiveController, CognitiveInputs
+        from telemetry.vrfb_anolito_hal import energy_from_anolito
+        energy = energy_from_anolito(hal)
+
+        # H-6: si el payload arterial trae `hormones`, derivar inputs completos.
+        # Si no, fallback al energy del anolito local (comportamiento previo).
+        hormones = None
+        if isinstance(task, dict):
+            payload = task.get("payload")
+            if isinstance(payload, dict):
+                hormones = payload.get("hormones")
+
+        if hormones:
+            inputs = CognitiveInputs.from_hormones(hormones)
+            # El energy del anolito puede sobrescribir el derivado si es más bajo
+            # (el mock local representa reserva; combinamos conservador)
+            if isinstance(energy, (int, float)) and 0.0 <= energy < inputs.energy:
+                inputs = CognitiveInputs(
+                    attention=inputs.attention,
+                    confidence=inputs.confidence,
+                    uncertainty=inputs.uncertainty,
+                    energy=float(energy),
+                    stress=inputs.stress,
+                    curiosity=inputs.curiosity,
+                    prediction=inputs.prediction,
+                    actual=inputs.actual,
+                    memory_reliability=inputs.memory_reliability,
+                )
+        else:
+            inputs = CognitiveInputs(energy=energy)
+
+        state = CognitiveController().update(inputs)
+        gate_enabled = os.getenv("CHALAMANDRA_VRFB_GATE", "0").strip() == "1"
+        should_block = gate_enabled and state.status == "conservative"
+        return state.to_dict(), should_block
+    except Exception:
+        logger.exception("vrfb anolito gate evaluation failed — fail-closed")
+        return None, True
+
 
 class TaskTimeout(Exception):
     pass
@@ -1159,6 +1226,34 @@ def _run_worker_loop(stop_event=None):
         task = task_bus.get_next_task(lease_seconds=WORKER_TASK_LEASE_SECONDS)
         if task:
             write_worker_heartbeat("processing", task_id=task["task_id"])
+            anolito_state, should_block = _evaluate_anolito_gate(task)
+            if anolito_state is not None:
+                logger.info(
+                    "vrfb anolito gate evaluated",
+                    extra={"task_id": task["task_id"], "vrfb_state": anolito_state},
+                )
+            if should_block:
+                # H-8: "blocked" es status válido (candidate/blocked/failed).
+                # "deferred" no está permitido y hacía crashear al worker con ValueError
+                # cuando el gate disparaba. try/except defensivo: si el UPDATE falla
+                # (lease expirado en race), no debe tumbar el loop.
+                try:
+                    task_bus.mark_task_completed(
+                        task["task_id"],
+                        {"status": "blocked", "reason": "vrfb_anolito_low_energy"},
+                        None,
+                        lease_token=task.get("lease_token"),
+                    )
+                except Exception:
+                    logger.exception(
+                        "mark_task_completed failed after vrfb gate block",
+                        extra={"task_id": task["task_id"]},
+                    )
+                logger.warning(
+                    "task blocked by vrfb anolito gate",
+                    extra={"task_id": task["task_id"], "vrfb_state": anolito_state},
+                )
+                continue
             signal.signal(signal.SIGALRM, _task_timeout_handler)
             signal.alarm(WORKER_TASK_TIMEOUT_SECONDS)
             try:
