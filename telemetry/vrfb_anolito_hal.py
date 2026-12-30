@@ -8,9 +8,9 @@ Este HAL es un mock de tanque; no altera el contrato de CognitiveController.
 """
 from __future__ import annotations
 
+import time as _time
 from dataclasses import dataclass, asdict
 from math import log
-import time as _time
 from typing import Literal, Protocol, runtime_checkable
 
 F = 96485.33212
