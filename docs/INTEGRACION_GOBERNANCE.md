@@ -1,6 +1,6 @@
 # Integración de gobernanza — documento retirado
 
-> **Estado: RETIRADO / SUPERSEDED.** Este archivo conserva su nombre histórico, pero ya no es una especificación vigente. Para evitar dos fuentes de verdad, toda definición del contrato, responsabilidades, estados, fórmula y brechas de integración reside exclusivamente en [INTEGRACION_GOVERNANCE.md](./INTEGRACION_GOVERNANCE.md).
+> **Estado: RETIRADO / SUPERSEDED.** Este archivo conserva su nombre histórico, pero ya no es una especificación vigente. La especificación detallada del contrato y del flujo de integración se mantiene en [INTEGRACION_GOVERNANCE.md](./INTEGRACION_GOVERNANCE.md). La arquitectura general, las responsabilidades de los componentes y la matriz global de brechas se documentan en [ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md](./ARQUITECTURA_CANONICA_CATEDRALX_AGENTS.md). Ambos documentos tienen alcances complementarios; este archivo no debe mantener una especificación paralela.
 
 ## Resolución de la divergencia
 
